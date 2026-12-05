@@ -6434,6 +6434,12 @@
   }
 
   const MODE_NAMES = ["once", "loop", "bounce"]
+  const SPEEDS = [0.25, 0.5, 1, 2, 4]
+  // The version of what localStorage["vm-playback"] holds. Version 2 stores
+  // `mode` only when the reader picked it; earlier versions stored no `v` and
+  // always stored `mode`, so an unmarked "once" may be nothing but the
+  // built-in default.
+  const STORAGE_VERSION = 2
 
   /**
    * Which mode a slider's sweep runs in: the reader's own choice when they
@@ -6455,6 +6461,36 @@
   }
 
   /**
+   * The reader's playback preferences, read from what
+   * `localStorage["vm-playback"]` holds. That is `{v: 2, speed}`, plus
+   * `mode` once the reader has picked one. Earlier versions stored
+   * `{speed, mode}` with no `v`, and stored `mode` even when it was only the
+   * built-in `"once"`: their `speed` is kept, and so is a `"loop"` or
+   * `"bounce"` (which they saved only when the reader picked it), but their
+   * `"once"` is not a pick and is dropped.
+   *
+   * @param {string|null} raw - The stored string; `null` when nothing is stored.
+   * @returns {{speed?: number, mode?: "once"|"loop"|"bounce"}} `speed` when
+   *   one of the menu's speeds (0.25, 0.5, 1, 2, 4) is stored; `mode` when
+   *   the reader picked one. `{}` for anything unreadable.
+   */
+  const playbackSettings = (raw) => {
+    const out = {}
+    if (typeof raw !== "string" || raw === "") return out
+    let stored = null
+    try {
+      stored = JSON.parse(raw)
+    } catch (err) {
+      return out
+    }
+    if (!stored || typeof stored !== "object") return out
+    if (SPEEDS.includes(stored.speed)) out.speed = stored.speed
+    if (!MODE_NAMES.includes(stored.mode)) return out
+    if (stored.v === STORAGE_VERSION || stored.mode !== "once") out.mode = stored.mode
+    return out
+  }
+
+  /**
    * `VM.ui.playbackTweenMs` -- the chart transition length, in ms, that
    * {@link VM.plotting.layout} should use right now: `0` while no sweep is
    * running, otherwise 90% of the gap between consecutive slider values,
@@ -6462,7 +6498,7 @@
    *
    * @type {number}
    */
-  Object.assign((globalThis.VM ??= {}).ui ??= {}, {playbackDuration, playbackFrame, playbackMode, playbackTweenMs: 0})
+  Object.assign((globalThis.VM ??= {}).ui ??= {}, {playbackDuration, playbackFrame, playbackMode, playbackSettings, playbackTweenMs: 0})
 
   // Everything below is DOM side effects. scripts/load-vm.mjs runs every file
   // listed in src/manifest.mjs against a minimal `document` stub so the unit
@@ -6516,7 +6552,6 @@
     return `${out}</svg>`
   }
 
-  const SPEEDS = [0.25, 0.5, 1, 2, 4]
   const SPEED_LABELS = {0.25: "¼×", 0.5: "½×", 1: "1×", 2: "2×", 4: "4×"}
   const MODES = [["once", "Once"], ["loop", "Loop"], ["bounce", "Bounce"]]
 
@@ -6541,26 +6576,17 @@
     } catch (err) {
       return
     }
-    if (!raw) return
-    let stored = null
-    try {
-      stored = JSON.parse(raw)
-    } catch (err) {
-      return
-    }
-    if (!stored || typeof stored !== "object") return
-    if (SPEEDS.includes(stored.speed)) settings.speed = stored.speed
-    for (const [value] of MODES) {
-      if (stored.mode === value) {
-        settings.mode = value
-        modeChosen = true
-      }
+    const stored = playbackSettings(raw)
+    if (stored.speed !== undefined) settings.speed = stored.speed
+    if (stored.mode !== undefined) {
+      settings.mode = stored.mode
+      modeChosen = true
     }
   }
 
   const writeSettings = () => {
     try {
-      const stored = {speed: settings.speed}
+      const stored = {v: STORAGE_VERSION, speed: settings.speed}
       if (modeChosen) stored.mode = settings.mode
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stored))
     } catch (err) {
@@ -6601,10 +6627,24 @@
   // updates through the same reactive graph, and on a chart page each update
   // costs a full Plotly react.
   let active = null
+  // Whether the running sweep is one the reader started with a play button,
+  // which an autoplaying slider coming into view must not take over.
+  let activeByReader = false
 
-  const stopActive = () => {
-    if (active) active.stop()
+  // `reason` says why the running sweep stops: "reader" (the reader pressed
+  // play on another slider), "auto" (another slider autoplayed) or "hidden"
+  // (the tab was hidden). Only "reader" holds an autoplaying slider; after
+  // "hidden" it resumes when the tab comes back.
+  const stopActive = (reason) => {
+    if (active) active.stop(reason)
   }
+
+  // Autoplaying sliders the reader has paused, keyed by the panel or controls
+  // bar around them (the markup's own div). Observable Inputs recreates a
+  // slider, and its form, whenever an upstream input changes, so a hold kept
+  // on either would be forgotten and the new slider would start again.
+  const heldHolders = new WeakSet()
+  const holderOf = (input) => input.closest(".ojs-panel, .ojs-chart-controls") ?? input.closest("form")
 
   // Charts are tweened by Plotly using VM.plotting.layout()'s `transition`,
   // which is a flat 300ms. During a sweep that is longer than the gap between
@@ -6748,13 +6788,32 @@
       }
       if (active === controller) {
         active = null
+        activeByReader = false
         setTween(0, 0)
       }
       state = nextState || "idle"
       setButtonState()
     }
 
-    const controller = {stop}
+    // An autoplaying slider stays stopped once the reader stops it, by its
+    // button, by taking hold of it, or by pressing play on another slider,
+    // until they press play on it again.
+    // A slider that doesn't autoplay has nothing to hold, and must not clear
+    // the hold of an autoplaying one beside it in the same bar.
+    const autoplay = autoplays(input)
+    const holder = holderOf(input)
+    const setHeld = (on) => {
+      if (!autoplay) return
+      if (on) heldHolders.add(holder)
+      else heldHolders.delete(holder)
+    }
+
+    const controller = {
+      stop: (reason) => {
+        if (reason === "reader") setHeld(true)
+        stop("idle")
+      }
+    }
 
     // Setting the value and dispatching a real "input" event on the range
     // input is what a drag does: Observable Inputs' own handler updates the
@@ -6814,8 +6873,10 @@
       frame = requestAnimationFrame(tick)
     }
 
-    const start = () => {
-      stopActive()
+    // `byReader`: the reader pressed this slider's play button, rather than
+    // it starting by itself.
+    const start = (byReader) => {
+      stopActive(byReader ? "reader" : "auto")
       const {min, max, step} = bounds(input)
       if (playbackDuration({min, max, step, speed: settings.speed, sweepMs: sweepMsOf(input)}) === 0) return
       // A finished once-mode sweep restarts from the beginning, so pressing
@@ -6823,22 +6884,20 @@
       if (state === "done" || (modeOf(input) !== "bounce" && Number(input.value) >= max)) setValue(min)
       direction = 1
       active = controller
+      activeByReader = byReader === true
       rebase()
       state = "playing"
       setButtonState()
       frame = requestAnimationFrame(tick)
     }
 
-    // An autoplaying slider stays stopped once the reader stops it, by the
-    // button or by taking hold of the slider, until they press play again.
-    let held = false
     button.addEventListener("click", () => {
       if (state === "playing") {
-        held = true
+        setHeld(true)
         stop("idle")
       } else {
-        held = false
-        start()
+        setHeld(false)
+        start(true)
       }
     })
 
@@ -6965,7 +7024,7 @@
     // the two would fight over the value. Our own updates go through
     // dispatchEvent and trigger neither of these.
     const hold = () => {
-      held = true
+      setHeld(true)
       stop("idle")
     }
     input.addEventListener("pointerdown", hold)
@@ -6989,7 +7048,7 @@
     // of several animations runs only the one being looked at and a looping
     // sweep doesn't redraw a chart far up the page. Never under reduced
     // motion: the reader presses play there, like on any other slider.
-    if (!autoplays(input)) return
+    if (!autoplay) return
     if (prefersReducedMotion()) return
     if (typeof IntersectionObserver !== "function") return
     // The chart block when there is one: a controls bar can be on screen
@@ -6997,9 +7056,11 @@
     const watched = input.closest(".ojs-chart-block") ?? form
     let inView = false
     const resume = () => {
-      if (!inView || held || state === "playing") return
+      if (!inView || heldHolders.has(holder) || state === "playing") return
       if (document.visibilityState === "hidden") return
-      start()
+      // Never take over a sweep the reader started on another slider.
+      if (active && activeByReader) return
+      start(false)
     }
     // Starts once a quarter of the block shows; stops only when none of it
     // does, so a block straddling the edge of the screen doesn't flicker
@@ -7035,7 +7096,7 @@
   // A sweep left running in a background tab keeps re-rendering a chart
   // nobody is looking at.
   document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "hidden") stopActive()
+    if (document.visibilityState === "hidden") stopActive("hidden")
   })
 
   globalThis.VM.ui.whenAdded(SLIDER_SELECTOR, enhance, {beforeScan: prune})

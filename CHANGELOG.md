@@ -12,12 +12,13 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ### Added
 
-- Slider playback: `data-vm-play="auto"` on a slider or any ancestor starts its sweep by itself while its chart block is in view, and stops it when the chart scrolls away. It stays stopped once the reader pauses it or takes the slider, and never starts by itself under reduced motion.
+- Slider playback: `data-vm-play="auto"` on a slider or any ancestor starts its sweep by itself while its chart block is in view, and stops it when the chart scrolls away. It stays stopped once the reader pauses it, takes the slider or presses play on another slider (even after the slider is redrawn by an upstream input), never interrupts a sweep the reader started, and never starts by itself under reduced motion.
 - Slider playback: `data-vm-play-mode="loop"` (or `bounce`, `once`) on a slider or any ancestor is that slider's mode until the reader picks one in the playback menu. `VM.ui.playbackMode` is the rule as a function.
+- `VM.ui.playbackSettings` reads the stored playback preferences, including those earlier versions stored.
 
 ### Changed
 
-- Slider playback: the mode is saved only when the reader picks one. Changing the speed alone no longer saves `once`, which would have overridden a slider's `data-vm-play-mode` on every later visit.
+- Slider playback: `localStorage["vm-playback"]` is now `{v: 2, speed}`, plus `mode` only once the reader picks one, so changing the speed alone no longer saves `once` over every slider's `data-vm-play-mode`. A stored speed from earlier versions still applies, and so does a stored `loop` or `bounce`; their stored `once`, which they saved whether or not the reader picked it, is ignored.
 
 ## [1.18.0] - 2026-12-05
 

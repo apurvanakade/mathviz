@@ -242,7 +242,7 @@ On a range slider **or any ancestor**: opt out of the play button. Useful for a 
 
 ### `data-vm-play="auto"` {#data-vm-play-auto}
 
-On a range slider **or any ancestor**: the slider starts playing by itself when its chart block comes into view, and stops when it scrolls out of view. Once the reader pauses it or takes hold of the slider it stays stopped until they press play. It does not start by itself for a reader who asked their system for reduced motion. The nearest `data-vm-play` above a slider is the one that counts, and `"off"` anywhere above it still removes the button.
+On a range slider **or any ancestor**: the slider starts playing by itself when its chart block comes into view, and stops when it scrolls out of view. Once the reader pauses it, takes hold of the slider or presses play on another slider, it stays stopped until they press play on it, and a slider that starts by itself never interrupts one the reader started. A pause applies to every autoplaying slider in the same panel or controls bar, and lasts the page view, through the slider being redrawn when an input it depends on changes. Hiding the tab stops it too, and it starts again when the tab comes back. It does not start by itself for a reader who asked their system for reduced motion. The nearest `data-vm-play` above a slider is the one that counts, and `"off"` anywhere above it still removes the button.
 
 ### `data-vm-play-mode="<mode>"` {#data-vm-play-mode}
 
