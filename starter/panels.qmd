@@ -167,8 +167,8 @@ viewof barTime = Inputs.range([0, 1], {label: "time t", step: 0.005, value: 0})
     const t = i / 200
     xs.push(t); ys.push(Math.sin(2 * Math.PI * t))
   }
-  // No transition in this layout: at 60 values a second the motion is
-  // already smooth, and a tween would only lag behind it.
+  // No transition override: during a sweep the layout's tween is the
+  // playback tween (90% of the 15 ms between values), already under a frame.
   return timePlot([
     {x: xs, y: ys, hoverinfo: "skip", line: {color: chartColors.muted, width: 2}},
     {x: [barTime], y: [Math.sin(2 * Math.PI * barTime)], mode: "markers", hoverinfo: "skip",
