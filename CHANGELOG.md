@@ -10,6 +10,10 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- Slider playback: `data-vm-play-duration="<ms>"` on a slider or any ancestor sets how long its play sweep lasts at 1× speed, in place of the 350 ms per stop (2–10 s) rule. For a slider of time: a fine step no longer means a 10 s sweep, so the motion can play at a chosen pace with a new value on every frame. `VM.ui.playbackDuration` takes the same length as `sweepMs`.
+
 ## [1.17.0] - 2026-11-26
 
 ### Added

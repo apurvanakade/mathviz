@@ -58,7 +58,9 @@
   // move.
   /**
    * Total length of one end-to-end sweep of a slider, in ms: 350 ms per
-   * stop, clamped to 2–10 s, divided by `speed`.
+   * stop, clamped to 2–10 s, divided by `speed`. A page that knows how long
+   * its sweep should last (a time slider replaying a second of motion) gives
+   * `sweepMs`, which replaces the stop-count rule and its clamp.
    *
    * @param {Object} args
    * @param {number} args.min
@@ -66,14 +68,18 @@
    * @param {number} args.step - Non-finite or `<= 0` means `step="any"`;
    *   the sweep then uses 100 stops.
    * @param {number} args.speed - A multiplier; non-finite or `<= 0` is treated as `1`.
+   * @param {number} [args.sweepMs] - The sweep's length at speed 1, in ms,
+   *   in place of the stop-count rule; it is not clamped. Omitted,
+   *   non-finite or `<= 0`: the stop-count rule applies.
    * @returns {number} `0` when the slider can't be swept (`max <= min`, or
    *   a non-finite bound).
    */
-  const playbackDuration = ({min, max, step, speed}) => {
+  const playbackDuration = ({min, max, step, speed, sweepMs}) => {
     const stops = stopCount({min, max, step})
     if (stops === 0) return 0
     let rate = speed
     if (!Number.isFinite(rate) || rate <= 0) rate = 1
+    if (Number.isFinite(sweepMs) && sweepMs > 0) return sweepMs / rate
     let duration = stops * MS_PER_STOP
     if (duration < MIN_SWEEP_MS) duration = MIN_SWEEP_MS
     if (duration > MAX_SWEEP_MS) duration = MAX_SWEEP_MS
@@ -177,7 +183,10 @@
 
   // Every slider that lives in a controls panel or a chart-overlay bar, which
   // between them is every slider on the site. An individual one opts out with
-  // data-vm-play="off" on itself or any ancestor.
+  // data-vm-play="off" on itself or any ancestor. data-vm-play-duration="<ms>",
+  // also on itself or any ancestor, sets how long its sweep lasts at 1x: the
+  // stop-count pacing suits a slider of iterations, but a time slider should
+  // replay its motion at a pace the page chooses, however fine its step.
   // The speed/mode popover needs the native popover API, and degrades to
   // "no popover at all" without it rather than to something broken. Without
   // support the [popover] attribute is inert, so the panel would have no UA
@@ -191,6 +200,7 @@
 
   const SLIDER_SELECTOR = '.ojs-panel input[type="range"], .ojs-chart-controls input[type="range"]'
   const OPT_OUT_SELECTOR = '[data-vm-play="off"]'
+  const DURATION_ATTRIBUTE = "data-vm-play-duration"
 
   // Bootstrap Icons (MIT) -- same source as the grip in
   // js/ui/draggable-overlay.js and the fullscreen button.
@@ -306,6 +316,15 @@
   }
 
   const bounds = (input) => globalThis.VM.ui.sliderBounds(input)
+  // The page's sweep length for this slider, or undefined to pace it by its
+  // stop count. Read at every start and speed change, not once, so a page may
+  // change the attribute. An unusable value (NaN, 0) falls back in
+  // playbackDuration.
+  const sweepMsOf = (input) => {
+    const holder = input.closest(`[${DURATION_ATTRIBUTE}]`)
+    if (!holder) return undefined
+    return Number(holder.getAttribute(DURATION_ATTRIBUTE))
+  }
 
   const enhance = (input) => {
     if (input.dataset.vmPlayReady === "1") return
@@ -422,7 +441,7 @@
     // change mid-sweep changes the pace without teleporting the thumb.
     const rebase = () => {
       const {min, max, step} = bounds(input)
-      duration = playbackDuration({min, max, step, speed: settings.speed})
+      duration = playbackDuration({min, max, step, speed: settings.speed, sweepMs: sweepMsOf(input)})
       stops = stopCount({min, max, step})
       const span = max - min
       startFraction = 0
@@ -469,7 +488,7 @@
     const start = () => {
       stopActive()
       const {min, max, step} = bounds(input)
-      if (playbackDuration({min, max, step, speed: settings.speed}) === 0) return
+      if (playbackDuration({min, max, step, speed: settings.speed, sweepMs: sweepMsOf(input)}) === 0) return
       // A finished once-mode sweep restarts from the beginning, so pressing
       // replay means what it says.
       if (state === "done" || (settings.mode !== "bounce" && Number(input.value) >= max)) setValue(min)

@@ -52,6 +52,26 @@ test('playbackDuration treats a stepless slider as ~100 stops', () => {
   assert.equal(duration, 10000)
 })
 
+test('playbackDuration takes a sweep length in place of the stop-count rule', () => {
+  // 200 stops would clamp to 10 s; the page's 2.5 s wins, unclamped at
+  // either end, and is still divided by the speed.
+  assert.equal(playbackDuration({min: 0, max: 1, step: 0.005, speed: 1, sweepMs: 2500}), 2500)
+  assert.equal(playbackDuration({min: 0, max: 1, step: 0.005, speed: 2, sweepMs: 2500}), 1250)
+  assert.equal(playbackDuration({min: 0, max: 1, step: 1, speed: 1, sweepMs: 500}), 500)
+  assert.equal(playbackDuration({min: 0, max: 1000, step: 1, speed: 1, sweepMs: 30000}), 30000)
+})
+
+test('playbackDuration ignores an unusable sweep length', () => {
+  const base = playbackDuration({min: 0, max: 19, step: 1, speed: 1})
+  assert.equal(playbackDuration({min: 0, max: 19, step: 1, speed: 1, sweepMs: NaN}), base)
+  assert.equal(playbackDuration({min: 0, max: 19, step: 1, speed: 1, sweepMs: 0}), base)
+  assert.equal(playbackDuration({min: 0, max: 19, step: 1, speed: 1, sweepMs: -100}), base)
+})
+
+test('playbackDuration with a sweep length is still 0 for a degenerate range', () => {
+  assert.equal(playbackDuration({min: 5, max: 5, step: 1, speed: 1, sweepMs: 2500}), 0)
+})
+
 test('playbackFrame advances proportionally through a "once" sweep', () => {
   const frame = playbackFrame({min: 0, max: 19, step: 1, elapsed: 500, duration: 1000, mode: 'once', start: 0})
   assert.equal(frame.value, 10)
