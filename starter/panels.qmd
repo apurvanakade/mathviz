@@ -14,10 +14,12 @@ Authors: Apurva Nakade
 Shows: the layout classes (ojs-row, ojs-grid, ojs-fill, ojs-auto, ojs-end,
 a nested grid), every Observable Inputs control a panel restyles, a
 controls bar of several sliders (ojs-chart-controls ojs-grid), and a slider
-without the play button (data-vm-play="off").
+without the play button (data-vm-play="off"), and a slider whose play sweep
+lasts a set time (data-vm-play-duration).
 
   layout classes: https://apurvanakade.github.io/mathviz/docs/markup.html#panels
   data-vm-play:   https://apurvanakade.github.io/mathviz/docs/markup.html#data-vm-play
+  data-vm-play-duration: https://apurvanakade.github.io/mathviz/docs/markup.html#data-vm-play-duration
 -->
 
 Nothing here computes much: the page is a catalog of panel layouts. Resize the window to watch each one wrap.
@@ -140,6 +142,38 @@ viewof barZoom = {
   ], VM.plotting.layout({showlegend: false, yaxis: {range: [-2.2, 2.2]}}), VM.plotting.config())
   VM.plotting.autoResize(div)
   return div
+}
+```
+:::
+
+## A slider of time
+
+A play sweep is paced by the slider's number of stops, which would make this 200-stop slider take 10 s. `data-vm-play-duration="3000"` on the bar sets the sweep to 3 s, and the fine step gives the point a new position on every frame.
+
+```{ojs}
+timePlot = VM.plotting.persistentPlot({height: "320px"})
+```
+
+::: {.ojs-chart-block}
+::: {.ojs-chart-controls data-vm-play-duration="3000"}
+```{ojs}
+viewof barTime = Inputs.range([0, 1], {label: "time t", step: 0.005, value: 0})
+```
+:::
+```{ojs}
+{
+  const xs = [], ys = []
+  for (let i = 0; i <= 200; i++) {
+    const t = i / 200
+    xs.push(t); ys.push(Math.sin(2 * Math.PI * t))
+  }
+  // No transition in this layout: at 60 values a second the motion is
+  // already smooth, and a tween would only lag behind it.
+  return timePlot([
+    {x: xs, y: ys, hoverinfo: "skip", line: {color: chartColors.muted, width: 2}},
+    {x: [barTime], y: [Math.sin(2 * Math.PI * barTime)], mode: "markers", hoverinfo: "skip",
+      marker: {color: chartColors.fn, size: 14, line: {color: chartColors.halo, width: 2}}}
+  ], {showlegend: false, xaxis: {range: [-0.05, 1.05]}, yaxis: {range: [-1.2, 1.2]}, margin: {t: 8}})
 }
 ```
 :::
