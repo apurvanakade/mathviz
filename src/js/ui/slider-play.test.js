@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import { loadVM } from '../../../scripts/load-vm.mjs'
 
 const VM = loadVM()
-const { playbackDuration, playbackFrame } = VM.ui
+const { playbackDuration, playbackFrame, playbackMode, playbackSettings } = VM.ui
 
 test('playbackDuration scales with the number of slider stops', () => {
   const duration = playbackDuration({min: 0, max: 19, step: 1, speed: 1})
@@ -70,6 +70,48 @@ test('playbackDuration ignores an unusable sweep length', () => {
 
 test('playbackDuration with a sweep length is still 0 for a degenerate range', () => {
   assert.equal(playbackDuration({min: 5, max: 5, step: 1, speed: 1, sweepMs: 2500}), 0)
+})
+
+test("playbackMode: the reader's choice beats the slider's default", () => {
+  assert.equal(playbackMode({chosen: 'once', fallback: 'loop'}), 'once')
+  assert.equal(playbackMode({chosen: 'bounce', fallback: 'loop'}), 'bounce')
+})
+
+test("playbackMode: the slider's default applies until the reader chooses", () => {
+  assert.equal(playbackMode({chosen: undefined, fallback: 'loop'}), 'loop')
+  assert.equal(playbackMode({fallback: 'bounce'}), 'bounce')
+})
+
+test('playbackMode: "once" when neither is a mode', () => {
+  assert.equal(playbackMode({}), 'once')
+  assert.equal(playbackMode({chosen: undefined, fallback: null}), 'once')
+  // A typo in the attribute must not reach playbackFrame as a mode.
+  assert.equal(playbackMode({chosen: undefined, fallback: 'looop'}), 'once')
+  assert.equal(playbackMode({chosen: 'forever', fallback: 'loop'}), 'loop')
+})
+
+test('playbackSettings reads what this version stores', () => {
+  assert.deepEqual(playbackSettings('{"v":2,"speed":2}'), {speed: 2})
+  assert.deepEqual(playbackSettings('{"v":2,"speed":1,"mode":"once"}'), {speed: 1, mode: 'once'})
+  assert.deepEqual(playbackSettings('{"v":2,"speed":0.5,"mode":"bounce"}'), {speed: 0.5, mode: 'bounce'})
+})
+
+test('playbackSettings keeps an earlier version\'s speed but not its default "once"', () => {
+  // Earlier versions stored the mode even when the reader only changed the
+  // speed, so an unmarked "once" must not override data-vm-play-mode.
+  assert.deepEqual(playbackSettings('{"speed":2,"mode":"once"}'), {speed: 2})
+  // "loop" and "bounce" were stored only when the reader picked them.
+  assert.deepEqual(playbackSettings('{"speed":1,"mode":"loop"}'), {speed: 1, mode: 'loop'})
+  assert.deepEqual(playbackSettings('{"speed":4,"mode":"bounce"}'), {speed: 4, mode: 'bounce'})
+})
+
+test('playbackSettings ignores anything unreadable', () => {
+  assert.deepEqual(playbackSettings(null), {})
+  assert.deepEqual(playbackSettings(''), {})
+  assert.deepEqual(playbackSettings('{not json'), {})
+  assert.deepEqual(playbackSettings('null'), {})
+  assert.deepEqual(playbackSettings('3'), {})
+  assert.deepEqual(playbackSettings('{"v":2,"speed":3,"mode":"forever"}'), {})
 })
 
 test('playbackFrame advances proportionally through a "once" sweep', () => {
