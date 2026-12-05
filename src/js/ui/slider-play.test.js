@@ -9,7 +9,7 @@ import assert from 'node:assert/strict'
 import { loadVM } from '../../../scripts/load-vm.mjs'
 
 const VM = loadVM()
-const { playbackDuration, playbackFrame } = VM.ui
+const { playbackDuration, playbackFrame, playbackMode } = VM.ui
 
 test('playbackDuration scales with the number of slider stops', () => {
   const duration = playbackDuration({min: 0, max: 19, step: 1, speed: 1})
@@ -70,6 +70,24 @@ test('playbackDuration ignores an unusable sweep length', () => {
 
 test('playbackDuration with a sweep length is still 0 for a degenerate range', () => {
   assert.equal(playbackDuration({min: 5, max: 5, step: 1, speed: 1, sweepMs: 2500}), 0)
+})
+
+test("playbackMode: the reader's choice beats the slider's default", () => {
+  assert.equal(playbackMode({chosen: 'once', fallback: 'loop'}), 'once')
+  assert.equal(playbackMode({chosen: 'bounce', fallback: 'loop'}), 'bounce')
+})
+
+test("playbackMode: the slider's default applies until the reader chooses", () => {
+  assert.equal(playbackMode({chosen: undefined, fallback: 'loop'}), 'loop')
+  assert.equal(playbackMode({fallback: 'bounce'}), 'bounce')
+})
+
+test('playbackMode: "once" when neither is a mode', () => {
+  assert.equal(playbackMode({}), 'once')
+  assert.equal(playbackMode({chosen: undefined, fallback: null}), 'once')
+  // A typo in the attribute must not reach playbackFrame as a mode.
+  assert.equal(playbackMode({chosen: undefined, fallback: 'looop'}), 'once')
+  assert.equal(playbackMode({chosen: 'forever', fallback: 'loop'}), 'loop')
 })
 
 test('playbackFrame advances proportionally through a "once" sweep', () => {

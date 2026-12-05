@@ -10,6 +10,15 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- Slider playback: `data-vm-play="auto"` on a slider or any ancestor starts its sweep by itself while its chart block is in view, and stops it when the chart scrolls away. It stays stopped once the reader pauses it or takes the slider, and never starts by itself under reduced motion.
+- Slider playback: `data-vm-play-mode="loop"` (or `bounce`, `once`) on a slider or any ancestor is that slider's mode until the reader picks one in the playback menu. `VM.ui.playbackMode` is the rule as a function.
+
+### Changed
+
+- Slider playback: the mode is saved only when the reader picks one. Changing the speed alone no longer saves `once`, which would have overridden a slider's `data-vm-play-mode` on every later visit.
+
 ## [1.18.0] - 2026-12-05
 
 ### Added

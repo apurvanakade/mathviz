@@ -15,7 +15,8 @@ Shows: the layout classes (ojs-row, ojs-grid, ojs-fill, ojs-auto, ojs-end,
 a nested grid), every Observable Inputs control a panel restyles, a
 controls bar of several sliders (ojs-chart-controls ojs-grid), and a slider
 without the play button (data-vm-play="off"), and a slider whose play sweep
-lasts a set time (data-vm-play-duration).
+lasts a set time (data-vm-play-duration), plays by itself (data-vm-play="auto")
+and loops (data-vm-play-mode).
 
   layout classes: https://apurvanakade.github.io/mathviz/docs/markup.html#panels
   data-vm-play:   https://apurvanakade.github.io/mathviz/docs/markup.html#data-vm-play
@@ -148,14 +149,14 @@ viewof barZoom = {
 
 ## A slider of time
 
-A play sweep is paced by the slider's number of stops, which would make this 200-stop slider take 10 s. `data-vm-play-duration="3000"` on the bar sets the sweep to 3 s, and the fine step gives the point a new position on every frame.
+A play sweep is paced by the slider's number of stops, which would make this 200-stop slider take 10 s. `data-vm-play-duration="3000"` on the bar sets the sweep to 3 s, and the fine step gives the point a new position on every frame. `data-vm-play="auto"` starts it whenever the chart is in view, and `data-vm-play-mode="loop"` keeps it going, unless you have picked another mode in the ▴ menu.
 
 ```{ojs}
 timePlot = VM.plotting.persistentPlot({height: "320px"})
 ```
 
 ::: {.ojs-chart-block}
-::: {.ojs-chart-controls data-vm-play-duration="3000"}
+::: {.ojs-chart-controls data-vm-play-duration="3000" data-vm-play="auto" data-vm-play-mode="loop"}
 ```{ojs}
 viewof barTime = Inputs.range([0, 1], {label: "time t", step: 0.005, value: 0})
 ```

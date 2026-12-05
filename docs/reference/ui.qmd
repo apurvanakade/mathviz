@@ -344,7 +344,7 @@ viewof playDemo = Inputs.range([0, 2 * Math.PI], {label: "phase (press ▶)", st
 ```
 :::
 
-The chosen speed and mode are a **viewing preference**, shared by every slider on the site and stored in `localStorage["vm-playback"]` as `{speed, mode}` -- deliberately not URL-synced like the page's inputs, since they're not part of the computation a shared link reproduces.
+The chosen speed and mode are a **viewing preference**, shared by every slider on the site and stored in `localStorage["vm-playback"]` as `{speed, mode}` -- deliberately not URL-synced like the page's inputs, since they're not part of the computation a shared link reproduces. `mode` is stored only once the reader picks one; until then each slider plays in its own [`data-vm-play-mode`](../markup.qmd#data-vm-play-mode), or `once`. A slider with [`data-vm-play="auto"`](../markup.qmd#data-vm-play-auto) starts by itself while its chart is in view.
 
 The sweep's length scales with the slider's own stop count -- about 350 ms per stop, clamped to 2–10 s -- which is what lets the module enhance every slider with no per-page tuning. A slider of time, whose sweep should last as long as the page says rather than as long as its step count suggests, sets it with [`data-vm-play-duration="<ms>"`](../markup.qmd#data-vm-play-duration) on the input or an ancestor. A page opts a slider **out** with `data-vm-play="off"` on the input or an ancestor:
 
@@ -376,6 +376,16 @@ Takes one object: `{min, max, step, speed, sweepMs?}`. Total length of one end-t
 
 ```{ojs}
 [VM.ui.playbackDuration({min: 0, max: 10, step: 1, speed: 1}), VM.ui.playbackDuration({min: 0, max: 100, step: 1, speed: 2}), VM.ui.playbackDuration({min: 0, max: 1, step: 0.005, speed: 1, sweepMs: 2500}), VM.ui.playbackDuration({min: 0, max: 0, step: 1, speed: 1})]
+```
+
+### VM.ui.playbackMode({…}) {#playbackMode}
+
+Takes one object: `{chosen?, fallback?}`. The mode a slider's sweep runs in: `chosen`, the reader's pick in the playback menu, when it is one of `"once"`, `"loop"`, `"bounce"`; otherwise `fallback`, the slider's [`data-vm-play-mode`](../markup.qmd#data-vm-play-mode), when it is one of them.
+
+**Returns** `"once" | "loop" | "bounce"`; `"once"` when neither is a mode.
+
+```{ojs}
+[VM.ui.playbackMode({fallback: "loop"}), VM.ui.playbackMode({chosen: "once", fallback: "loop"}), VM.ui.playbackMode({fallback: "looop"})]
 ```
 
 ### VM.ui.playbackFrame({…}) {#playbackFrame}

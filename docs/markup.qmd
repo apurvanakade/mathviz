@@ -34,6 +34,8 @@ chartColors = VM.plotting.colors(vmTheme)
 | [`vm-invalid`](#vm-invalid) | an `<input>` | red border and tint for a field that failed validation |
 | [`vm-app`](site.qmd#vm-app) | a div around one app's controls and chart | what embedding and the Share button act on (only with those [site extras](site.qmd) on) |
 | [`data-vm-play="off"`](#data-vm-play) | a slider or any ancestor | opt that slider out of the play button |
+| [`data-vm-play="auto"`](#data-vm-play-auto) | a slider or any ancestor | that slider plays by itself while its chart is in view |
+| [`data-vm-play-mode="…"`](#data-vm-play-mode) | a slider or any ancestor | that slider's play mode (`loop`, `bounce`, `once`) until the reader picks one |
 | [`data-vm-play-duration="…"`](#data-vm-play-duration) | a slider or any ancestor | how long that slider's play sweep lasts, in ms |
 | [`data-example-field="…"`](#data-example-field) | a `viewof` element | a stable handle for `applyExampleParams` |
 
@@ -237,6 +239,18 @@ It pairs with [`emptyState`](reference/plotting.qmd#emptyState): the field says 
 ### `data-vm-play="off"` {#data-vm-play}
 
 On a range slider **or any ancestor**: opt out of the play button. Useful for a slider that isn't a parameter sweep (a zoom level, a seed).
+
+### `data-vm-play="auto"` {#data-vm-play-auto}
+
+On a range slider **or any ancestor**: the slider starts playing by itself when its chart block comes into view, and stops when it scrolls out of view. Once the reader pauses it or takes hold of the slider it stays stopped until they press play. It does not start by itself for a reader who asked their system for reduced motion. The nearest `data-vm-play` above a slider is the one that counts, and `"off"` anywhere above it still removes the button.
+
+### `data-vm-play-mode="<mode>"` {#data-vm-play-mode}
+
+On a range slider **or any ancestor**: the mode that slider plays in, `loop`, `bounce` or `once`, in place of the built-in `once`. It is a default: a reader who has picked a mode in the playback menu, on any page of the site, keeps their pick. With `data-vm-play="auto"` it makes an animation that is running, and keeps running, when the reader reaches it:
+
+```markdown
+::: {.ojs-chart-controls data-vm-play="auto" data-vm-play-mode="loop"}
+```
 
 ### `data-vm-play-duration="<ms>"` {#data-vm-play-duration}
 

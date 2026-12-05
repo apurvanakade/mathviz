@@ -50,7 +50,7 @@ Nothing here imports anything. Where a function needs a library, it takes it as 
 | `VM.plotting.autoResize` | `ResizeObserver` (returns `null` without); safe when Plotly is absent |
 | `VM.plotting.installPlotlyPatch / fullscreenButton / persistentPlot` | `window.Plotly` |
 | `VM.plotting.draggablePoints` | a chart Plotly has drawn (or a `persistentPlot` function to draw one) |
-| `VM.plotting.svgAspectRatio / figureBounds`, `VM.ui.clampOverlayOffset / overlayStorageKey / playbackDuration / playbackFrame` | nothing -- pure helpers |
+| `VM.plotting.svgAspectRatio / figureBounds`, `VM.ui.clampOverlayOffset / overlayStorageKey / playbackDuration / playbackMode / playbackFrame` | nothing -- pure helpers |
 | `VM.ui.statRow` | nothing -- plain DOM |
 | `VM.ui.urlParam / syncUrlParams` | `location` and `history`, unless `opts.search` is given |
 | `VM.ui.scrollIntoView` | nothing -- plain DOM; reads Quarto's `header.fixed-top` when there is one |

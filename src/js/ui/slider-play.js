@@ -161,6 +161,27 @@
     return {value, direction, done}
   }
 
+  const MODE_NAMES = ["once", "loop", "bounce"]
+
+  /**
+   * Which mode a slider's sweep runs in: the reader's own choice when they
+   * have made one, otherwise the page's default for that slider, otherwise
+   * `"once"`.
+   *
+   * @param {Object} args
+   * @param {string} [args.chosen] - The mode the reader picked in the
+   *   playback menu, on any page of the site; `undefined` when they never
+   *   picked one.
+   * @param {string} [args.fallback] - The slider's `data-vm-play-mode`.
+   * @returns {"once"|"loop"|"bounce"} `chosen` when it is one of the three
+   *   modes, else `fallback` when it is, else `"once"`.
+   */
+  const playbackMode = ({chosen, fallback}) => {
+    if (MODE_NAMES.includes(chosen)) return chosen
+    if (MODE_NAMES.includes(fallback)) return fallback
+    return "once"
+  }
+
   /**
    * `VM.ui.playbackTweenMs` -- the chart transition length, in ms, that
    * {@link VM.plotting.layout} should use right now: `0` while no sweep is
@@ -169,7 +190,7 @@
    *
    * @type {number}
    */
-  Object.assign((globalThis.VM ??= {}).ui ??= {}, {playbackDuration, playbackFrame, playbackTweenMs: 0})
+  Object.assign((globalThis.VM ??= {}).ui ??= {}, {playbackDuration, playbackFrame, playbackMode, playbackTweenMs: 0})
 
   // Everything below is DOM side effects. scripts/load-vm.mjs runs every file
   // listed in src/manifest.mjs against a minimal `document` stub so the unit
@@ -187,6 +208,10 @@
   // also on itself or any ancestor, sets how long its sweep lasts at 1x: the
   // stop-count pacing suits a slider of iterations, but a time slider should
   // replay its motion at a pace the page chooses, however fine its step.
+  // data-vm-play="auto" starts the sweep by itself whenever the slider's
+  // chart comes into view, and data-vm-play-mode="loop" (or "bounce",
+  // "once") is that slider's mode until the reader picks one: together they
+  // make an animation that is simply running when the reader reaches it.
   // The speed/mode popover needs the native popover API, and degrades to
   // "no popover at all" without it rather than to something broken. Without
   // support the [popover] attribute is inert, so the panel would have no UA
@@ -201,6 +226,7 @@
   const SLIDER_SELECTOR = '.ojs-panel input[type="range"], .ojs-chart-controls input[type="range"]'
   const OPT_OUT_SELECTOR = '[data-vm-play="off"]'
   const DURATION_ATTRIBUTE = "data-vm-play-duration"
+  const MODE_ATTRIBUTE = "data-vm-play-mode"
 
   // Bootstrap Icons (MIT) -- same source as the grip in
   // js/ui/draggable-overlay.js and the fullscreen button.
@@ -229,6 +255,11 @@
   const STORAGE_KEY = "vm-playback"
 
   const settings = {speed: 1, mode: "once"}
+  // Whether `settings.mode` is the reader's own pick (now or on an earlier
+  // visit) rather than the built-in "once". Only a pick overrides a slider's
+  // data-vm-play-mode, and only a pick is stored: a reader who changes the
+  // speed alone has not asked for "once" everywhere.
+  let modeChosen = false
 
   const readSettings = () => {
     let raw = null
@@ -248,13 +279,18 @@
     if (!stored || typeof stored !== "object") return
     if (SPEEDS.includes(stored.speed)) settings.speed = stored.speed
     for (const [value] of MODES) {
-      if (stored.mode === value) settings.mode = value
+      if (stored.mode === value) {
+        settings.mode = value
+        modeChosen = true
+      }
     }
   }
 
   const writeSettings = () => {
     try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(settings))
+      const stored = {speed: settings.speed}
+      if (modeChosen) stored.mode = settings.mode
+      window.localStorage.setItem(STORAGE_KEY, JSON.stringify(stored))
     } catch (err) {
       // Nothing to do -- the setting still applies for this page view.
     }
@@ -324,6 +360,27 @@
     const holder = input.closest(`[${DURATION_ATTRIBUTE}]`)
     if (!holder) return undefined
     return Number(holder.getAttribute(DURATION_ATTRIBUTE))
+  }
+  // The mode this slider sweeps in right now (see playbackMode).
+  const modeOf = (input) => {
+    const holder = input.closest(`[${MODE_ATTRIBUTE}]`)
+    let fallback
+    if (holder) fallback = holder.getAttribute(MODE_ATTRIBUTE)
+    let chosen
+    if (modeChosen) chosen = settings.mode
+    return playbackMode({chosen, fallback})
+  }
+  // data-vm-play on the slider or its nearest ancestor that has one: "off"
+  // anywhere above opts out (OPT_OUT_SELECTOR), "auto" on the nearest starts
+  // the sweep by itself.
+  const autoplays = (input) => {
+    const holder = input.closest("[data-vm-play]")
+    if (!holder) return false
+    return holder.getAttribute("data-vm-play") === "auto"
+  }
+  const prefersReducedMotion = () => {
+    if (typeof window.matchMedia !== "function") return false
+    return window.matchMedia("(prefers-reduced-motion: reduce)").matches
   }
 
   const enhance = (input) => {
@@ -447,7 +504,7 @@
       startFraction = 0
       if (span > 0) startFraction = (Number(input.value) - min) / span
       if (!Number.isFinite(startFraction) || startFraction < 0) startFraction = 0
-      if (settings.mode === "bounce") {
+      if (modeOf(input) === "bounce") {
         if (startFraction > 1) startFraction = 1
         if (direction === -1) startFraction = 2 - startFraction
       } else if (startFraction >= 1) {
@@ -473,7 +530,7 @@
         step,
         elapsed: performance.now() - startedAt,
         duration,
-        mode: settings.mode,
+        mode: modeOf(input),
         start: startFraction
       })
       direction = result.direction
@@ -491,7 +548,7 @@
       if (playbackDuration({min, max, step, speed: settings.speed, sweepMs: sweepMsOf(input)}) === 0) return
       // A finished once-mode sweep restarts from the beginning, so pressing
       // replay means what it says.
-      if (state === "done" || (settings.mode !== "bounce" && Number(input.value) >= max)) setValue(min)
+      if (state === "done" || (modeOf(input) !== "bounce" && Number(input.value) >= max)) setValue(min)
       direction = 1
       active = controller
       rebase()
@@ -500,9 +557,17 @@
       frame = requestAnimationFrame(tick)
     }
 
+    // An autoplaying slider stays stopped once the reader stops it, by the
+    // button or by taking hold of the slider, until they press play again.
+    let held = false
     button.addEventListener("click", () => {
-      if (state === "playing") stop("idle")
-      else start()
+      if (state === "playing") {
+        held = true
+        stop("idle")
+      } else {
+        held = false
+        start()
+      }
     })
 
     // ── Speed / mode popover ──
@@ -536,8 +601,9 @@
     addGroup("Speed", speedEntries, (value) => settings.speed === value, (value) => {
       settings.speed = value
     })
-    addGroup("Mode", MODES, (value) => settings.mode === value, (value) => {
+    addGroup("Mode", MODES, (value) => modeOf(input) === value, (value) => {
       settings.mode = value
+      modeChosen = true
       // Leaving a finished once-sweep on "replay" after switching to Loop
       // would misdescribe what the button now does.
       if (state === "done") {
@@ -626,8 +692,12 @@
     // Taking hold of the slider is a clear "I'll drive" -- keep sweeping and
     // the two would fight over the value. Our own updates go through
     // dispatchEvent and trigger neither of these.
-    input.addEventListener("pointerdown", () => stop("idle"))
-    input.addEventListener("keydown", () => stop("idle"))
+    const hold = () => {
+      held = true
+      stop("idle")
+    }
+    input.addEventListener("pointerdown", hold)
+    input.addEventListener("keydown", hold)
 
     controls.add({anchor: wrap, close: closePanel, refresh})
 
@@ -641,6 +711,53 @@
     while (anchor.parentElement !== form && anchor.parentElement) anchor = anchor.parentElement
     form.insertBefore(wrap, anchor)
     form.classList.add("vm-has-play")
+
+    // ── Autoplay ──
+    // Plays while the chart is in view and stops when it leaves, so a page
+    // of several animations runs only the one being looked at and a looping
+    // sweep doesn't redraw a chart far up the page. Never under reduced
+    // motion: the reader presses play there, like on any other slider.
+    if (!autoplays(input)) return
+    if (prefersReducedMotion()) return
+    if (typeof IntersectionObserver !== "function") return
+    // The chart block when there is one: a controls bar can be on screen
+    // while the chart under it is still below the fold.
+    const watched = input.closest(".ojs-chart-block") ?? form
+    let inView = false
+    const resume = () => {
+      if (!inView || held || state === "playing") return
+      if (document.visibilityState === "hidden") return
+      start()
+    }
+    // Starts once a quarter of the block shows; stops only when none of it
+    // does, so a block straddling the edge of the screen doesn't flicker
+    // between the two.
+    const observer = new IntersectionObserver((entries) => {
+      if (!input.isConnected) {
+        observer.disconnect()
+        return
+      }
+      for (const entry of entries) {
+        if (entry.intersectionRatio >= 0.25) {
+          inView = true
+          resume()
+        } else if (!entry.isIntersecting) {
+          inView = false
+          if (state === "playing") stop("idle")
+        }
+      }
+    }, {threshold: [0, 0.25]})
+    observer.observe(watched)
+    // The tab coming back: the visibilitychange handler below stopped the
+    // sweep when it was hidden.
+    const onVisible = () => {
+      if (!input.isConnected) {
+        document.removeEventListener("visibilitychange", onVisible)
+        return
+      }
+      resume()
+    }
+    document.addEventListener("visibilitychange", onVisible)
   }
 
   // A sweep left running in a background tab keeps re-rendering a chart
