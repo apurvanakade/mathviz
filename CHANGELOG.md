@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.18.0] - 2026-12-05
+
 ### Added
 
 - Slider playback: `data-vm-play-duration="<ms>"` on a slider or any ancestor sets how long its play sweep lasts at 1× speed, in place of the 350 ms per stop (2–10 s) rule. For a slider of time: a fine step no longer means a 10 s sweep, so the motion can play at a chosen pace with a new value on every frame. `VM.ui.playbackDuration` takes the same length as `sweepMs`.
@@ -626,7 +628,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.17.0...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.18.0...HEAD
+[1.18.0]: https://github.com/apurvanakade/mathviz/compare/v1.17.0...v1.18.0
 [1.17.0]: https://github.com/apurvanakade/mathviz/compare/v1.16.2...v1.17.0
 [1.16.2]: https://github.com/apurvanakade/mathviz/compare/v1.16.1...v1.16.2
 [1.16.1]: https://github.com/apurvanakade/mathviz/compare/v1.16.0...v1.16.1
