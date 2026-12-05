@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.19.0] - 2026-12-05
+
 ### Added
 
 - Slider playback: `data-vm-play="auto"` on a slider or any ancestor starts its sweep by itself while its chart block is in view, and stops it when the chart scrolls away. It stays stopped once the reader pauses it, takes the slider or presses play on another slider (even after the slider is redrawn by an upstream input), never interrupts a sweep the reader started, and never starts by itself under reduced motion.
@@ -638,7 +640,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.18.0...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.19.0...HEAD
+[1.19.0]: https://github.com/apurvanakade/mathviz/compare/v1.18.0...v1.19.0
 [1.18.0]: https://github.com/apurvanakade/mathviz/compare/v1.17.0...v1.18.0
 [1.17.0]: https://github.com/apurvanakade/mathviz/compare/v1.16.2...v1.17.0
 [1.16.2]: https://github.com/apurvanakade/mathviz/compare/v1.16.1...v1.16.2
