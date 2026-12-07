@@ -12,7 +12,7 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ### Fixed
 
-- Theme: a fenced code block was unreadable in the dark theme. Its box kept Bootstrap's pale grey behind the dark highlighting's light text, and a block with no language had black text on the dark page. The box is now `--vm-surface` and plain code `--vm-text`, in both themes.
+- Theme: a fenced code block was unreadable in the dark theme. Its box kept Bootstrap's pale grey behind the dark highlighting's light text, and a block with no language had black text on the dark page. The box now takes the theme's surface color (`$vm-surface`) and plain code its text color (`$vm-text`), in both themes.
 
 ## [1.19.0] - 2026-12-05
 
