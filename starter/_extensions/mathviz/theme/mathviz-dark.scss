@@ -123,6 +123,13 @@ $navbar-hl: $vm-accent;
 
 $code-color: $vm-text-soft;
 $code-bg:    $vm-surface;
+// A fenced code block. Quarto derives its background from Bootstrap's light
+// $progress-bg and the text of a block with no language from Bootstrap's
+// black $body-emphasis-color, whatever the scheme: in the dark theme that was
+// a pale grey box under the dark highlighting's light text, and black text on
+// the dark page.
+$code-block-bg: $vm-surface;
+$pre-color:     $vm-text;
 
 /*-- scss:rules --*/
 

@@ -117,6 +117,12 @@ def newton(f, df, x, steps=10):
     return x
 ```
 
+A block with no language has no highlighting, and takes the page's text color:
+
+```
+head -c 8 /dev/urandom | od -An -tu1
+```
+
 ### Citations
 
 The quotation above is from @hamming1962; the mean value theorem is in any analysis text [@rudin1976, chap. 5]. An entry with a DOI prints it as a link [@halton1960]. Entries come from `references.bib`, named by `bibliography:` at the top of this page, and the list is printed where the `#refs` div is.
