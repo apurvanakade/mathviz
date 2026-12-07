@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.19.1] - 2026-12-07
+
 ### Fixed
 
 - Theme: a fenced code block was unreadable in the dark theme. Its box kept Bootstrap's pale grey behind the dark highlighting's light text, and a block with no language had black text on the dark page. The box now takes the theme's surface color (`$vm-surface`) and plain code its text color (`$vm-text`), in both themes.
@@ -644,7 +646,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.19.0...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.19.1...HEAD
+[1.19.1]: https://github.com/apurvanakade/mathviz/compare/v1.19.0...v1.19.1
 [1.19.0]: https://github.com/apurvanakade/mathviz/compare/v1.18.0...v1.19.0
 [1.18.0]: https://github.com/apurvanakade/mathviz/compare/v1.17.0...v1.18.0
 [1.17.0]: https://github.com/apurvanakade/mathviz/compare/v1.16.2...v1.17.0
