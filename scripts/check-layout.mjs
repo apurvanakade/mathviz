@@ -17,6 +17,8 @@
 //   - a page that scrolls sideways on a phone;
 //   - ?embed=1 / ?embed=<id> showing anything but the chosen .vm-app, or
 //     showing it narrower than the content column;
+//   - a framed app ignoring the color scheme its host asks for (theme=dark,
+//     or a posted message), or storing it as the reader's own;
 //   - the Share dialog's links and <iframe> snippet.
 //   - a same-page link jumping instead of scrolling, Back not returning to
 //     the line the reader left, or a link up the page leaving its target
@@ -1068,6 +1070,30 @@ async function checkPage(context, base, relPath) {
     for (const problem of await load(embed, `${base}${relPath}?embed=${encodeURIComponent(id)}`)) errors.push(`embed=${id}: ${problem}`)
     for (const problem of await embed.evaluate(embedProblems, id)) errors.push(`embed=${id}: ${problem}`)
   }
+  // The host picks the frame's color scheme: theme=dark in the URL, then a
+  // posted message. Both halves must follow: mathviz's tokens (html.vm-dark)
+  // and Quarto's stylesheet swap (body.quarto-dark, the alternate sheet on).
+  const scheme = () => ({
+    tokens: document.documentElement.classList.contains('vm-dark'),
+    quarto: document.body.classList.contains('quarto-dark'),
+    sheet: document.querySelector('link#quarto-bootstrap.quarto-color-alternate')?.rel === 'stylesheet',
+    stored: localStorage.getItem('quarto-color-scheme')
+  })
+  const schemeProblems = (label, got, dark) => {
+    const found = []
+    for (const key of ['tokens', 'quarto', 'sheet']) {
+      if (got[key] !== dark) found.push(`${label}: ${key} is ${got[key]}, expected ${dark}`)
+    }
+    if (got.stored !== null) found.push(`${label}: the frame stored a color scheme (${got.stored}) as the reader's`)
+    return found
+  }
+  for (const problem of await load(embed, `${base}${relPath}?embed=1&theme=dark`)) errors.push(`embed theme=dark: ${problem}`)
+  errors.push(...schemeProblems('embed theme=dark', await embed.evaluate(scheme), true))
+  await embed.evaluate(() => window.postMessage({ mathviz: { theme: 'light' } }, '*'))
+  await embed
+    .waitForFunction(() => !document.documentElement.classList.contains('vm-dark'), null, { timeout: 5000 })
+    .catch(() => {})
+  errors.push(...schemeProblems('embed theme message', await embed.evaluate(scheme), false))
   await embed.close()
   return errors
 }

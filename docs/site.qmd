@@ -150,6 +150,31 @@ Adding `?embed=1` to a page's URL shows only the page's first app: no navbar, si
 
 A page's own URL parameters (the inputs it syncs into the URL) still work, so a frame can open at particular inputs. Inside a frame, the sidebar rail and Share button stay hidden.
 
+### Light or dark {#embed-theme}
+
+A framed app can't see the framing page's light/dark toggle, so by default it shows the scheme its own site would. The framing page can choose instead:
+
+- Add `theme=dark` (or `theme=light`) to the frame's URL: `…/apps/newton/?embed=1&theme=dark`.
+- To follow a toggle, post a message to the frame whenever the page's scheme changes. A frame also says when it is ready, so one that loads late still gets the current scheme:
+
+```html
+<script>
+  const scheme = () => document.body.classList.contains("quarto-dark") ? "dark" : "light"
+  const send = frame => frame.contentWindow?.postMessage({ mathviz: { theme: scheme() } }, "*")
+  const frames = () => document.querySelectorAll('iframe[src*="embed="]')
+  // A frame that has just loaded asks for the scheme.
+  window.addEventListener("message", event => {
+    if (event.data?.mathviz?.embed !== "ready") return
+    for (const frame of frames()) if (frame.contentWindow === event.source) send(frame)
+  })
+  // The page's own toggle: Quarto flips a class on <body>.
+  new MutationObserver(() => frames().forEach(send))
+    .observe(document.body, { attributes: true, attributeFilter: ["class"] })
+</script>
+```
+
+Put the script at the end of the page (it reads `<body>`). On a page that isn't Quarto's, change `scheme` to however the page records its own. The app's site needs both a light and a dark theme for its navbar-and-prose colors to follow; the panels and charts follow either way.
+
 ## Share {#share}
 
 ```yaml

@@ -33,6 +33,28 @@
 // but a page that builds its query string from scratch would drop it, and
 // the next reactive rerender would flash the chrome back in. Same-origin
 // URLs only; a page never passes anything else.
+//
+// The framing page picks the color scheme, since a frame can't see its
+// host's light/dark toggle: theme=dark (or light) in the URL sets it for the
+// first paint, and a message {mathviz: {theme: "dark"}} posted to the frame
+// changes it afterwards. So that a host can send its current scheme to a
+// frame that loads late (loading="lazy"), the frame posts
+// {mathviz: {embed: "ready"}} to its parent once its DOM exists. Only the
+// two scheme names are ever read from a message, so any origin may send one.
+// With neither, the app keeps the scheme its own site would show.
+//
+// Dark is set twice. html.vm-dark, straight away, turns on mathviz's dark
+// tokens (one of the selectors in tokens.css and chart-theme.js) and
+// embed.css paints the page with them, so a dark host never sees a light
+// frame flash. Then, on a site with Quarto's light/dark theme pair, Quarto's
+// own switch is flipped for the Bootstrap half. That switch is
+// toggleColorMode, a const in the classic script Quarto writes at the top of
+// <body>: it swaps the stylesheets and the body class without storing
+// anything, where the public quartoToggleColorScheme would save the host's
+// choice as the reader's preference on this site. Which stylesheet is the
+// "alternate" one depends on the order the site lists its themes in, so it
+// is read from the alternate sheet's data-mode. A site with one theme has
+// neither the function nor the sheet, and gets the tokens alone.
 (function () {
   var embed = new URLSearchParams(location.search).get("embed")
   if (embed == null || embed === "") return
@@ -46,6 +68,27 @@
       if (block === null) block = blocks[0] || null
     }
     if (block !== null) block.classList.add("vm-app-active")
+  })
+  var theme = null
+  var applyTheme = function (next) {
+    if (next !== "dark" && next !== "light") return
+    theme = next
+    document.documentElement.classList.toggle("vm-dark", theme === "dark")
+    if (document.readyState === "loading") return
+    var alternate = document.querySelector("link#quarto-bootstrap.quarto-color-alternate")
+    if (alternate === null || typeof toggleColorMode !== "function") return
+    toggleColorMode(alternate.getAttribute("data-mode") === theme)
+    // As Quarto's own toggle does: charts sized to the window re-measure.
+    window.dispatchEvent(new Event("resize"))
+  }
+  applyTheme(new URLSearchParams(location.search).get("theme"))
+  window.addEventListener("message", function (event) {
+    var message = event.data && event.data.mathviz
+    if (message) applyTheme(message.theme)
+  })
+  document.addEventListener("DOMContentLoaded", function () {
+    applyTheme(theme)
+    if (window.parent !== window) window.parent.postMessage({ mathviz: { embed: "ready" } }, "*")
   })
   var replaceState = history.replaceState.bind(history)
   history.replaceState = function (state, title, url) {

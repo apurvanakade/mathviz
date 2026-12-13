@@ -132,3 +132,13 @@ html.vm-embed .vm-app-active .plotly-box-large {
    * chart-block.css): here the frame decides the height. */
   max-height: none;
 }
+
+/* The host asked for the dark scheme (theme=dark, or a message; see
+ * embed.js): html.vm-dark turns on the dark tokens before anything paints,
+ * and this paints the page with them, so a dark host never sees a light
+ * frame while Quarto's dark stylesheet is still switched off. On a site
+ * with one theme it is the whole of the dark page. */
+html.vm-embed.vm-dark body {
+  background-color: var(--vm-bg);
+  color: var(--vm-text);
+}
