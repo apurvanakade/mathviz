@@ -129,7 +129,7 @@ The quotation above is from @hamming1962; the mean value theorem is in any analy
 
 ## Embedding
 
-Press Share above the palette chart, or add `?embed=palette` to this page's address: the app shows alone, ready for another site's `<iframe>`. The note at the very bottom of every page (`banner.html`) is the site's own chrome, outside the page content; its `data-vm-embed-hide` attribute is what keeps it out of the frame.
+Press Share above the palette chart, or add `?embed=palette` to this page's address: the app shows alone, ready for another site's `<iframe>`. The note at the very bottom of every page (`banner.html`) is the site's own chrome, outside the page content; its `data-vm-embed-hide` attribute is what keeps it out of the frame. Add `&theme=dark` to that address and the framed app is dark whatever this site's toggle says, which is how a dark page asks for a matching frame.
 
 
 ## References

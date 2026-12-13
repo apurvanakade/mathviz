@@ -10,6 +10,10 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- Embed mode: the framing page chooses the app's color scheme. `theme=dark` or `theme=light` in the frame's URL sets it from the first paint, and a message `{mathviz: {theme: "dark"}}` posted to the frame changes it afterwards, so an embedded app can follow its host's light/dark toggle. A frame posts `{mathviz: {embed: "ready"}}` to its parent once it has loaded. The scheme is never stored as the reader's preference on the app's site. The guide's "Site extras" page has the script for the framing page.
+
 ## [1.19.1] - 2026-12-07
 
 ### Fixed
