@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.20.0] - 2026-12-13
+
 ### Added
 
 - Embed mode: the framing page chooses the app's color scheme. `theme=dark` or `theme=light` in the frame's URL sets it from the first paint, and a message `{mathviz: {theme: "dark"}}` posted to the frame changes it afterwards, so an embedded app can follow its host's light/dark toggle. A frame posts `{mathviz: {embed: "ready"}}` to its parent once it has loaded. The scheme is never stored as the reader's preference on the app's site. The guide's "Site extras" page has the script for the framing page.
@@ -650,7 +652,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.19.1...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.20.0...HEAD
+[1.20.0]: https://github.com/apurvanakade/mathviz/compare/v1.19.1...v1.20.0
 [1.19.1]: https://github.com/apurvanakade/mathviz/compare/v1.19.0...v1.19.1
 [1.19.0]: https://github.com/apurvanakade/mathviz/compare/v1.18.0...v1.19.0
 [1.18.0]: https://github.com/apurvanakade/mathviz/compare/v1.17.0...v1.18.0
