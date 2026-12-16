@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.22.0] - 2026-12-16
+
 ### Added
 
 - `vm-figure-row`: a div that puts two or more SVG figures side by side, one child per figure (the figure, or a div with a caption above it). The figures share the row and wrap under each other below 280px each. In a chart block, fullscreen keeps them side by side; without the class, the second figure of a hand-rolled flex row was laid out off the right edge of the screen. The guide's "Markup" page documents it, and the starter's `readouts.qmd` shows it.
@@ -668,7 +670,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.21.0...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.22.0...HEAD
+[1.22.0]: https://github.com/apurvanakade/mathviz/compare/v1.21.0...v1.22.0
 [1.21.0]: https://github.com/apurvanakade/mathviz/compare/v1.20.1...v1.21.0
 [1.20.1]: https://github.com/apurvanakade/mathviz/compare/v1.20.0...v1.20.1
 [1.20.0]: https://github.com/apurvanakade/mathviz/compare/v1.19.1...v1.20.0
