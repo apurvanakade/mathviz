@@ -465,6 +465,7 @@ window.Quarto = {
   <li><a href="#ojs-chart-controls" id="toc-ojs-chart-controls" class="nav-link" data-scroll-target="#ojs-chart-controls"><code>ojs-chart-controls</code></a></li>
   <li><a href="#svg-modebar" id="toc-svg-modebar" class="nav-link" data-scroll-target="#svg-modebar">The SVG modebar</a></li>
   <li><a href="#ojs-svg-block" id="toc-ojs-svg-block" class="nav-link" data-scroll-target="#ojs-svg-block"><code>ojs-svg-block</code></a></li>
+  <li><a href="#vm-figure-row" id="toc-vm-figure-row" class="nav-link" data-scroll-target="#vm-figure-row"><code>vm-figure-row</code></a></li>
   <li><a href="#plotly-box-large" id="toc-plotly-box-large" class="nav-link" data-scroll-target="#plotly-box-large"><code>plotly-box-large</code></a></li>
   </ul></li>
   <li><a href="#prose" id="toc-prose" class="nav-link" data-scroll-target="#prose">Prose</a>
@@ -590,51 +591,56 @@ Authors: Apurva Nakade
 <td>no SVG modebar on that chart</td>
 </tr>
 <tr class="even">
+<td><a href="#vm-figure-row"><code>vm-figure-row</code></a></td>
+<td>a div around two or more SVG figures</td>
+<td>puts them side by side, on the page and in fullscreen</td>
+</tr>
+<tr class="odd">
 <td><a href="#plotly-box-large"><code>plotly-box-large</code></a></td>
 <td>the Plotly graph div</td>
 <td>the one shipped chart size</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#vm-swatch"><code>vm-swatch vm-swatch-alt</code></a> (one modifier per palette color, plus <code>-accent</code>)</td>
 <td>a <code>&lt;span&gt;</code> in prose</td>
 <td>tints a color word with the matching palette color</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#vm-invalid"><code>vm-invalid</code></a></td>
 <td>an <code>&lt;input&gt;</code></td>
 <td>red border and tint for a field that failed validation</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#vm-flow"><code>vm-flow</code></a> and its parts</td>
 <td>nested divs in prose</td>
 <td>a flowchart: boxes joined by arrows, with side inputs, outputs, a loop and named phases</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="../docs/site.html#vm-app"><code>vm-app</code></a></td>
 <td>a div around one app’s controls and chart</td>
 <td>what embedding and the Share button act on (only with those <a href="../docs/site.html">site extras</a> on)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#data-vm-play"><code>data-vm-play="off"</code></a></td>
 <td>a slider or any ancestor</td>
 <td>opt that slider out of the play button</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#data-vm-play-auto"><code>data-vm-play="auto"</code></a></td>
 <td>a slider or any ancestor</td>
 <td>that slider plays by itself while its chart is in view</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#data-vm-play-mode"><code>data-vm-play-mode="…"</code></a></td>
 <td>a slider or any ancestor</td>
 <td>that slider’s play mode (<code>loop</code>, <code>bounce</code>, <code>once</code>) until the reader picks one</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><a href="#data-vm-play-duration"><code>data-vm-play-duration="…"</code></a></td>
 <td>a slider or any ancestor</td>
 <td>how long that slider’s play sweep lasts, in ms</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><a href="#data-example-field"><code>data-example-field="…"</code></a></td>
 <td>a <code>viewof</code> element</td>
 <td>a stable handle for <code>applyExampleParams</code></td>
@@ -654,7 +660,7 @@ Authors: Apurva Nakade
 <p>One wrapping row, bottom-aligned. The <strong>first</strong> control stretches to fill; the <strong>last</strong> takes its natural width; anything between takes its natural width too. That is the shape of most panels: a wide expression field, then a couple of small controls, then a button.</p>
 <div class="ojs-panel ojs-row">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="57" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 56;"><span id="cb2-57"><a href="#cb2-57" aria-hidden="true" tabindex="-1"></a>viewof rowF <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">text</span>({<span class="dt">label</span><span class="op">:</span> <span class="st">"f(x)"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"x^2 - 2"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb2" data-startfrom="58" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 57;"><span id="cb2-58"><a href="#cb2-58" aria-hidden="true" tabindex="-1"></a>viewof rowF <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">text</span>({<span class="dt">label</span><span class="op">:</span> <span class="st">"f(x)"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"x^2 - 2"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-2" data-nodetype="declaration">
 
@@ -662,7 +668,7 @@ Authors: Apurva Nakade
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="61" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 60;"><span id="cb3-61"><a href="#cb3-61" aria-hidden="true" tabindex="-1"></a>viewof rowX0 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">text</span>({<span class="dt">label</span><span class="op">:</span> <span class="st">"x₀"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"1"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb3" data-startfrom="62" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 61;"><span id="cb3-62"><a href="#cb3-62" aria-hidden="true" tabindex="-1"></a>viewof rowX0 <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">text</span>({<span class="dt">label</span><span class="op">:</span> <span class="st">"x₀"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"1"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-3" data-nodetype="declaration">
 
@@ -670,7 +676,7 @@ Authors: Apurva Nakade
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="65" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 64;"><span id="cb4-65"><a href="#cb4-65" aria-hidden="true" tabindex="-1"></a>viewof rowGo <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">button</span>(<span class="st">"Plot"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb4" data-startfrom="66" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 65;"><span id="cb4-66"><a href="#cb4-66" aria-hidden="true" tabindex="-1"></a>viewof rowGo <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">button</span>(<span class="st">"Plot"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-4" data-nodetype="declaration">
 
@@ -695,7 +701,7 @@ Authors: Apurva Nakade
 <p>An auto-fit grid of equal columns (about 200 px each; fewer on narrow screens), bottom-aligned. For a panel of several similar controls where none should dominate.</p>
 <div class="ojs-panel ojs-grid">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="73" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 72;"><span id="cb6-73"><a href="#cb6-73" aria-hidden="true" tabindex="-1"></a>viewof gridA <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"alpha"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="fl">0.5</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb6" data-startfrom="74" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 73;"><span id="cb6-74"><a href="#cb6-74" aria-hidden="true" tabindex="-1"></a>viewof gridA <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">0</span><span class="op">,</span> <span class="dv">1</span>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"alpha"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="fl">0.01</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="fl">0.5</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-5" data-nodetype="declaration">
 
@@ -703,7 +709,7 @@ Authors: Apurva Nakade
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="76" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 75;"><span id="cb7-76"><a href="#cb7-76" aria-hidden="true" tabindex="-1"></a>viewof gridB <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">50</span>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"n"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">10</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb7" data-startfrom="77" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 76;"><span id="cb7-77"><a href="#cb7-77" aria-hidden="true" tabindex="-1"></a>viewof gridB <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">50</span>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"n"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">10</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-6" data-nodetype="declaration">
 
@@ -711,7 +717,7 @@ Authors: Apurva Nakade
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="79" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 78;"><span id="cb8-79"><a href="#cb8-79" aria-hidden="true" tabindex="-1"></a>viewof gridC <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="st">"Euler"</span><span class="op">,</span> <span class="st">"RK4"</span>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"method"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb8" data-startfrom="80" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 79;"><span id="cb8-80"><a href="#cb8-80" aria-hidden="true" tabindex="-1"></a>viewof gridC <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">select</span>([<span class="st">"Euler"</span><span class="op">,</span> <span class="st">"RK4"</span>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"method"</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-7" data-nodetype="declaration">
 
@@ -719,7 +725,7 @@ Authors: Apurva Nakade
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb9" data-startfrom="90" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 89;"><span id="cb9-90"><a href="#cb9-90" aria-hidden="true" tabindex="-1"></a>viewof gridD <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">checkbox</span>([<span class="st">"show error"</span><span class="op">,</span> <span class="st">"show exact"</span>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"overlay"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> [<span class="st">"show exact"</span>]})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb9" data-startfrom="91" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 90;"><span id="cb9-91"><a href="#cb9-91" aria-hidden="true" tabindex="-1"></a>viewof gridD <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">checkbox</span>([<span class="st">"show error"</span><span class="op">,</span> <span class="st">"show exact"</span>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"overlay"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> [<span class="st">"show exact"</span>]})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-8" data-nodetype="declaration">
 
@@ -768,7 +774,7 @@ Authors: Apurva Nakade
 <h2 class="anchored" data-anchor-id="charts">Charts</h2>
 <section id="ojs-chart-block" class="level3">
 <h3 class="anchored" data-anchor-id="ojs-chart-block"><code>ojs-chart-block</code></h3>
-<p>The wrapper around a chart and its companions. A floating <a href="../docs/reference/ui.html#legendOverlay"><code>legendOverlay</code></a> is positioned against it, and it is what the <strong>fullscreen button</strong> enlarges – so a controls bar and legend inside it come along, and the chart keeps its aspect ratio. Two or more charts in one block (side by side, say, in a wrapper div of your own) enlarge together as one figure, keeping your layout of them.</p>
+<p>The wrapper around a chart and its companions. A floating <a href="../docs/reference/ui.html#legendOverlay"><code>legendOverlay</code></a> is positioned against it, and it is what the <strong>fullscreen button</strong> enlarges – so a controls bar and legend inside it come along, and the chart keeps its aspect ratio. Two or more Plotly charts in one block (side by side, say, in a wrapper div of your own) enlarge together as one figure, keeping your layout of them. For SVG figures side by side, use <a href="#vm-figure-row"><code>vm-figure-row</code></a>.</p>
 <p>Every app chart wants one, even a chart that has neither a legend nor controls today. A simple figure drawn with Observable Plot doesn’t (see <a href="../docs/first-chart.html#plotly-or-observable-plot">Plotly or Observable Plot</a>). It also lets a chart in a <code>layout-ncol</code> column shrink with the column instead of forcing it wide.</p>
 </section>
 <section id="ojs-chart-controls" class="level3">
@@ -778,7 +784,7 @@ Authors: Apurva Nakade
 <div class="ojs-chart-block">
 <div class="ojs-chart-controls">
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb11" data-startfrom="94" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 93;"><span id="cb11-94"><a href="#cb11-94" aria-hidden="true" tabindex="-1"></a>viewof ctrlN <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">12</span>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"iterations n"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">4</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb11" data-startfrom="95" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 94;"><span id="cb11-95"><a href="#cb11-95" aria-hidden="true" tabindex="-1"></a>viewof ctrlN <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">range</span>([<span class="dv">1</span><span class="op">,</span> <span class="dv">12</span>]<span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"iterations n"</span><span class="op">,</span> <span class="dt">step</span><span class="op">:</span> <span class="dv">1</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="dv">4</span>})</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-9" data-nodetype="declaration">
 
@@ -787,23 +793,23 @@ Authors: Apurva Nakade
 </div>
 </div>
 <div class="cell">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb12" data-startfrom="98" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 97;"><span id="cb12-98"><a href="#cb12-98" aria-hidden="true" tabindex="-1"></a>{</span>
-<span id="cb12-99"><a href="#cb12-99" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> g <span class="op">=</span> x <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">cos</span>(x)</span>
-<span id="cb12-100"><a href="#cb12-100" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> x <span class="op">=</span> <span class="dv">1</span></span>
-<span id="cb12-101"><a href="#cb12-101" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> xs <span class="op">=</span> [x]<span class="op">,</span> ys <span class="op">=</span> [<span class="dv">0</span>]</span>
-<span id="cb12-102"><a href="#cb12-102" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> ctrlN<span class="op">;</span> i<span class="op">++</span>) { <span class="kw">const</span> gx <span class="op">=</span> <span class="fu">g</span>(x)<span class="op">;</span> xs<span class="op">.</span><span class="fu">push</span>(x<span class="op">,</span> gx)<span class="op">;</span> ys<span class="op">.</span><span class="fu">push</span>(gx<span class="op">,</span> gx)<span class="op">;</span> x <span class="op">=</span> gx }</span>
-<span id="cb12-103"><a href="#cb12-103" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> curveX <span class="op">=</span> []<span class="op">,</span> curveY <span class="op">=</span> []</span>
-<span id="cb12-104"><a href="#cb12-104" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;=</span> <span class="dv">100</span><span class="op">;</span> i<span class="op">++</span>) { <span class="kw">const</span> t <span class="op">=</span> i <span class="op">/</span> <span class="dv">100</span> <span class="op">*</span> <span class="fl">1.6</span><span class="op">;</span> curveX<span class="op">.</span><span class="fu">push</span>(t)<span class="op">;</span> curveY<span class="op">.</span><span class="fu">push</span>(<span class="fu">g</span>(t)) }</span>
-<span id="cb12-105"><a href="#cb12-105" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> div <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(<span class="st">"div"</span>)</span>
-<span id="cb12-106"><a href="#cb12-106" aria-hidden="true" tabindex="-1"></a>  div<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">height</span> <span class="op">=</span> <span class="st">"300px"</span></span>
-<span id="cb12-107"><a href="#cb12-107" aria-hidden="true" tabindex="-1"></a>  Plotly<span class="op">.</span><span class="fu">newPlot</span>(div<span class="op">,</span> [</span>
-<span id="cb12-108"><a href="#cb12-108" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">x</span><span class="op">:</span> curveX<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> curveY<span class="op">,</span> <span class="dt">name</span><span class="op">:</span> <span class="st">"cos x"</span><span class="op">,</span> <span class="dt">line</span><span class="op">:</span> {<span class="dt">color</span><span class="op">:</span> chartColors<span class="op">.</span><span class="at">fn</span>}}<span class="op">,</span></span>
-<span id="cb12-109"><a href="#cb12-109" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">x</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="fl">1.6</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="fl">1.6</span>]<span class="op">,</span> <span class="dt">name</span><span class="op">:</span> <span class="st">"y = x"</span><span class="op">,</span> <span class="dt">line</span><span class="op">:</span> {<span class="dt">color</span><span class="op">:</span> chartColors<span class="op">.</span><span class="at">muted</span><span class="op">,</span> <span class="dt">dash</span><span class="op">:</span> <span class="st">"dot"</span>}}<span class="op">,</span></span>
-<span id="cb12-110"><a href="#cb12-110" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">x</span><span class="op">:</span> xs<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> ys<span class="op">,</span> <span class="dt">name</span><span class="op">:</span> <span class="st">"cobweb"</span><span class="op">,</span> <span class="dt">line</span><span class="op">:</span> {<span class="dt">color</span><span class="op">:</span> chartColors<span class="op">.</span><span class="at">alt</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="fl">1.5</span>}<span class="op">,</span> <span class="dt">mode</span><span class="op">:</span> <span class="st">"lines+markers"</span><span class="op">,</span> <span class="dt">marker</span><span class="op">:</span> {<span class="dt">size</span><span class="op">:</span> <span class="dv">5</span>}}</span>
-<span id="cb12-111"><a href="#cb12-111" aria-hidden="true" tabindex="-1"></a>  ]<span class="op">,</span> {<span class="dt">showlegend</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">xaxis</span><span class="op">:</span> {<span class="dt">range</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="fl">1.6</span>]}<span class="op">,</span> <span class="dt">yaxis</span><span class="op">:</span> {<span class="dt">range</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="fl">1.1</span>]}<span class="op">,</span> <span class="dt">margin</span><span class="op">:</span> {<span class="dt">t</span><span class="op">:</span> <span class="dv">8</span>}})</span>
-<span id="cb12-112"><a href="#cb12-112" aria-hidden="true" tabindex="-1"></a>  VM<span class="op">.</span><span class="at">plotting</span><span class="op">.</span><span class="fu">autoResize</span>(div)</span>
-<span id="cb12-113"><a href="#cb12-113" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> div</span>
-<span id="cb12-114"><a href="#cb12-114" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code hidden" id="cb12" data-startfrom="99" data-source-offset="0"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript" style="counter-reset: source-line 98;"><span id="cb12-99"><a href="#cb12-99" aria-hidden="true" tabindex="-1"></a>{</span>
+<span id="cb12-100"><a href="#cb12-100" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> g <span class="op">=</span> x <span class="kw">=&gt;</span> <span class="bu">Math</span><span class="op">.</span><span class="fu">cos</span>(x)</span>
+<span id="cb12-101"><a href="#cb12-101" aria-hidden="true" tabindex="-1"></a>  <span class="kw">let</span> x <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb12-102"><a href="#cb12-102" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> xs <span class="op">=</span> [x]<span class="op">,</span> ys <span class="op">=</span> [<span class="dv">0</span>]</span>
+<span id="cb12-103"><a href="#cb12-103" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;</span> ctrlN<span class="op">;</span> i<span class="op">++</span>) { <span class="kw">const</span> gx <span class="op">=</span> <span class="fu">g</span>(x)<span class="op">;</span> xs<span class="op">.</span><span class="fu">push</span>(x<span class="op">,</span> gx)<span class="op">;</span> ys<span class="op">.</span><span class="fu">push</span>(gx<span class="op">,</span> gx)<span class="op">;</span> x <span class="op">=</span> gx }</span>
+<span id="cb12-104"><a href="#cb12-104" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> curveX <span class="op">=</span> []<span class="op">,</span> curveY <span class="op">=</span> []</span>
+<span id="cb12-105"><a href="#cb12-105" aria-hidden="true" tabindex="-1"></a>  <span class="cf">for</span> (<span class="kw">let</span> i <span class="op">=</span> <span class="dv">0</span><span class="op">;</span> i <span class="op">&lt;=</span> <span class="dv">100</span><span class="op">;</span> i<span class="op">++</span>) { <span class="kw">const</span> t <span class="op">=</span> i <span class="op">/</span> <span class="dv">100</span> <span class="op">*</span> <span class="fl">1.6</span><span class="op">;</span> curveX<span class="op">.</span><span class="fu">push</span>(t)<span class="op">;</span> curveY<span class="op">.</span><span class="fu">push</span>(<span class="fu">g</span>(t)) }</span>
+<span id="cb12-106"><a href="#cb12-106" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> div <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(<span class="st">"div"</span>)</span>
+<span id="cb12-107"><a href="#cb12-107" aria-hidden="true" tabindex="-1"></a>  div<span class="op">.</span><span class="at">style</span><span class="op">.</span><span class="at">height</span> <span class="op">=</span> <span class="st">"300px"</span></span>
+<span id="cb12-108"><a href="#cb12-108" aria-hidden="true" tabindex="-1"></a>  Plotly<span class="op">.</span><span class="fu">newPlot</span>(div<span class="op">,</span> [</span>
+<span id="cb12-109"><a href="#cb12-109" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">x</span><span class="op">:</span> curveX<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> curveY<span class="op">,</span> <span class="dt">name</span><span class="op">:</span> <span class="st">"cos x"</span><span class="op">,</span> <span class="dt">line</span><span class="op">:</span> {<span class="dt">color</span><span class="op">:</span> chartColors<span class="op">.</span><span class="at">fn</span>}}<span class="op">,</span></span>
+<span id="cb12-110"><a href="#cb12-110" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">x</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="fl">1.6</span>]<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="fl">1.6</span>]<span class="op">,</span> <span class="dt">name</span><span class="op">:</span> <span class="st">"y = x"</span><span class="op">,</span> <span class="dt">line</span><span class="op">:</span> {<span class="dt">color</span><span class="op">:</span> chartColors<span class="op">.</span><span class="at">muted</span><span class="op">,</span> <span class="dt">dash</span><span class="op">:</span> <span class="st">"dot"</span>}}<span class="op">,</span></span>
+<span id="cb12-111"><a href="#cb12-111" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">x</span><span class="op">:</span> xs<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> ys<span class="op">,</span> <span class="dt">name</span><span class="op">:</span> <span class="st">"cobweb"</span><span class="op">,</span> <span class="dt">line</span><span class="op">:</span> {<span class="dt">color</span><span class="op">:</span> chartColors<span class="op">.</span><span class="at">alt</span><span class="op">,</span> <span class="dt">width</span><span class="op">:</span> <span class="fl">1.5</span>}<span class="op">,</span> <span class="dt">mode</span><span class="op">:</span> <span class="st">"lines+markers"</span><span class="op">,</span> <span class="dt">marker</span><span class="op">:</span> {<span class="dt">size</span><span class="op">:</span> <span class="dv">5</span>}}</span>
+<span id="cb12-112"><a href="#cb12-112" aria-hidden="true" tabindex="-1"></a>  ]<span class="op">,</span> {<span class="dt">showlegend</span><span class="op">:</span> <span class="kw">false</span><span class="op">,</span> <span class="dt">xaxis</span><span class="op">:</span> {<span class="dt">range</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="fl">1.6</span>]}<span class="op">,</span> <span class="dt">yaxis</span><span class="op">:</span> {<span class="dt">range</span><span class="op">:</span> [<span class="dv">0</span><span class="op">,</span> <span class="fl">1.1</span>]}<span class="op">,</span> <span class="dt">margin</span><span class="op">:</span> {<span class="dt">t</span><span class="op">:</span> <span class="dv">8</span>}})</span>
+<span id="cb12-113"><a href="#cb12-113" aria-hidden="true" tabindex="-1"></a>  VM<span class="op">.</span><span class="at">plotting</span><span class="op">.</span><span class="fu">autoResize</span>(div)</span>
+<span id="cb12-114"><a href="#cb12-114" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> div</span>
+<span id="cb12-115"><a href="#cb12-115" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-display">
 <div id="ojs-cell-10" data-nodetype="expression">
 
@@ -832,6 +838,15 @@ Authors: Apurva Nakade
 <section id="ojs-svg-block" class="level3">
 <h3 class="anchored" data-anchor-id="ojs-svg-block"><code>ojs-svg-block</code></h3>
 <p>For a chart drawn as a <strong>hand-built <code>&lt;svg&gt;</code></strong>, which the library can’t tell from an icon. Put it on the same element as <code>ojs-chart-block</code> (<code>class="ojs-chart-block ojs-svg-block"</code>), and the block’s SVG gets the <a href="#svg-modebar">SVG modebar</a>, exactly as an Observable Plot chart does. An Observable Plot chart doesn’t need it.</p>
+</section>
+<section id="vm-figure-row" class="level3">
+<h3 class="anchored" data-anchor-id="vm-figure-row"><code>vm-figure-row</code></h3>
+<p>For two or more <strong>SVG figures side by side</strong>, such as a pair of diagrams to compare. Put it on a div with one child per figure: the figure itself, or a div holding a caption and the figure.</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode html code-with-copy"><code class="sourceCode html"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;</span><span class="kw">div</span><span class="ot"> class</span><span class="op">=</span><span class="st">"vm-figure-row"</span><span class="dt">&gt;</span></span>
+<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;&lt;</span><span class="kw">p</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>Before<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span> <span class="co">&lt;!-- the first figure --&gt;</span> <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  <span class="dt">&lt;</span><span class="kw">div</span><span class="dt">&gt;&lt;</span><span class="kw">p</span><span class="dt">&gt;&lt;</span><span class="kw">b</span><span class="dt">&gt;</span>After<span class="dt">&lt;/</span><span class="kw">b</span><span class="dt">&gt;&lt;/</span><span class="kw">p</span><span class="dt">&gt;</span> <span class="co">&lt;!-- the second figure --&gt;</span> <span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span>
+<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a><span class="dt">&lt;/</span><span class="kw">div</span><span class="dt">&gt;</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>The figures share the row equally, and wrap under each other when one would be narrower than 280 px. In a <a href="#ojs-chart-block">chart block</a>, fullscreen keeps them side by side, each caption above its figure. Build the row in one cell, so that every figure is inside it.</p>
 </section>
 <section id="plotly-box-large" class="level3">
 <h3 class="anchored" data-anchor-id="plotly-box-large"><code>plotly-box-large</code></h3>
@@ -909,14 +924,14 @@ Authors: Apurva Nakade
 <section id="vm-invalid" class="level3">
 <h3 class="anchored" data-anchor-id="vm-invalid"><code>vm-invalid</code></h3>
 <p>A red border and tint on an <code>&lt;input&gt;</code> – for a field whose value failed to parse. <strong>Nothing in the library adds it</strong>; a page toggles it from the cell that validates:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb14"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>viewof x0 <span class="op">=</span> {</span>
-<span id="cb14-2"><a href="#cb14-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> view <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">text</span>({<span class="dt">label</span><span class="op">:</span> <span class="st">"x₀"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"1"</span>})</span>
-<span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a>  view<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"input"</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
-<span id="cb14-4"><a href="#cb14-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> ok <span class="op">=</span> VM<span class="op">.</span><span class="at">expressions</span><span class="op">.</span><span class="fu">makeNumber</span>(math<span class="op">,</span> view<span class="op">.</span><span class="at">value</span>) <span class="op">!==</span> <span class="kw">null</span></span>
-<span id="cb14-5"><a href="#cb14-5" aria-hidden="true" tabindex="-1"></a>    view<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"input"</span>)<span class="op">.</span><span class="at">classList</span><span class="op">.</span><span class="fu">toggle</span>(<span class="st">"vm-invalid"</span><span class="op">,</span> <span class="op">!</span>ok)</span>
-<span id="cb14-6"><a href="#cb14-6" aria-hidden="true" tabindex="-1"></a>  })</span>
-<span id="cb14-7"><a href="#cb14-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> view</span>
-<span id="cb14-8"><a href="#cb14-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>viewof x0 <span class="op">=</span> {</span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> view <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">text</span>({<span class="dt">label</span><span class="op">:</span> <span class="st">"x₀"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"1"</span>})</span>
+<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>  view<span class="op">.</span><span class="fu">addEventListener</span>(<span class="st">"input"</span><span class="op">,</span> () <span class="kw">=&gt;</span> {</span>
+<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a>    <span class="kw">const</span> ok <span class="op">=</span> VM<span class="op">.</span><span class="at">expressions</span><span class="op">.</span><span class="fu">makeNumber</span>(math<span class="op">,</span> view<span class="op">.</span><span class="at">value</span>) <span class="op">!==</span> <span class="kw">null</span></span>
+<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a>    view<span class="op">.</span><span class="fu">querySelector</span>(<span class="st">"input"</span>)<span class="op">.</span><span class="at">classList</span><span class="op">.</span><span class="fu">toggle</span>(<span class="st">"vm-invalid"</span><span class="op">,</span> <span class="op">!</span>ok)</span>
+<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> view</span>
+<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>It pairs with <a href="../docs/reference/plotting.html#emptyState"><code>emptyState</code></a>: the field says <em>what</em> is wrong, the chart says <em>that</em> something is.</p>
 <p><input class="vm-invalid" value="1/0 + " readonly="" style="max-width: 12em" aria-label="an input with vm-invalid"></p>
 </section>
@@ -1000,49 +1015,49 @@ Authors: Apurva Nakade
 <p>A flow with no side boxes and no loop is a single centered column at every width.</p>
 <p>Write the loop’s label to say where it goes (“back to Step”): it is real text, so a screen reader hears it, while the lines and arrows are decoration hidden from assistive technology. A loop’s two end steps can’t have a <code>vm-flow-out</code> box, since the loop runs through that column; steps between them can.</p>
 <p>Write the boxes in <strong>reading order</strong>: an input before the box it feeds, an output after it. That is the order they stack in on a screen 760px wide or less, where the side columns don’t fit: one column, a down arrow before every box, and the loop’s label as a “↺” line under the <code>-from</code> step.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a>:::::: {.vm-flow}</span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a>::::: {.vm-flow-step}</span>
-<span id="cb15-3"><a href="#cb15-3" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box}</span>
-<span id="cb15-4"><a href="#cb15-4" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Start</span><span class="co">]</span>{.vm-flow-label}</span>
-<span id="cb15-5"><a href="#cb15-5" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-6"><a href="#cb15-6" aria-hidden="true" tabindex="-1"></a>an initial guess $x_0$</span>
-<span id="cb15-7"><a href="#cb15-7" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb15-8"><a href="#cb15-8" aria-hidden="true" tabindex="-1"></a>:::::</span>
-<span id="cb15-9"><a href="#cb15-9" aria-hidden="true" tabindex="-1"></a>::::: {.vm-flow-step .vm-flow-loop-to}</span>
-<span id="cb15-10"><a href="#cb15-10" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box}</span>
-<span id="cb15-11"><a href="#cb15-11" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Step</span><span class="co">]</span>{.vm-flow-label}</span>
-<span id="cb15-12"><a href="#cb15-12" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-13"><a href="#cb15-13" aria-hidden="true" tabindex="-1"></a>$x_{n+1} = x_n - f(x_n) / f'(x_n)$</span>
-<span id="cb15-14"><a href="#cb15-14" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb15-15"><a href="#cb15-15" aria-hidden="true" tabindex="-1"></a>:::::</span>
-<span id="cb15-16"><a href="#cb15-16" aria-hidden="true" tabindex="-1"></a>::::: {.vm-flow-step}</span>
-<span id="cb15-17"><a href="#cb15-17" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box .vm-flow-in}</span>
-<span id="cb15-18"><a href="#cb15-18" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Tolerance</span><span class="co">]</span>{.vm-flow-label}</span>
-<span id="cb15-19"><a href="#cb15-19" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-20"><a href="#cb15-20" aria-hidden="true" tabindex="-1"></a>$\varepsilon$</span>
-<span id="cb15-21"><a href="#cb15-21" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb15-22"><a href="#cb15-22" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box}</span>
-<span id="cb15-23"><a href="#cb15-23" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Check</span><span class="co">]</span>{.vm-flow-label}</span>
-<span id="cb15-24"><a href="#cb15-24" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-25"><a href="#cb15-25" aria-hidden="true" tabindex="-1"></a>stop if $|x_{n+1} - x_n| &lt; \varepsilon$</span>
-<span id="cb15-26"><a href="#cb15-26" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb15-27"><a href="#cb15-27" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box .vm-flow-out}</span>
-<span id="cb15-28"><a href="#cb15-28" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Output</span><span class="co">]</span>{.vm-flow-label}</span>
-<span id="cb15-29"><a href="#cb15-29" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-30"><a href="#cb15-30" aria-hidden="true" tabindex="-1"></a>the root estimate $x_{n+1}$</span>
-<span id="cb15-31"><a href="#cb15-31" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb15-32"><a href="#cb15-32" aria-hidden="true" tabindex="-1"></a>:::::</span>
-<span id="cb15-33"><a href="#cb15-33" aria-hidden="true" tabindex="-1"></a>::::: {.vm-flow-step .vm-flow-loop-from}</span>
-<span id="cb15-34"><a href="#cb15-34" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box}</span>
-<span id="cb15-35"><a href="#cb15-35" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Continue</span><span class="co">]</span>{.vm-flow-label}</span>
-<span id="cb15-36"><a href="#cb15-36" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb15-37"><a href="#cb15-37" aria-hidden="true" tabindex="-1"></a>$n \leftarrow n + 1$</span>
-<span id="cb15-38"><a href="#cb15-38" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb15-39"><a href="#cb15-39" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-loop-label}</span>
-<span id="cb15-40"><a href="#cb15-40" aria-hidden="true" tabindex="-1"></a>back to Step</span>
-<span id="cb15-41"><a href="#cb15-41" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb15-42"><a href="#cb15-42" aria-hidden="true" tabindex="-1"></a>:::::</span>
-<span id="cb15-43"><a href="#cb15-43" aria-hidden="true" tabindex="-1"></a>::::::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>:::::: {.vm-flow}</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>::::: {.vm-flow-step}</span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box}</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Start</span><span class="co">]</span>{.vm-flow-label}</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a>an initial guess $x_0$</span>
+<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>:::::</span>
+<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>::::: {.vm-flow-step .vm-flow-loop-to}</span>
+<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box}</span>
+<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Step</span><span class="co">]</span>{.vm-flow-label}</span>
+<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>$x_{n+1} = x_n - f(x_n) / f'(x_n)$</span>
+<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>:::::</span>
+<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a>::::: {.vm-flow-step}</span>
+<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box .vm-flow-in}</span>
+<span id="cb16-18"><a href="#cb16-18" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Tolerance</span><span class="co">]</span>{.vm-flow-label}</span>
+<span id="cb16-19"><a href="#cb16-19" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-20"><a href="#cb16-20" aria-hidden="true" tabindex="-1"></a>$\varepsilon$</span>
+<span id="cb16-21"><a href="#cb16-21" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-22"><a href="#cb16-22" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box}</span>
+<span id="cb16-23"><a href="#cb16-23" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Check</span><span class="co">]</span>{.vm-flow-label}</span>
+<span id="cb16-24"><a href="#cb16-24" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-25"><a href="#cb16-25" aria-hidden="true" tabindex="-1"></a>stop if $|x_{n+1} - x_n| &lt; \varepsilon$</span>
+<span id="cb16-26"><a href="#cb16-26" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-27"><a href="#cb16-27" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box .vm-flow-out}</span>
+<span id="cb16-28"><a href="#cb16-28" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Output</span><span class="co">]</span>{.vm-flow-label}</span>
+<span id="cb16-29"><a href="#cb16-29" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-30"><a href="#cb16-30" aria-hidden="true" tabindex="-1"></a>the root estimate $x_{n+1}$</span>
+<span id="cb16-31"><a href="#cb16-31" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-32"><a href="#cb16-32" aria-hidden="true" tabindex="-1"></a>:::::</span>
+<span id="cb16-33"><a href="#cb16-33" aria-hidden="true" tabindex="-1"></a>::::: {.vm-flow-step .vm-flow-loop-from}</span>
+<span id="cb16-34"><a href="#cb16-34" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box}</span>
+<span id="cb16-35"><a href="#cb16-35" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Continue</span><span class="co">]</span>{.vm-flow-label}</span>
+<span id="cb16-36"><a href="#cb16-36" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-37"><a href="#cb16-37" aria-hidden="true" tabindex="-1"></a>$n \leftarrow n + 1$</span>
+<span id="cb16-38"><a href="#cb16-38" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-39"><a href="#cb16-39" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-loop-label}</span>
+<span id="cb16-40"><a href="#cb16-40" aria-hidden="true" tabindex="-1"></a>back to Step</span>
+<span id="cb16-41"><a href="#cb16-41" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb16-42"><a href="#cb16-42" aria-hidden="true" tabindex="-1"></a>:::::</span>
+<span id="cb16-43"><a href="#cb16-43" aria-hidden="true" tabindex="-1"></a>::::::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>renders as</p>
 <div class="vm-flow">
 <div class="vm-flow-step">
@@ -1084,23 +1099,23 @@ Authors: Apurva Nakade
 <section id="phases" class="level4">
 <h4 class="anchored" data-anchor-id="phases">Phases</h4>
 <p>When an algorithm’s steps fall into named phases (the predict and update halves of a Kalman filter), put <code>vm-flow-phase</code> on every step of a phase and a <code>vm-flow-phase-label</code> div at the start of its first step. The label is what starts a phase, so two phases can sit back to back, and a step without the class ends the one before it. The outline goes around the steps’ center boxes only: an input box feeds the phase from outside, and an output box is read out of it. Phases and the loop are independent; the loop can start and end inside phases. On a narrow screen a phase is a rule down its steps’ left edge, under its label.</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a>::::: {.vm-flow-step .vm-flow-phase .vm-flow-loop-to}</span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-phase-label}</span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>Predict</span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box}</span>
-<span id="cb16-6"><a href="#cb16-6" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Grow variance</span><span class="co">]</span>{.vm-flow-label}</span>
-<span id="cb16-7"><a href="#cb16-7" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb16-8"><a href="#cb16-8" aria-hidden="true" tabindex="-1"></a>$\bar P_i \leftarrow P_{i-1} + Q$</span>
-<span id="cb16-9"><a href="#cb16-9" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb16-10"><a href="#cb16-10" aria-hidden="true" tabindex="-1"></a>:::::</span>
-<span id="cb16-11"><a href="#cb16-11" aria-hidden="true" tabindex="-1"></a>::::: {.vm-flow-step .vm-flow-phase}</span>
-<span id="cb16-12"><a href="#cb16-12" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-phase-label}</span>
-<span id="cb16-13"><a href="#cb16-13" aria-hidden="true" tabindex="-1"></a>Update</span>
-<span id="cb16-14"><a href="#cb16-14" aria-hidden="true" tabindex="-1"></a>:::</span>
-<span id="cb16-15"><a href="#cb16-15" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box}</span>
-<span id="cb16-16"><a href="#cb16-16" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Compute gain</span><span class="co">]</span>{.vm-flow-label}</span>
-<span id="cb16-17"><a href="#cb16-17" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>::::: {.vm-flow-step .vm-flow-phase .vm-flow-loop-to}</span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-phase-label}</span>
+<span id="cb17-3"><a href="#cb17-3" aria-hidden="true" tabindex="-1"></a>Predict</span>
+<span id="cb17-4"><a href="#cb17-4" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb17-5"><a href="#cb17-5" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box}</span>
+<span id="cb17-6"><a href="#cb17-6" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Grow variance</span><span class="co">]</span>{.vm-flow-label}</span>
+<span id="cb17-7"><a href="#cb17-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb17-8"><a href="#cb17-8" aria-hidden="true" tabindex="-1"></a>$\bar P_i \leftarrow P_{i-1} + Q$</span>
+<span id="cb17-9"><a href="#cb17-9" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb17-10"><a href="#cb17-10" aria-hidden="true" tabindex="-1"></a>:::::</span>
+<span id="cb17-11"><a href="#cb17-11" aria-hidden="true" tabindex="-1"></a>::::: {.vm-flow-step .vm-flow-phase}</span>
+<span id="cb17-12"><a href="#cb17-12" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-phase-label}</span>
+<span id="cb17-13"><a href="#cb17-13" aria-hidden="true" tabindex="-1"></a>Update</span>
+<span id="cb17-14"><a href="#cb17-14" aria-hidden="true" tabindex="-1"></a>:::</span>
+<span id="cb17-15"><a href="#cb17-15" aria-hidden="true" tabindex="-1"></a>::: {.vm-flow-box}</span>
+<span id="cb17-16"><a href="#cb17-16" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">Compute gain</span><span class="co">]</span>{.vm-flow-label}</span>
+<span id="cb17-17"><a href="#cb17-17" aria-hidden="true" tabindex="-1"></a>...</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>renders, with the rest of a Kalman filter, as</p>
 <div class="vm-flow">
 <div class="vm-flow-step">
@@ -1168,22 +1183,22 @@ Authors: Apurva Nakade
 <section id="data-vm-play-mode" class="level3">
 <h3 class="anchored" data-anchor-id="data-vm-play-mode"><code>data-vm-play-mode="&lt;mode&gt;"</code></h3>
 <p>On a range slider <strong>or any ancestor</strong>: the mode that slider plays in, <code>loop</code>, <code>bounce</code> or <code>once</code>, in place of the built-in <code>once</code>. It is a default: a reader who has picked a mode in the playback menu, on any page of the site, keeps their pick. With <code>data-vm-play="auto"</code> it makes an animation that is running, and keeps running, when the reader reaches it:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a>::: {.ojs-chart-controls data-vm-play="auto" data-vm-play-mode="loop"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>::: {.ojs-chart-controls data-vm-play="auto" data-vm-play-mode="loop"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="data-vm-play-duration" class="level3">
 <h3 class="anchored" data-anchor-id="data-vm-play-duration"><code>data-vm-play-duration="&lt;ms&gt;"</code></h3>
 <p>On a range slider <strong>or any ancestor</strong>: how long one end-to-end sweep of the play button lasts at 1× speed, in milliseconds. Without it a sweep is paced by the slider’s number of stops, which suits a slider of iterations. Give it to a slider of time, so the motion replays at the pace you choose however fine its step:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a>::: {.ojs-chart-controls data-vm-play-duration="2500"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>::: {.ojs-chart-controls data-vm-play-duration="2500"}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For smooth motion give that slider a step small enough for a new value on every frame: about <code>(max − min) / (0.06 × ms)</code> or less.</p>
 </section>
 <section id="data-example-field" class="level3">
 <h3 class="anchored" data-anchor-id="data-example-field"><code>data-example-field="&lt;name&gt;"</code></h3>
 <p>On a <code>viewof</code> element, set by the cell that creates it, as a stable handle for <a href="../docs/reference/ui.html#applyExampleParams"><code>applyExampleParams</code></a>:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a>viewof fx <span class="op">=</span> {</span>
-<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> view <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">text</span>({<span class="dt">label</span><span class="op">:</span> <span class="st">"f(x)"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"sin(x)"</span>})</span>
-<span id="cb19-3"><a href="#cb19-3" aria-hidden="true" tabindex="-1"></a>  view<span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">exampleField</span> <span class="op">=</span> <span class="st">"fx"</span></span>
-<span id="cb19-4"><a href="#cb19-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> view</span>
-<span id="cb19-5"><a href="#cb19-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb20"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb20-1"><a href="#cb20-1" aria-hidden="true" tabindex="-1"></a>viewof fx <span class="op">=</span> {</span>
+<span id="cb20-2"><a href="#cb20-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> view <span class="op">=</span> Inputs<span class="op">.</span><span class="fu">text</span>({<span class="dt">label</span><span class="op">:</span> <span class="st">"f(x)"</span><span class="op">,</span> <span class="dt">value</span><span class="op">:</span> <span class="st">"sin(x)"</span>})</span>
+<span id="cb20-3"><a href="#cb20-3" aria-hidden="true" tabindex="-1"></a>  view<span class="op">.</span><span class="at">dataset</span><span class="op">.</span><span class="at">exampleField</span> <span class="op">=</span> <span class="st">"fx"</span></span>
+<span id="cb20-4"><a href="#cb20-4" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> view</span>
+<span id="cb20-5"><a href="#cb20-5" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>The page’s <code>fieldSelectors</code> map is then <code>{fx: '[data-example-field="fx"]', …}</code>. Selectors rather than references, for a reason that entry explains.</p>
 
 
