@@ -1,0 +1,55 @@
+---
+title: "Margin note"
+---
+
+<!--
+Copyright (c) 2026 Apurva Nakade. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Apurva Nakade
+-->
+
+<!-- A page with margin content. Quarto then lays <main> and the section
+     holding the note out as `page-columns page-full` grids of their own,
+     whose children sit in the reading column; the check asserts that in a
+     frame the app still spans the frame's width. -->
+
+```{ojs}
+//| output: false
+VM = window.VM
+vmTheme = Generators.observe(notify => VM.plotting.onThemeChange(notify))
+chartColors = VM.plotting.colors(vmTheme)
+marginPlot = VM.plotting.persistentPlot({height: "320px"})
+```
+
+## A wave
+
+The amplitude scales a sine wave.
+
+::: {.column-margin}
+A margin note, which makes this section and the page's `<main>` page-full grids.
+:::
+
+<div class="vm-app" id="wave">
+
+<div class="ojs-chart-block">
+
+<div class="ojs-chart-controls">
+
+```{ojs}
+viewof marginAmp = Inputs.range([0, 2], {step: 0.1, value: 1, label: "Amplitude"})
+```
+
+</div>
+
+```{ojs}
+//| output: false
+marginPlot([{
+  x: Array.from({length: 101}, (_, i) => i / 10),
+  y: Array.from({length: 101}, (_, i) => marginAmp * Math.sin(i / 10)),
+  mode: "lines", line: {color: chartColors.fn}, showlegend: false
+}], {yaxis: {range: [-2.2, 2.2]}}, VM.plotting.config())
+```
+
+</div>
+
+</div>

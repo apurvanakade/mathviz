@@ -88,7 +88,7 @@ const pageOptionsDir = path.join(repoRoot, 'fixtures', 'page-options')
 // their CDNs; every later load is served from the shared context's cache.
 const navigationTimeoutMs = 60000
 const settleTimeoutMs = 30000
-const pages = ['index.html', 'sliders.html', 'multi.html', 'quiet.html']
+const pages = ['index.html', 'sliders.html', 'multi.html', 'quiet.html', 'margin.html']
 const listingPages = ['cards.html']
 const pageOptionsPages = ['posts.html']
 const dragPages = ['drag.html']
@@ -1041,8 +1041,8 @@ async function checkPage(context, base, relPath) {
   if (await embed.evaluate(() => !!document.getElementById('vm-sidebar-rail'))) {
     errors.push('embed: the sidebar rail is on an embedded page')
   }
-  // The frame hides the sidebar; its grid track must go with it, or the app
-  // sits right of centre (the rail's grid applies in a frame for this).
+  // The frame hides the sidebar and the margin; the app must sit centred
+  // between them (embed.css spans the content across the screen insets).
   const offCentre = await embed.evaluate(() => {
     const app = document.querySelector('.vm-app-active')
     if (!app) return 0
