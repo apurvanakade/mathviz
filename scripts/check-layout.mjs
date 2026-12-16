@@ -1050,6 +1050,15 @@ async function checkPage(context, base, relPath) {
     return Math.round(r.left + r.width / 2 - document.documentElement.clientWidth / 2)
   })
   if (Math.abs(offCentre) > 14) errors.push(`embed: the app is ${offCentre}px off the frame's centre`)
+  // The frame's width is the host's to choose: the app spans it but for
+  // Quarto's gutter, rather than keeping the page's reading column.
+  const sideBand = await embed.evaluate(() => {
+    const app = document.querySelector('.vm-app-active')
+    if (!app) return 0
+    const r = app.getBoundingClientRect()
+    return Math.round(Math.max(r.left, document.documentElement.clientWidth - r.right))
+  })
+  if (sideBand > 40) errors.push(`embed: the app leaves a ${sideBand}px band beside it instead of filling the frame's width`)
   // embed=1 shows the page's first .vm-app; when that has an id, insist on it.
   const firstId = await embed.evaluate(() => {
     const first = document.querySelector('.vm-app')
