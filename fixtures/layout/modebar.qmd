@@ -18,7 +18,10 @@ Authors: Apurva Nakade
        #hand-built a hand-built <svg> in .ojs-chart-block.ojs-svg-block: one bar.
        #plotly     a Plotly chart and a Plot chart in one block: no bar
                    showing (Plotly's modebar has fullscreen).
-       #ramp       Plot's color-ramp legend alone in a cell: no bar. -->
+       #ramp       Plot's color-ramp legend alone in a cell: no bar.
+       #figure-row two captioned Plot figures in a .vm-figure-row in a
+                   block: side by side on a desktop, stacked on a phone,
+                   both on screen and side by side in fullscreen. -->
 
 ```{ojs}
 //| output: false
@@ -123,5 +126,26 @@ Plot.plot(VM.plotting.plotOptions({width: 300, height: 120, marks: [Plot.dot([[0
 ```{ojs}
 Plot.legend({color: {type: "linear", domain: [0, 1]}, width: 320})
 ```
+
+</div>
+
+<div id="figure-row">
+
+<div class="ojs-chart-block">
+
+```{ojs}
+{
+  const figure = (color) => Plot.plot(VM.plotting.plotOptions({
+    width: 300, height: 200,
+    marks: [Plot.dot([[0, 0], [1, 1], [2, 0]], {fill: color})]
+  }))
+  return html`<div class="vm-figure-row">
+    <div><p><b>Left</b></p>${figure(chartColors.fn)}</div>
+    <div><p><b>Right</b></p>${figure(chartColors.alt)}</div>
+  </div>`
+}
+```
+
+</div>
 
 </div>

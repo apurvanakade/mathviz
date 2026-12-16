@@ -58,7 +58,9 @@
 //     bar on the wrong host, not at the figure's corner, rebuilt by a
 //     re-run, shown on a chart that opted out, a Plotly block or a color
 //     legend; a bare Plot cell moved by it; fullscreen enlarging anything
-//     but the host, or not letterboxing the figure;
+//     but the host, or not letterboxing the figure; two figures in a
+//     .vm-figure-row not side by side on a desktop, not stacked on a
+//     phone, or not both on screen side by side in fullscreen;
 //   - an overlay legend under the Plotly modebar while the chart is
 //     hovered (a top-right one at rest, or any one dragged there), or a
 //     legend row the modebar keeps from being clicked.
@@ -1610,6 +1612,61 @@ async function modebarProblems(page) {
   return problems
 }
 
+// The two figures of the #figure-row case (see modebar.qmd): their boxes,
+// and the window's size.
+function figureRowBoxes() {
+  const figures = [...document.querySelectorAll('#figure-row .vm-figure-row > * svg')]
+  return {
+    figures: figures.map((svg) => {
+      const r = svg.getBoundingClientRect()
+      return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }
+    }),
+    width: window.innerWidth,
+    height: window.innerHeight
+  }
+}
+
+// Side by side: same top, the second to the right of the first. Stacked:
+// the second below the first.
+function figureRowArrangement(figures) {
+  const [a, b] = figures
+  if (Math.abs(a.top - b.top) < 2 && b.left >= a.right - 1) return 'side by side'
+  if (b.top >= a.bottom - 1) return 'stacked'
+  return 'overlapping'
+}
+
+async function figureRowProblems(page, label) {
+  const problems = []
+  const page0 = await page.evaluate(figureRowBoxes)
+  if (page0.figures.length !== 2) return [`${label}: #figure-row: ${page0.figures.length} figure(s), expected 2`]
+  const expected = label === 'phone' ? 'stacked' : 'side by side'
+  const arrangement = figureRowArrangement(page0.figures)
+  if (arrangement !== expected) problems.push(`${label}: #figure-row: the figures are ${arrangement} on the page, expected ${expected}`)
+  if (label === 'phone') return problems
+  // Fullscreen keeps them side by side, both inside the screen: as a
+  // wrapping column (the letterbox chain's) the row put its second figure
+  // off the right edge.
+  await page.locator('#figure-row svg.vm-fs-figure').first().hover()
+  await page.locator('#figure-row .vm-svg-modebar-button[data-vm-button="fullscreen"]').click({ timeout: 2000 }).catch(() => {})
+  await page.waitForTimeout(500)
+  const opened = await page.evaluate(() => document.fullscreenElement === document.querySelector('#figure-row .ojs-chart-block'))
+  if (!opened) {
+    problems.push(`${label}: #figure-row: fullscreen did not enlarge the block`)
+  } else {
+    const fs = await page.evaluate(figureRowBoxes)
+    const fsArrangement = figureRowArrangement(fs.figures)
+    if (fsArrangement !== 'side by side') problems.push(`${label}: #figure-row: the figures are ${fsArrangement} in fullscreen, expected side by side`)
+    fs.figures.forEach((f, i) => {
+      if (f.width < 1 || f.height < 1 || f.left < -1 || f.top < -1 || f.right > fs.width + 1 || f.bottom > fs.height + 1) {
+        problems.push(`${label}: #figure-row: figure ${i + 1} is not on screen in fullscreen (${Math.round(f.width)}x${Math.round(f.height)} at ${Math.round(f.left)},${Math.round(f.top)} in ${fs.width}x${fs.height})`)
+      }
+    })
+  }
+  await page.evaluate(() => document.fullscreenElement && document.exitFullscreen())
+  await page.waitForTimeout(300)
+  return problems
+}
+
 async function checkModebarPage(context, base, relPath) {
   const errors = []
   const page = await context.newPage()
@@ -1621,7 +1678,16 @@ async function checkModebarPage(context, base, relPath) {
   // whenAdded runs a frame after the last cell lands.
   await page.waitForTimeout(300)
   for (const problem of await modebarProblems(page)) errors.push(`desktop: ${problem}`)
+  for (const problem of await figureRowProblems(page, 'desktop')) errors.push(problem)
   await page.close()
+  // A phone (390x844): the figure row stacks.
+  const phone = await context.newPage()
+  await phone.setViewportSize({ width: 390, height: 844 })
+  phone.on('pageerror', err => errors.push(`phone: pageerror: ${err.message}`))
+  for (const problem of await load(phone, base + relPath)) errors.push(`phone: ${problem}`)
+  await phone.waitForTimeout(300)
+  for (const problem of await figureRowProblems(phone, 'phone')) errors.push(problem)
+  await phone.close()
   return errors
 }
 
