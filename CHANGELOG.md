@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.21.0] - 2026-12-16
+
 ### Added
 
 - `vm-flow`: a flowchart written as nested divs, so its boxes hold prose and math. A column of `vm-flow-step` rows of `vm-flow-box` boxes joined by down arrows, with optional boxes feeding a step from the right (`vm-flow-in`) or read out of it to the left (`vm-flow-out`), a labelled loop up the left edge (`vm-flow-loop-to`, `vm-flow-loop-from`, `vm-flow-loop-label`) and named phases (`vm-flow-phase`, `vm-flow-phase-label`). The stylesheet draws every arrow and line in `--vm-*` colors; at 760px or less the boxes stack in markup order. With the theme, a flowchart directly in the article gets `$vm-block-gap` above and below, like a callout or an app. It is part of `mathviz.css`, so every page with the filter has it, with no option. The classes and their behaviour are the ones Visual Math Lab has carried in its own `_chrome/flow.css`, so its pages work unchanged (on a themed site, with the theme's block spacing). The guide's "Markup" page documents it, and the starter's `flowcharts.qmd` shows every class.
@@ -662,7 +664,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.20.1...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.21.0...HEAD
+[1.21.0]: https://github.com/apurvanakade/mathviz/compare/v1.20.1...v1.21.0
 [1.20.1]: https://github.com/apurvanakade/mathviz/compare/v1.20.0...v1.20.1
 [1.20.0]: https://github.com/apurvanakade/mathviz/compare/v1.19.1...v1.20.0
 [1.19.1]: https://github.com/apurvanakade/mathviz/compare/v1.19.0...v1.19.1
