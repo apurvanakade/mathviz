@@ -52,6 +52,35 @@ html.vm-embed #quarto-content {
   grid-template-rows: [content-top] minmax(max-content, 1fr) [content-bottom] 0 [page-bottom];
 }
 
+/* The app takes the frame's width, not the page's column.
+ *
+ * Quarto places the content in the body-content track of its page grid. On a
+ * page laid out full-width (an app page) that is the whole window, but on an
+ * article or book page it is the reading column: from 992px up the grid
+ * holds it near 600-800px and gives the rest to the sidebar and margin
+ * tracks, both hidden above. A frame wider than that column then showed the
+ * app at the column's width with blank bands either side, so a host could
+ * not give a crowded app more room by widening its frame. In a frame the
+ * width is the framing page's to choose, as the height is below, so the
+ * content spans the grid between its screen insets (Quarto's own gutter,
+ * which is what a narrow frame already had). The sidebar rail's grid still
+ * decides the tracks, but no longer where the content sits among them. The
+ * selector out-ranks Quarto's placement (`.page-columns .content`) wherever
+ * the two stylesheets load, and deliberately carries no id: a site that
+ * places its own content with one (Visual Math Lab's split layout spans
+ * screen-start / screen-end) keeps its placement in a frame.
+ *
+ * Not covered: a page with margin content (a margin note, reference or
+ * caption, or a column-* block). Quarto makes its <main>, and each section
+ * holding such content, a `page-full` grid of its own, whose children sit in
+ * that grid's body-content track, so an app there keeps the reading column
+ * in a wide frame. Spanning those inner grids is not enough by itself: in
+ * the layout fixture such a page also scrolled its frame by 9px, and the
+ * sidebar rail's own checks fail on it out of a frame. */
+html.vm-embed .page-columns > main.content {
+  grid-column: screen-start-inset / screen-end-inset;
+}
+
 /* Only the tagged app is the app. Each app page wraps its controls panel,
  * slider bar and main chart in <div class="vm-app">, and embed.js
  * marks the one to show (embed=<id>, else the first) vm-app-active once the
