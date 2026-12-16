@@ -10,6 +10,10 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- `vm-figure-row`: a div that puts two or more SVG figures side by side, one child per figure (the figure, or a div with a caption above it). The figures share the row and wrap under each other below 280px each. In a chart block, fullscreen keeps them side by side; without the class, the second figure of a hand-rolled flex row was laid out off the right edge of the screen. The guide's "Markup" page documents it, and the starter's `readouts.qmd` shows it.
+
 ## [1.21.0] - 2026-12-16
 
 ### Added
