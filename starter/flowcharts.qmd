@@ -17,7 +17,7 @@ out of it to the left (vm-flow-in, vm-flow-out); an equation kept on one
 line (vm-flow-nowrap); a loop up the left edge with its label
 (vm-flow-loop-to, vm-flow-loop-from, vm-flow-loop-label); and steps grouped
 into named phases (vm-flow-phase, vm-flow-phase-label). No code: the
-stylesheet draws every arrow and line. Narrow the window below 761px to see
+stylesheet draws every arrow and line. Narrow the window to 760px or less to see
 each diagram stack in markup order.
 
   vm-flow: https://apurvanakade.github.io/mathviz/docs/markup.html#vm-flow

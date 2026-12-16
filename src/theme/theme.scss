@@ -494,12 +494,12 @@ body.quarto-dark main img:is([src$=".svg"], [src$=".png"], [src$=".gif"]):not(.t
  * or a callout keeps its container's spacing. Margins collapse, so a
  * paragraph's 1rem merges into the gap and a heading's larger margin
  * wins over it. */
-:is(main.content, main.content section) > :is(.callout, .theorem, .proof, .vm-app, .quarto-float, .quarto-figure, table.table) {
+:is(main.content, main.content section) > :is(.callout, .theorem, .proof, .vm-app, .vm-flow, .quarto-float, .quarto-figure, table.table) {
   margin-block: $vm-block-gap;
 }
 /* A heading belongs to what follows it: no gap between them beyond the
  * heading's own bottom margin. */
-:is(main.content, main.content section) > :is(h2, h3, h4, h5, h6) + :is(.callout, .theorem, .proof, .vm-app, .quarto-float, .quarto-figure, table.table) {
+:is(main.content, main.content section) > :is(h2, h3, h4, h5, h6) + :is(.callout, .theorem, .proof, .vm-app, .vm-flow, .quarto-float, .quarto-figure, table.table) {
   margin-top: 0;
 }
 /* A proof sits with its theorem, a paragraph's distance away. The

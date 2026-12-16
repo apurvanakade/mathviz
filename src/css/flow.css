@@ -89,7 +89,7 @@
 .vm-flow-phase-label > p { display: inline; margin: 0; }
 
 /* ── Wide: the grid ── */
-@media (min-width: 761px) {
+@media (width > 760px) {
   /* Columns: loop | output | arrow | main | arrow | input. The loop column
    * is a fixed width so the loop's vertical line sits at a known x (2rem)
    * that every piece drawing it can share. Each step is a subgrid, so its
@@ -234,7 +234,7 @@
  * needs a background to mask the dashes, and no token is guaranteed to
  * match the page's: a host theme sets its own.) Side boxes stay outside:
  * an input feeds the phase, an output is read from it. */
-@media (min-width: 761px) {
+@media (width > 760px) {
   /* Room above a phase for its label, and for the arrow above that. */
   .vm-flow-step + .vm-flow-phase:has(> .vm-flow-phase-label) { --vm-flow-gap: 3.1rem; }
   .vm-flow-phase:first-child:has(> .vm-flow-phase-label) { padding-top: 2rem; }
@@ -287,7 +287,7 @@
 /* ── Narrow: one column ── */
 /* Every box in markup order, a down arrow above each but the first, and the
  * loop as a line of text under its source step. */
-@media (max-width: 760px) {
+@media (width <= 760px) {
   .vm-flow-box { font-size: 0.82rem; }
   .vm-flow-step + .vm-flow-step > .vm-flow-box:first-child,
   .vm-flow-box + .vm-flow-box {
