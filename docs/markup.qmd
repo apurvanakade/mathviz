@@ -29,6 +29,7 @@ chartColors = VM.plotting.colors(vmTheme)
 | [`ojs-chart-controls`](#ojs-chart-controls) | a div **inside** the block, holding sliders | a bar directly above the chart that comes along into fullscreen |
 | [`ojs-svg-block`](#ojs-svg-block) | alongside `ojs-chart-block`, for a hand-built `<svg>` chart | gives it the SVG modebar Observable Plot charts get automatically |
 | [`data-vm-modebar="off"`](#svg-modebar) | an SVG chart or any ancestor | no SVG modebar on that chart |
+| [`vm-figure-row`](#vm-figure-row) | a div around two or more SVG figures | puts them side by side, on the page and in fullscreen |
 | [`plotly-box-large`](#plotly-box-large) | the Plotly graph div | the one shipped chart size |
 | [`vm-swatch vm-swatch-alt`](#vm-swatch) (one modifier per palette color, plus `-accent`) | a `<span>` in prose | tints a color word with the matching palette color |
 | [`vm-invalid`](#vm-invalid) | an `<input>` | red border and tint for a field that failed validation |
@@ -191,6 +192,19 @@ Hover the chart on the [`VM.discreteMath` page](reference/discrete-math.qmd#live
 ### `ojs-svg-block` {#ojs-svg-block}
 
 For a chart drawn as a **hand-built `<svg>`**, which the library can't tell from an icon. Put it on the same element as `ojs-chart-block` (`class="ojs-chart-block ojs-svg-block"`), and the block's SVG gets the [SVG modebar](#svg-modebar), exactly as an Observable Plot chart does. An Observable Plot chart doesn't need it.
+
+### `vm-figure-row` {#vm-figure-row}
+
+For two or more **SVG figures side by side**, such as a pair of diagrams to compare. Put it on a div with one child per figure: the figure itself, or a div holding a caption and the figure.
+
+```html
+<div class="vm-figure-row">
+  <div><p><b>Before</b></p> <!-- the first figure --> </div>
+  <div><p><b>After</b></p> <!-- the second figure --> </div>
+</div>
+```
+
+The figures share the row equally, and wrap under each other when one would be narrower than 280 px. In a [chart block](#ojs-chart-block), fullscreen keeps them side by side, each caption above its figure. Build the row in one cell, so that every figure is inside it.
 
 ### `plotly-box-large` {#plotly-box-large}
 

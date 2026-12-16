@@ -363,6 +363,39 @@ div.vm-plot-aspect {
 }
 
 
+/* ── Figures side by side: .vm-figure-row ────────────────────────── */
+/* A page that shows two or more SVG figures next to each other (a pair of
+ * triangulations to compare) wraps them in <div class="vm-figure-row">, one
+ * child per figure: the figure alone, or a <div> holding a caption <p> and
+ * the figure. The children share the row equally and wrap under each other
+ * once one would be narrower than 280px, a phone's width.
+ *
+ * In fullscreen the row has to be exempted from the letterbox chain above,
+ * which turns every wrapper around a figure into a column: as a wrapping
+ * column the row would put its second figure in a second column, off the
+ * right edge of the screen. It stays a row and stops wrapping, so each
+ * child (still a column, its caption above its figure) gets an equal share
+ * of the width. The selector repeats the chain rule's and names the class,
+ * so it outweighs it (five classes and pseudo-classes against four and a
+ * type) wherever it sits in the file. */
+.vm-figure-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.vm-figure-row > * {
+  flex: 1 1 280px;
+  min-width: 0;
+}
+
+.vm-svg-host:not(:has(.js-plotly-plot)):fullscreen .vm-figure-row:has(.vm-fs-figure) {
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
+
 @media (max-width: 768px) {
   .plotly-box-large { height: 65vh; min-height: 400px; }
 }

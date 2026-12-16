@@ -1,6 +1,6 @@
 ---
 title: "Keys, readouts and modebars"
-description: "A static key and a stat row under a chart, a legend in the top-right corner, and the SVG modebar on a hand-built SVG."
+description: "A static key and a stat row under a chart, a legend in the top-right corner, the SVG modebar on a hand-built SVG, and two figures side by side."
 categories: ["observable plot", "plotly", "legend", "modebar"]
 ---
 
@@ -14,7 +14,8 @@ Authors: Apurva Nakade
 Shows: VM.ui.staticKey and VM.ui.statRow inside a chart block (both come
 along into fullscreen); VM.ui.legendOverlay with corner: "top-right",
 below the Plotly modebar; a hand-built <svg> given the SVG modebar by
-ojs-svg-block; a Plot chart without one (data-vm-modebar="off").
+ojs-svg-block; two figures side by side (vm-figure-row); a Plot chart
+without one (data-vm-modebar="off").
 
   staticKey:     https://apurvanakade.github.io/mathviz/docs/reference/ui.html#staticKey
   statRow:       https://apurvanakade.github.io/mathviz/docs/reference/ui.html#statRow
@@ -147,6 +148,26 @@ The library can't tell a hand-built `<svg>` chart from an icon, so it gets the S
   shape("rect", {x: -1, y: -1, width: 2, height: 2, fill: "none", stroke: chartColors.muted, "stroke-width": 0.02})
   shape("circle", {cx: 0, cy: 0, r: 1, fill: chartColors.fn, "fill-opacity": 0.2, stroke: chartColors.fn, "stroke-width": 0.03})
   return svg
+}
+```
+:::
+
+## Two figures side by side
+
+`vm-figure-row` puts two figures next to each other, each under its own caption. Fullscreen keeps them side by side.
+
+::: {.ojs-chart-block}
+```{ojs}
+{
+  const chart = (label, y, type) => Plot.plot(VM.plotting.plotOptions({
+    width: 400, height: 260,
+    x: {label: "n"}, y: {label, type},
+    marks: [Plot.line(piRun.filter(r => r.estimate !== Math.PI), {x: "n", y, stroke: chartColors.fn})]
+  }))
+  return html`<div class="vm-figure-row">
+    <div><p><b>Estimate</b></p>${chart("estimate", "estimate", "linear")}</div>
+    <div><p><b>Error</b></p>${chart("|error|", r => Math.abs(r.estimate - Math.PI), "log")}</div>
+  </div>`
 }
 ```
 :::
