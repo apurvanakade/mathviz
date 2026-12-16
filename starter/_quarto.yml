@@ -76,6 +76,7 @@ website:
             - panels.qmd
             - readouts.qmd
             - prose.qmd
+            - flowcharts.qmd
             - quiet-apps.qmd
             - quiet-toc.qmd
 

@@ -21,7 +21,7 @@ tagged release. Nothing is mirrored into this repository, and a change to
 A new function starts in the site's own page code, where the site needs
 it, and moves here when a second site wants it or it is plainly generic.
 Chrome only one site uses stays in that site (Visual Math Lab keeps its
-split layout, phone notice and `vm-flow` in its own `_chrome/`).
+split layout and phone notice in its own `_chrome/`).
 
 So the everyday loops are:
 
@@ -49,7 +49,7 @@ _extensions/mathviz/   the Quarto extension: _extension.yml, mathviz.lua, dist/ 
 dist/                  generated bundle (readable + .min + map), committed (jsDelivr target); never hand-edit
 src/manifest.mjs       THE load order, for both the build and the tests
 src/js/<category>/     one VM.<category>.<fn> per file (a few export 2–3 that belong together), IIFE extending window.VM; tests colocated
-src/css/               tokens.css (all --vm-* defaults), then panel, chart-block, swatch, legend-controls, modebar, sliders, table
+src/css/               tokens.css (all --vm-* defaults), then panel, chart-block, swatch, legend-controls, static-key, draggable-points, modebar, sliders, table, stat-row, flow
 src/chrome/            opt-in site chrome (sidebar-rail, sidebar-search, category-cloud, embed, share, quiet-apps, quiet-toc + shared site.js) and smooth-scroll, on unless a site turns it off; each its own Lua-added dependency, not in the bundle
 src/fonts/             opt-in self-hosted Inter/JetBrains Mono (fonts: true); fonts.test.js guards the url()s
 src/theme/theme.scss   template build.mjs fills from tokens.css into dist/theme/mathviz-{light,dark}.scss
