@@ -438,6 +438,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   <li><a href="#dark-mode-detection" id="toc-dark-mode-detection" class="nav-link" data-scroll-target="#dark-mode-detection">Dark-mode detection</a></li>
   <li><a href="#self-installing-modules" id="toc-self-installing-modules" class="nav-link" data-scroll-target="#self-installing-modules">Self-installing modules</a></li>
   <li><a href="#draggable-points" id="toc-draggable-points" class="nav-link" data-scroll-target="#draggable-points">Draggable points</a></li>
+  <li><a href="#flow-diagrams" id="toc-flow-diagrams" class="nav-link" data-scroll-target="#flow-diagrams">Flow diagrams</a></li>
   <li><a href="#generated-classes" id="toc-generated-classes" class="nav-link" data-scroll-target="#generated-classes">Generated classes</a></li>
   <li><a href="#host-markup" id="toc-host-markup" class="nav-link" data-scroll-target="#host-markup">Host markup the CSS depends on</a></li>
   <li><a href="#site-extras" id="toc-site-extras" class="nav-link" data-scroll-target="#site-extras">Site extras</a></li>
@@ -561,6 +562,11 @@ kit/                   what a consumer site copies in: the update hook</code></p
 <li><strong>Hiding</strong> (<code>visible = false</code>) sets <code>hidden</code> on the layer, so the points and the pad leave the layout, the Tab order and the accessibility tree together. It first ends any drag under way (its <code>"change"</code> fires), since an element under <code>display: none</code> need not lose its pointer capture.</li>
 <li><strong>Re-running</strong> the cell on the same chart detaches the earlier points first (<code>gd.__vmDragPoints</code>): their layer, DOM listeners (one <code>AbortController</code>) and Plotly listeners.</li>
 </ul>
+</section>
+<section id="flow-diagrams" class="level2">
+<h2 class="anchored" data-anchor-id="flow-diagrams">Flow diagrams</h2>
+<p><a href="../../docs/markup.html#vm-flow"><code>vm-flow</code></a> is CSS only (<code>src/css/flow.css</code>). Every arrow and line is a pseudo-element or a background gradient, and every arrow glyph uses <code>content</code>’s alt-text form (<code>"\2193" / ""</code>) after a plain declaration for a browser without that syntax, so assistive technology skips the glyphs and reads the boxes and the loop’s label. On a screen wider than 760px the diagram is a grid (loop | output | arrow | main | arrow | input) and each step a subgrid, so a step’s boxes line up with every other step’s whatever their source order; at 760px or less everything stacks in markup order.</p>
+<p><code>vm-flow-phase</code> is a class on each step rather than a wrapper div around a run of steps, because the down arrows and the loop’s vertical line are drawn with sibling combinators between steps (<code>.vm-flow-step + .vm-flow-step</code>, <code>.vm-flow-loop-to ~ .vm-flow-step</code>), and a wrapper would hide the steps inside it from those. Each main box draws its own piece of the phase’s dashed outline in its <code>::after</code>. The space above a step is <code>--vm-flow-gap</code> (1.6rem by default): the first step of a phase raises it to make room for the label, the step after a phase raises it so its arrow clears the outline, and the loop’s line reads it to bridge the gap above the <code>-from</code> step.</p>
 </section>
 <section id="generated-classes" class="level2">
 <h2 class="anchored" data-anchor-id="generated-classes">Generated classes</h2>
