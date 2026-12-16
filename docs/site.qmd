@@ -148,7 +148,7 @@ Adding `?embed=1` to a page's URL shows only the page's first app: no navbar, si
 </iframe>
 ```
 
-The app fills the frame, whatever the width of the page's own text column: a wider frame gives its controls and chart more room, and its height is the frame's height.
+The app fills the frame, whatever the width of the page's own text column: a wider frame gives its controls and chart more room, and its height is the frame's height. The exception is a page with margin content (a margin note, margin references or captions, a `column-*` block), where the app keeps the text column's width in a wide frame.
 
 A page's own URL parameters (the inputs it syncs into the URL) still work, so a frame can open at particular inputs. Inside a frame, the sidebar rail and Share button stay hidden.
 

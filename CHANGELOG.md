@@ -12,7 +12,7 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ### Changed
 
-- Embed mode: the app fills the frame's width. On an article or book page a frame wider than the page's reading column (from 992px) showed the app at that column's width with blank bands beside it; the app now spans the frame but for Quarto's gutter, as it already did on a full-width app page and in a narrow frame. A host can give an app with many controls more room by widening its frame.
+- Embed mode: the app fills the frame's width. On an article or book page a frame wider than the page's reading column (from 992px) showed the app at that column's width with blank bands beside it; the app now spans the frame but for Quarto's gutter, as it already did on a full-width app page and in a narrow frame. A host can give an app with many controls more room by widening its frame. A page with margin content (a margin note, a `column-*` block) still keeps the column's width.
 
 ## [1.20.0] - 2026-12-13
 

@@ -68,24 +68,16 @@ html.vm-embed #quarto-content {
  * selector out-ranks Quarto's placement (`.page-columns .content`) wherever
  * the two stylesheets load, and deliberately carries no id: a site that
  * places its own content with one (Visual Math Lab's split layout spans
- * screen-start / screen-end) keeps its placement in a frame. */
+ * screen-start / screen-end) keeps its placement in a frame.
+ *
+ * Not covered: a page with margin content (a margin note, reference or
+ * caption, or a column-* block). Quarto makes its <main>, and each section
+ * holding such content, a `page-full` grid of its own, whose children sit in
+ * that grid's body-content track, so an app there keeps the reading column
+ * in a wide frame. Spanning those inner grids is not enough by itself: in
+ * the layout fixture such a page also scrolled its frame by 9px, and the
+ * sidebar rail's own checks fail on it out of a frame. */
 html.vm-embed .page-columns > main.content {
-  grid-column: screen-start-inset / screen-end-inset;
-}
-
-/* ...and on a page with margin content too. A margin note, a margin
- * reference or caption, or any column-* block makes Quarto lay <main> (and
- * each <section> holding one) out as `page-columns page-full`: Bootstrap's
- * `.page-full` spans it from screen-start to screen-end with !important,
- * and it becomes a page grid of its own whose children
- * (`.page-columns > *`) sit in its body-content track -- the reading column
- * again, one level down. So in a frame the children of every such grid span
- * its screen insets instead. The selectors out-rank Quarto's
- * (`.page-columns.column-page-left .page-columns.page-full > *` included);
- * the margin content itself is hidden below with the rest of the
- * exposition. */
-html.vm-embed main.content.page-columns > *,
-html.vm-embed main.content .page-columns.page-full > * {
   grid-column: screen-start-inset / screen-end-inset;
 }
 

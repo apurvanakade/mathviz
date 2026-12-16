@@ -49,7 +49,6 @@ website:
         - quiet-toc.qmd
         - no-rail.qmd
         - quiet.qmd
-        - margin.qmd
 
 format:
   html:
