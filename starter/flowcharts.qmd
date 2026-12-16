@@ -1,0 +1,163 @@
+---
+title: "Flowcharts"
+description: "An algorithm drawn as boxes and arrows in plain markup: a column of steps, inputs and outputs beside them, a loop back and named phases."
+categories: ["prose", "diagrams"]
+---
+
+<!--
+Copyright (c) 2026 Apurva Nakade. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Apurva Nakade
+-->
+
+<!--
+Shows: every vm-flow class. A single centered column (vm-flow, vm-flow-step,
+vm-flow-box, vm-flow-label); boxes feeding a step from the right and read
+out of it to the left (vm-flow-in, vm-flow-out); an equation kept on one
+line (vm-flow-nowrap); a loop up the left edge with its label
+(vm-flow-loop-to, vm-flow-loop-from, vm-flow-loop-label); and steps grouped
+into named phases (vm-flow-phase, vm-flow-phase-label). No code: the
+stylesheet draws every arrow and line. Narrow the window to 760px or less to see
+each diagram stack in markup order.
+
+  vm-flow: https://apurvanakade.github.io/mathviz/docs/markup.html#vm-flow
+-->
+
+A flowchart is a few nested fenced divs. The boxes hold ordinary prose and math, and the stylesheet draws the arrows, so a diagram reads in the source the way it reads on the page. Toggle the theme: the boxes and lines follow it.
+
+## A column of steps
+
+With nothing beside its main column, a flow is one centered column.
+
+:::::: {.vm-flow}
+::::: {.vm-flow-step}
+::: {.vm-flow-box}
+[Bracket]{.vm-flow-label}
+
+pick $a < b$ with $f(a)$ and $f(b)$ of opposite signs
+:::
+:::::
+::::: {.vm-flow-step}
+::: {.vm-flow-box}
+[Halve]{.vm-flow-label}
+
+$m = (a + b) / 2$
+:::
+:::::
+::::: {.vm-flow-step}
+::: {.vm-flow-box}
+[Keep the sign change]{.vm-flow-label}
+
+replace $a$ or $b$ by $m$, whichever keeps $f(a)\,f(b) < 0$
+:::
+:::::
+::::::
+
+## Inputs, outputs and a loop
+
+An input box sits to the right of the step it feeds, an output box to the left of the step it is read from. A loop runs up the left edge from one step back to an earlier one; its label is real text, so a screen reader hears where it goes.
+
+:::::: {.vm-flow}
+::::: {.vm-flow-step}
+::: {.vm-flow-box}
+[Start]{.vm-flow-label}
+
+an initial guess $x_0$
+:::
+:::::
+::::: {.vm-flow-step .vm-flow-loop-to}
+::: {.vm-flow-box}
+[Step]{.vm-flow-label}
+
+[$x_{n+1} = x_n - f(x_n) / f'(x_n)$]{.vm-flow-nowrap}
+:::
+:::::
+::::: {.vm-flow-step}
+::: {.vm-flow-box .vm-flow-in}
+[Tolerance]{.vm-flow-label}
+
+$\varepsilon$
+:::
+::: {.vm-flow-box}
+[Check]{.vm-flow-label}
+
+stop if $|x_{n+1} - x_n| < \varepsilon$
+:::
+::: {.vm-flow-box .vm-flow-out}
+[Output]{.vm-flow-label}
+
+the root estimate $x_{n+1}$
+:::
+:::::
+::::: {.vm-flow-step .vm-flow-loop-from}
+::: {.vm-flow-box}
+[Continue]{.vm-flow-label}
+
+$n \leftarrow n + 1$
+:::
+::: {.vm-flow-loop-label}
+back to Step
+:::
+:::::
+::::::
+
+## Phases
+
+Steps that belong together carry `vm-flow-phase`, and a label at the start of the first one names the phase. The outline goes around the main boxes only: an input feeds the phase from outside, and an output is read out of it.
+
+:::::: {.vm-flow}
+::::: {.vm-flow-step}
+::: {.vm-flow-box}
+[Start]{.vm-flow-label}
+
+$\hat x \leftarrow$ the first measurement, $P \leftarrow R$
+:::
+:::::
+::::: {.vm-flow-step .vm-flow-phase .vm-flow-loop-to}
+::: {.vm-flow-phase-label}
+Predict
+:::
+::: {.vm-flow-box}
+[Grow variance]{.vm-flow-label}
+
+$\bar P_i \leftarrow P_{i-1} + Q$
+:::
+:::::
+::::: {.vm-flow-step .vm-flow-phase}
+::: {.vm-flow-phase-label}
+Update
+:::
+::: {.vm-flow-box}
+[Compute gain]{.vm-flow-label}
+
+$K_i \leftarrow \bar P_i / (\bar P_i + R)$
+:::
+:::::
+::::: {.vm-flow-step .vm-flow-phase}
+::: {.vm-flow-box .vm-flow-in}
+[Measure]{.vm-flow-label}
+
+$z_i$, the newest measurement
+:::
+::: {.vm-flow-box}
+[Update estimate]{.vm-flow-label}
+
+$\hat x_i \leftarrow \hat x_{i-1} + K_i (z_i - \hat x_{i-1})$
+:::
+::: {.vm-flow-box .vm-flow-out}
+[Output]{.vm-flow-label}
+
+the estimate $\hat x_i$
+:::
+:::::
+::::: {.vm-flow-step .vm-flow-phase .vm-flow-loop-from}
+::: {.vm-flow-box}
+[Update variance]{.vm-flow-label}
+
+$P_i \leftarrow (1 - K_i)\, \bar P_i$
+:::
+::: {.vm-flow-loop-label}
+next measurement
+:::
+:::::
+::::::
