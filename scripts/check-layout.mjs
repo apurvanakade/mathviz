@@ -1955,6 +1955,7 @@ async function previewProblems(page) {
     ['#to-external', 'another site'],
     ['#to-opted-out', 'inside .vm-no-preview'],
     ['#to-svg text', 'inside an SVG <a>'],
+    ['#to-dialog', 'inside a role="dialog" banner'],
     ['.navbar-nav a.nav-link', 'in the navbar']
   ]
   for (const [selector, what] of quiet) {
@@ -2011,6 +2012,20 @@ async function checkPreviewPage(context, base, relPath) {
   for (const problem of await load(page, base + relPath)) errors.push(`desktop: ${problem}`)
   for (const problem of await previewProblems(page)) errors.push(`desktop: ${problem}`)
   await page.close()
+
+  // A grid listing's card already shows its page: no card on top of it.
+  // (Quarto puts the link around the card, not inside it.)
+  const cards = await context.newPage()
+  await cards.setViewportSize({ width: 1280, height: 844 })
+  for (const problem of await load(cards, base + 'cards.html')) errors.push(`cards.html: ${problem}`)
+  const gridLink = cards.locator('a.quarto-grid-link').first()
+  if (await gridLink.count() === 0) errors.push('cards.html: no a.quarto-grid-link, so the grid-card check tests nothing')
+  else {
+    await gridLink.hover()
+    await cards.waitForTimeout(1200)
+    if (await cards.evaluate(previewOpen)) errors.push('cards.html: a card opened on a grid listing card')
+  }
+  await cards.close()
 
   // Embed mode: a framed app binds nothing, so a pointer over a link
   // fetches nothing. embed.css hides the links (the page has no .vm-app),
