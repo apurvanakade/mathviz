@@ -91,7 +91,7 @@ kit/                   what a consumer site copies in: update-mathviz.sh (pre-re
 
 - **Everything the filter loads is deferred.** math.js and Plotly (raw `head` tags with `defer`) and the bundle (`scripts = {{path = …, attribs = {defer = ""}}}`) run in document order, before Quarto's OJS runtime module below them. A synchronous bundle behind deferred Plotly would install the patch only at `DOMContentLoaded`, after an OJS cell may already have drawn.
 - **The vendors load only on OJS pages.** `plotly`/`mathjs` default to `"auto"`; `true` or a URL forces them. The filter is a `Pandoc` function so it can look for the `<script type="ojs-module-contents">` raw block Quarto compiles `{ojs}` cells into.
-- **One html dependency per vendor `<script>` tag** (`mathviz-mathjs`, `mathviz-plotly`, and `mathviz-referrer` for the optional meta), each before the `mathviz` dependency that carries the bundle. Quarto facts that force this shape (verified against Quarto 1.7's source):
+- **One html dependency per vendor `<script>` tag** (`mathviz-mathjs`, `mathviz-plotly`, and `mathviz-referrer` for the optional meta), each before the `mathviz` dependency that carries the bundle. Quarto facts that force this shape (verified against Quarto 1.11.9's source):
   1. `quarto.doc.include_text("in-header", ...)` lands in `header-includes`, emitted below the whole dependency block. A Plotly tag added that way loads after `mathviz.js`, and `plotly-fullscreen-button.js` patches `Plotly.newPlot` the moment it runs.
   2. Within one dependency, `scripts` are emitted before `head`, so the tags can't share the bundle's dependency.
   3. `injectHtml` iterates a live `children` collection while moving nodes out of it, so a `head` string with several tags loses every second one.

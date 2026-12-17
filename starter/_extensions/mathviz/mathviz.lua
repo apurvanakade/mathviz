@@ -179,7 +179,7 @@ function Pandoc(doc)
   -- copies each entry into site_libs), hence the raw <script> tags.
   --
   -- One tag per dependency, not one dependency holding all three: Quarto's
-  -- injector (Quarto 1.7, domDependencyInjector.injectHtml) walks the parsed
+  -- injector (Quarto 1.11.9, domDependencyInjector.injectHtml) walks the parsed
   -- `head` string's live `children` collection while moving each node into
   -- <head>, so every second element is skipped -- with three tags in one
   -- string the middle one silently vanished from the page.
