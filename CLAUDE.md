@@ -153,7 +153,8 @@ Consumers running `kit/update-mathviz.sh` as a pre-render hook get the newest ta
   | `plotting/anchored-view.js` | `trackView`, `fitView`, `rangeFromRelayout` |
   | `plotting/svg-modebar.js` | two pure helpers, exported for tests |
   | `ui/draggable-overlay.js` | three |
-  | `ui/range-progress.js` | `sliderBounds`, which slider-play shares |
+
+- `ui/range-progress.js` exports `sliderBounds` (not named after the file), which slider-play shares.
 
 ## Invariants and gotchas
 
