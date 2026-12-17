@@ -9,10 +9,12 @@ Authors: Apurva Nakade
 -->
 
 <!-- link-preview (on in _quarto.yml): check-layout.mjs hovers each link
-     here by its id. The first three get a card (a page, a section of it, a
-     page whose opening has math, which this page has none of, so the
-     script has to bring MathJax in); the rest get none: a place on this
-     page, another site, a link inside .vm-no-preview. The navbar's link to
+     here by its id. The first five get a card (a page, a section of it, an
+     app in that section, which shows the section, a page whose opening has
+     math, which this page has none of, so the script has to bring MathJax
+     in, and a section of this page that is off screen); the rest get
+     none: another site, a link inside .vm-no-preview, and the foot's link
+     to its own section, which is on screen by then. The navbar's link to
      index.html gets none either, nor does an SVG <a> (Observable Plot's
      href channel draws those), whose href is no URL, nor does a link in
      a role="dialog" banner. check-layout.mjs also hovers a grid card on
@@ -22,6 +24,8 @@ Authors: Apurva Nakade
 A link to [another page]{#to-page-text}: [the target](preview-target.qmd){#to-page}.
 
 A link to [a section of it](preview-target.qmd#second-section){#to-section}.
+
+A link to [the app in that section](preview-target.qmd#demo-app){#to-app}.
 
 A link to [a page with math](prose.qmd){#to-math}.
 
@@ -55,4 +59,4 @@ A link that [opted out](preview-target.qmd){#to-opted-out}.
 
 ## The foot
 
-A link at the [foot of the page](preview-target.qmd){#to-page-low}.
+A link at the [foot of the page](preview-target.qmd){#to-page-low}, and one to [this section](#the-foot){#to-foot-self}.

@@ -19,7 +19,8 @@ Authors: Apurva Nakade
      text starts at "The opening paragraph": the byline under this comment
      is too short to be a page's opening, and the callout is not prose. A
      link to #second-section shows that section's heading and its short
-     paragraph instead. -->
+     paragraph instead, and so does a link to #demo-app, the app in it,
+     which has no text of its own. -->
 
 A short byline.
 
@@ -36,3 +37,6 @@ A third paragraph, which no card shows.
 ## Second section
 
 Section text.
+
+::: {#demo-app .vm-app}
+:::

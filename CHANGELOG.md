@@ -10,6 +10,18 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- Link previews: a link to a place on the same page (`#section`) gets a card too, with that section's heading and text and no cover, while the place is off screen. Quarto's own cross-references (a figure, a theorem, an exercise) keep Quarto's popup. Until now only links to another page had a card, so on a long page a link to a section or an app showed nothing.
+
+### Changed
+
+- Link previews: a link to a place with no text of its own, such as an app (`page.qmd#my-app`), an equation or a table, shows the section it sits in. It used to show the page's opening instead.
+
+### Fixed
+
+- Link previews: a link whose `href` a script changes after it was first hovered previews the new target, not the old one.
+
 ## [1.23.1] - 2026-12-17
 
 ### Fixed
