@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.23.1] - 2026-12-17
+
 ### Fixed
 
 - Link previews: a grid listing's cards no longer get a hover card, as documented. Quarto puts the link around the card (`a.quarto-grid-link`), and only links inside one were left out, so every card of a grid showed a preview of the page it already pictures. Links in a dialog or banner (`dialog`, `role="dialog"`, `role="alertdialog"`: a site's consent notice) are left out too.
@@ -686,7 +688,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.23.0...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.23.1...HEAD
+[1.23.1]: https://github.com/apurvanakade/mathviz/compare/v1.23.0...v1.23.1
 [1.23.0]: https://github.com/apurvanakade/mathviz/compare/v1.22.1...v1.23.0
 [1.22.1]: https://github.com/apurvanakade/mathviz/compare/v1.22.0...v1.22.1
 [1.22.0]: https://github.com/apurvanakade/mathviz/compare/v1.21.0...v1.22.0
