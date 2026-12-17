@@ -69,8 +69,10 @@
 //   - a link preview without the target page's cover, title or opening
 //     text, with a section link showing the page instead of the section,
 //     with untypeset math, outside the window or over its own link, left
-//     open after the pointer goes or Escape is pressed; or a card on a link
-//     that should have none (this page, another site, the navbar, inside
+//     open after the pointer goes or Escape is pressed; an app's link not
+//     showing its section, an off-screen section of the same page without
+//     a card; or a card on a link that should have none (a place on this
+//     page that is on screen, another site, the navbar, inside
 //     .vm-no-preview, an SVG <a>), on a device that can't hover, or in
 //     embed mode.
 //
@@ -1933,6 +1935,25 @@ async function previewProblems(page) {
   }
   problems.push(...await leaveCard(page))
 
+  // An app has no text of its own: its card is the section it sits in.
+  card = await hoverForCard(page, 'to-app')
+  if (!card) problems.push('no card on a link to an app on another page')
+  else if (card.title !== 'Second section' || card.text !== 'Section text.') {
+    problems.push(`app link: the card is ${JSON.stringify(card.title)} / ${JSON.stringify(card.text)}, not the app's section`)
+  }
+  problems.push(...await leaveCard(page))
+
+  // A section of this page that is off screen: its heading and text, with
+  // no cover (the page's own would say nothing).
+  card = await hoverForCard(page, 'to-self')
+  if (!card) problems.push('no card on a link to an off-screen section of this page')
+  else {
+    if (card.title !== 'The foot') problems.push(`same-page link: the card's title is ${JSON.stringify(card.title)}`)
+    if (!card.text || !card.text.startsWith('A link at the foot')) problems.push(`same-page link: the card's text is ${JSON.stringify(card.text)}`)
+    if (card.image) problems.push('same-page link: the card has a cover')
+  }
+  problems.push(...await leaveCard(page))
+
   // Math, on a page that has none of its own.
   card = await hoverForCard(page, 'to-math', () => {
     const open = document.querySelector('.vm-link-preview:popover-open')
@@ -1951,7 +1972,7 @@ async function previewProblems(page) {
 
   // Links with no card. Long enough for a fetch and the opening delay.
   const quiet = [
-    ['#to-self', 'a place on this page'],
+    ['#to-this-page', 'to this page itself'],
     ['#to-external', 'another site'],
     ['#to-opted-out', 'inside .vm-no-preview'],
     ['#to-svg text', 'inside an SVG <a>'],
@@ -1985,6 +2006,12 @@ async function previewProblems(page) {
 
   // A link at the foot of the window: the card opens above it.
   await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }))
+  await page.waitForTimeout(300)
+  // The foot's own section is on screen now, so a link to it has no card.
+  await page.locator('#to-foot-self').hover()
+  await page.waitForTimeout(1200)
+  if (await page.evaluate(previewOpen)) problems.push('a card opened on a link to a section that is on screen')
+  await page.locator('h2').last().hover()
   await page.waitForTimeout(300)
   card = await hoverForCard(page, 'to-page-low')
   if (!card) problems.push('no card on a link at the foot of the window')

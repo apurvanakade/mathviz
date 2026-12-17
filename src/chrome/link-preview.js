@@ -8,9 +8,11 @@
 // page's cover image, title and opening text, the way Wikipedia previews
 // an article. Opt-in: `mathviz: {link-preview: true}`.
 //
-// Which links. Only links to another page of the same origin: a different
-// site can't be read from here, and a link to a place on this page already
-// has Quarto's own hover and the scroll. Navigation is left alone (the
+// Which links. Links to another page of the same origin (a different site
+// can't be read from here), and links to a place on this page (`#section`)
+// that is not on screen: a section or an app further up or down. Quarto's
+// own cross-references on a page (a figure, a theorem, an exercise) keep
+// Quarto's popup. Navigation is left alone (the
 // navbar, the sidebar, the table of contents, the footer, breadcrumbs,
 // previous/next, category chips, search results, a dialog or banner of
 // the site's own), as are a grid listing's cards, which
@@ -97,9 +99,10 @@
   }
 
   // What to preview for a link `href` on the page at `base`: the page to
-  // fetch (no fragment) and the fragment's id ("" for the page itself).
-  // null for a link that gets no preview: malformed, not http(s), another
-  // origin, a file, or this same page.
+  // fetch (no fragment), the fragment's id ("" for the page itself), and
+  // whether that page is this one. null for a link that gets no preview:
+  // malformed, not http(s), another origin, a file, or this same page with
+  // no fragment.
   const previewTarget = (href, base) => {
     let url, here
     try {
@@ -111,15 +114,20 @@
     if (url.protocol !== "http:" && url.protocol !== "https:") return null
     if (url.origin !== here.origin) return null
     if (!isPagePath(url.pathname)) return null
-    if (pageKey(url) === pageKey(here)) return null
+    const samePage = pageKey(url) === pageKey(here)
     let fragment = url.hash.slice(1)
+    if (samePage && fragment === "") return null
     try {
       fragment = decodeURIComponent(fragment)
     } catch (err) {
       // A malformed escape: the browser matches the raw text, so do the same.
     }
     url.hash = ""
-    return { page: url.href, fragment }
+    // This page's query is the reader's input (syncUrlParams rewrites it
+    // on every change, and a #section link's href follows it): the HTML is
+    // the same under any of them, so one address is fetched, once.
+    if (samePage) url.search = ""
+    return { page: url.href, fragment, samePage }
   }
 
   Object.assign(((globalThis.VM ??= {}).chrome ??= {}).linkPreview ??= {}, { pageKey, isPagePath, previewTarget })
@@ -217,11 +225,26 @@
   const buildContent = (page, target) => {
     const main = page.querySelector("main")
     if (!main) return null
-    const scope = fragmentScope(page, target.fragment)
-    let heading = scope ? scope.querySelector(":scope > :is(h1, h2, h3, h4, h5, h6)") : null
+    let scope = fragmentScope(page, target.fragment)
     let paragraphs = scope ? paragraphsOf(scope, 1) : []
-    // A fragment that names nothing, or something with no text, previews
-    // the page.
+    // A target with no text of its own (an app, an equation, a table) is
+    // shown by the section it sits in: its heading says where the link
+    // goes, and the app's own controls are not prose there either.
+    while (scope && paragraphs.length === 0) {
+      const outer = scope.parentElement ? scope.parentElement.closest("section") : null
+      if (!outer || !main.contains(outer)) break
+      scope = outer
+      paragraphs = paragraphsOf(scope, 1)
+    }
+    let heading = scope && paragraphs.length > 0 ? scope.querySelector(":scope > :is(h1, h2, h3, h4, h5, h6)") : null
+    // A link to a place on this page has only that place to show: the
+    // page's own opening and cover say nothing the reader isn't looking at.
+    if (target.samePage) {
+      if (paragraphs.length === 0) return null
+      return contentOf(page, target, heading, paragraphs, "")
+    }
+    // A fragment that names nothing, or something with no text and no
+    // section around it, previews the page.
     if (paragraphs.length === 0) {
       heading = null
       paragraphs = paragraphsOf(main, MIN_PARAGRAPH_CHARS)
@@ -239,7 +262,13 @@
     }
     const image = metaContent(page, 'meta[property="og:image"]')
     if (paragraphs.length === 0 && !image) return null
+    return contentOf(page, target, heading, paragraphs, image)
+  }
 
+  // The card's element: the cover (if `image` names one), the title (the
+  // heading given, else the page's, else none for a place on this page)
+  // and the paragraphs.
+  const contentOf = (page, target, heading, paragraphs, image) => {
     const content = document.createElement("div")
     if (image) {
       const img = document.createElement("img")
@@ -263,9 +292,9 @@
     body.className = "vm-link-preview-body"
     const title = document.createElement("div")
     title.className = "vm-link-preview-title"
-    const titleSource = heading || page.querySelector("main h1.title, main h1")
+    const titleSource = heading || (target.samePage ? null : page.querySelector("main h1.title, main h1"))
     if (titleSource) title.append(...cleanCopy(titleSource).childNodes)
-    else title.textContent = page.title
+    else if (!target.samePage) title.textContent = page.title
     if (title.textContent.trim()) body.append(title)
     if (paragraphs.length > 0) {
       const text = document.createElement("div")
@@ -434,6 +463,8 @@
       // since it was entered; the browser reports that only once the
       // scroll ends.
       if (pointer && !link.matches(":hover")) return hide()
+      // A place on this page that is already on screen needs no card.
+      if (target.samePage && onScreen(target.fragment)) return hide()
       if (!built.content || !built.content.hasChildNodes()) return hide()
       show(link, built.content, built.page, target.page)
     }, () => {
@@ -441,14 +472,26 @@
     })
   }
 
-  // The preview target of the link an event is on, or null.
+  // Whether the element with this id starts inside the window.
+  const onScreen = (id) => {
+    const el = document.getElementById(id)
+    if (!el || el.getClientRects().length === 0) return false
+    const top = el.getBoundingClientRect().top
+    return top >= 0 && top < document.documentElement.clientHeight
+  }
+
+  // The preview target of the link an event is on, or null. Kept per link
+  // with the address it was worked out for: a script may point a link
+  // somewhere else later.
   const targets = new WeakMap()
+  const hrefs = new WeakMap()
   const linkAt = (node) => {
     const link = node && node.closest ? node.closest("a[href]") : null
     // An SVG <a> (Observable Plot's href channel) has an SVGAnimatedString
     // for its href, not a URL.
     if (!link || !(link instanceof globalThis.HTMLAnchorElement)) return null
-    if (!targets.has(link)) {
+    if (hrefs.get(link) !== link.href) {
+      hrefs.set(link, link.href)
       const eligible = link.closest(SKIPPED_LINKS) === null
         // A link around an image alone (a listing's thumbnail) would
         // show a card of that same image.

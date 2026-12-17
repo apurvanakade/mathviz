@@ -34,24 +34,34 @@ test('isPagePath takes folders, .html and extensionless names, and no other file
 })
 
 test('previewTarget resolves a relative link to the page to fetch', () => {
-  assert.deepEqual(previewTarget('other.html', here_), { page: 'https://example.com/site/notes/other.html', fragment: '' })
-  assert.deepEqual(previewTarget('../apps/', here_), { page: 'https://example.com/site/apps/', fragment: '' })
+  assert.deepEqual(previewTarget('other.html', here_), { page: 'https://example.com/site/notes/other.html', fragment: '', samePage: false })
+  assert.deepEqual(previewTarget('../apps/', here_), { page: 'https://example.com/site/apps/', fragment: '', samePage: false })
 })
 
 test('previewTarget splits off the fragment, decoded, and keeps the query', () => {
-  assert.deepEqual(previewTarget('other.html?x=1#sec-a', here_), { page: 'https://example.com/site/notes/other.html?x=1', fragment: 'sec-a' })
+  assert.deepEqual(previewTarget('other.html?x=1#sec-a', here_), { page: 'https://example.com/site/notes/other.html?x=1', fragment: 'sec-a', samePage: false })
   assert.equal(previewTarget('other.html#th%C3%A9or%C3%A8me', here_).fragment, 'théorème')
   // A malformed escape is kept as written.
   assert.equal(previewTarget('other.html#100%', here_).fragment, '100%')
 })
 
-test('previewTarget is null for a link to this same page', () => {
-  assert.equal(previewTarget('#section', here_), null)
+test('previewTarget is null for a link to this same page with no fragment', () => {
   assert.equal(previewTarget('intro.html', here_), null)
-  assert.equal(previewTarget('intro.html?embed=1#x', here_), null)
+  assert.equal(previewTarget('intro.html?embed=1', here_), null)
+  assert.equal(previewTarget('#', here_), null)
   // A folder and its index.html are one page.
   assert.equal(previewTarget('./', 'https://example.com/site/index.html'), null)
-  assert.equal(previewTarget('index.html#top', 'https://example.com/site/'), null)
+})
+
+test('previewTarget marks a link to a place on this same page', () => {
+  assert.deepEqual(previewTarget('#section', here_), { page: here_, fragment: 'section', samePage: true })
+  // Without this page's query: the same HTML, fetched once whatever the inputs.
+  assert.deepEqual(previewTarget('intro.html?embed=1#x', here_), { page: here_, fragment: 'x', samePage: true })
+  assert.equal(previewTarget('#b', 'https://example.com/site/page.html?x=1#a').page, 'https://example.com/site/page.html')
+  // A folder and its index.html are one page.
+  assert.equal(previewTarget('index.html#top', 'https://example.com/site/').samePage, true)
+  // The page's own fragment and query don't make it another page.
+  assert.equal(previewTarget('#b', 'https://example.com/site/page.html?x=1#a').samePage, true)
 })
 
 test('previewTarget is null for another origin, another scheme, a file and a malformed address', () => {
