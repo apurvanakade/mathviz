@@ -12,7 +12,8 @@
 // site can't be read from here, and a link to a place on this page already
 // has Quarto's own hover and the scroll. Navigation is left alone (the
 // navbar, the sidebar, the table of contents, the footer, breadcrumbs,
-// previous/next, category chips, search results), as are a grid listing's cards, which
+// previous/next, category chips, search results, a dialog or banner of
+// the site's own), as are a grid listing's cards, which
 // already show their page, Quarto's cross-references, footnotes and
 // citations, which have popups of their own, and anything inside an
 // element with class `vm-no-preview`.
