@@ -1972,6 +1972,7 @@ async function previewProblems(page) {
 
   // Links with no card. Long enough for a fetch and the opening delay.
   const quiet = [
+    ['#to-this-page', 'to this page itself'],
     ['#to-external', 'another site'],
     ['#to-opted-out', 'inside .vm-no-preview'],
     ['#to-svg text', 'inside an SVG <a>'],

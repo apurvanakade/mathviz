@@ -55,8 +55,9 @@ test('previewTarget is null for a link to this same page with no fragment', () =
 
 test('previewTarget marks a link to a place on this same page', () => {
   assert.deepEqual(previewTarget('#section', here_), { page: here_, fragment: 'section', samePage: true })
-  assert.deepEqual(previewTarget('intro.html?embed=1#x', here_),
-    { page: 'https://example.com/site/notes/intro.html?embed=1', fragment: 'x', samePage: true })
+  // Without this page's query: the same HTML, fetched once whatever the inputs.
+  assert.deepEqual(previewTarget('intro.html?embed=1#x', here_), { page: here_, fragment: 'x', samePage: true })
+  assert.equal(previewTarget('#b', 'https://example.com/site/page.html?x=1#a').page, 'https://example.com/site/page.html')
   // A folder and its index.html are one page.
   assert.equal(previewTarget('index.html#top', 'https://example.com/site/').samePage, true)
   // The page's own fragment and query don't make it another page.

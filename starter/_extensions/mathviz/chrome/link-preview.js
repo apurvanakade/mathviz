@@ -123,6 +123,10 @@
       // A malformed escape: the browser matches the raw text, so do the same.
     }
     url.hash = ""
+    // This page's query is the reader's input (syncUrlParams rewrites it
+    // on every change, and a #section link's href follows it): the HTML is
+    // the same under any of them, so one address is fetched, once.
+    if (samePage) url.search = ""
     return { page: url.href, fragment, samePage }
   }
 

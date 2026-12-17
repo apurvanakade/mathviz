@@ -13,7 +13,7 @@ Authors: Apurva Nakade
      app in that section, which shows the section, a page whose opening has
      math, which this page has none of, so the script has to bring MathJax
      in, and a section of this page that is off screen); the rest get
-     none: another site, a link inside .vm-no-preview, and the foot's link
+     none: this page with no fragment, another site, a link inside .vm-no-preview, and the foot's link
      to its own section, which is on screen by then. The navbar's link to
      index.html gets none either, nor does an SVG <a> (Observable Plot's
      href channel draws those), whose href is no URL, nor does a link in
@@ -35,7 +35,7 @@ A link to [a page with math](prose.qmd){#to-math}.
 
 A link to [a place on this page](#the-foot){#to-self}.
 
-A link to [another site](https://example.com/){#to-external}.
+A link to [this page itself](preview.qmd){#to-this-page}, and one to [another site](https://example.com/){#to-external}.
 
 ```{=html}
 <div id="svg-link-host"></div>
