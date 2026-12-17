@@ -150,6 +150,15 @@ html.vm-sidebar-rail:not(.vm-embed) .quarto-secondary-nav [data-bs-toggle="colla
   display: none;
 }
 
+/* A page outside the sidebar's sections (a homepage, a section's own page)
+ * has one crumb: its own title (unlinked, or a link to the page itself),
+ * right above that title. With the hamburger gone the bar holds nothing
+ * else, so it goes too. A trail of two or more crumbs, the first a link up,
+ * stays. */
+html.vm-sidebar-rail:not(.vm-embed) .quarto-secondary-nav:has(.breadcrumb-item:only-child) {
+  display: none;
+}
+
 /* That bar's height varies with breadcrumb length (and wraps on a narrow
  * phone), so sidebar-rail.js measures it into --vm-secondary-nav-height.
  * Below 992px it sits between the navbar and the sidebar/rail, which shift

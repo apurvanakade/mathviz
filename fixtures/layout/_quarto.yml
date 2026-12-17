@@ -49,6 +49,10 @@ website:
         - quiet-toc.qmd
         - no-rail.qmd
         - quiet.qmd
+        # One page in a section, for a two-crumb breadcrumb bar.
+        - section: "A section"
+          contents:
+            - crumbs.qmd
 
 format:
   html:
