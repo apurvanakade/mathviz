@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c7e6f2f6b37820d1f1b5999da2c0710b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8bcdb683e0791c3aa95368b3318bef75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c7e6f2f6b37820d1f1b5999da2c0710b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-d2ba1817316b2420752ab0c141b0db3f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-c00e93e6964f46e26bb68c39fc3589df.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-d2ba1817316b2420752ab0c141b0db3f.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <meta name="referrer" content="same-origin">
 <script src="../site_libs/quarto-contrib/mathviz-1.22.1/mathviz.min.js" defer=""></script>
 <link href="../site_libs/quarto-contrib/mathviz-1.22.1/mathviz.min.css" rel="stylesheet">
@@ -419,6 +419,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
   </ul></li>
   <li><a href="#share" id="toc-share" class="nav-link" data-scroll-target="#share">Share</a></li>
   <li><a href="#category-cloud" id="toc-category-cloud" class="nav-link" data-scroll-target="#category-cloud">Category cloud</a></li>
+  <li><a href="#link-preview" id="toc-link-preview" class="nav-link" data-scroll-target="#link-preview">Link previews</a></li>
   <li><a href="#sidebar-rail" id="toc-sidebar-rail" class="nav-link" data-scroll-target="#sidebar-rail">Sidebar rail</a></li>
   <li><a href="#sidebar-search" id="toc-sidebar-search" class="nav-link" data-scroll-target="#sidebar-search">Sidebar search</a></li>
   </ul>
@@ -453,7 +454,7 @@ Copyright (c) 2026 Apurva Nakade. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Apurva Nakade
 -->
-<p>Everything on this page is optional and off by default. The extension can also dress up the site <em>around</em> your charts: self-hosted fonts, a Quarto theme in the same colors as the panels, and a few pieces of site chrome (a collapsible sidebar, a sidebar search box, a category cloud above a listing, embedding, a Share button, a quieter look for apps, a quieter table of contents). Each is one key under <code>mathviz:</code> in <code>_quarto.yml</code>, or under <code>mathviz-page:</code> in one page’s front matter for a piece only that page uses (never <code>mathviz:</code> there – see <a href="../docs/install.html#page-options">Options for one page</a>). A site pays only for the pieces it turns on.</p>
+<p>Everything on this page is optional and off by default. The extension can also dress up the site <em>around</em> your charts: self-hosted fonts, a Quarto theme in the same colors as the panels, and a few pieces of site chrome (a collapsible sidebar, a sidebar search box, a category cloud above a listing, link previews, embedding, a Share button, a quieter look for apps, a quieter table of contents). Each is one key under <code>mathviz:</code> in <code>_quarto.yml</code>, or under <code>mathviz-page:</code> in one page’s front matter for a piece only that page uses (never <code>mathviz:</code> there – see <a href="../docs/install.html#page-options">Options for one page</a>). A site pays only for the pieces it turns on.</p>
 <p>These come with the Quarto extension only. The plain script bundle doesn’t include them.</p>
 <section id="all-the-keys" class="level2">
 <h2 class="anchored" data-anchor-id="all-the-keys">All the keys</h2>
@@ -462,12 +463,13 @@ Authors: Apurva Nakade
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">sidebar-rail</span><span class="kw">:</span><span class="at"> my-site-sidebar-pinned</span><span class="co">     # or true</span></span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">sidebar-search</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">category-cloud</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">embed</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">share</span><span class="kw">:</span></span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">site-url</span><span class="kw">:</span><span class="at"> https://example.com</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">embed-docs</span><span class="kw">:</span><span class="at"> embed.html</span></span>
-<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">quiet-apps</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
-<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">quiet-toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">link-preview</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">embed</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">share</span><span class="kw">:</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">site-url</span><span class="kw">:</span><span class="at"> https://example.com</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">embed-docs</span><span class="kw">:</span><span class="at"> embed.html</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">quiet-apps</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">quiet-toc</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <table class="caption-top table">
 <thead>
 <tr class="header">
@@ -498,21 +500,26 @@ Authors: Apurva Nakade
 <td>Moves a listing’s category cloud above its cards and adds an “All” entry.</td>
 </tr>
 <tr class="odd">
+<td><code>link-preview</code></td>
+<td><code>true</code></td>
+<td>Shows a card with a page’s cover, title and opening text when the reader hovers a link to it.</td>
+</tr>
+<tr class="even">
 <td><code>embed</code></td>
 <td><code>true</code></td>
 <td>Lets another site show one app alone in an <code>&lt;iframe&gt;</code>.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>share</code></td>
 <td>a map (see <a href="#share">Share</a>)</td>
 <td>Adds a “Share” button to every app. Turns <code>embed</code> on too.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>quiet-apps</code></td>
 <td><code>true</code></td>
 <td>Draws every app without panel boxes, for pages that are mostly prose.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>quiet-toc</code></td>
 <td><code>true</code></td>
 <td>Draws the table of contents small, soft and faded, at the middle of the window.</td>
@@ -677,23 +684,43 @@ Authors: Apurva Nakade
 <span id="cb14-3"><a href="#cb14-3" aria-hidden="true" tabindex="-1"></a><span class="fu">.vm-category-cloud</span> <span class="fu">.category.active</span> { <span class="kw">color</span><span class="ch">:</span> <span class="fu">var(</span><span class="va">--vm-accent</span><span class="fu">)</span><span class="op">;</span> <span class="kw">font-weight</span><span class="ch">:</span> <span class="dv">500</span><span class="op">;</span> }</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>With more than one listing on the page, the cloud goes above the first grid, default or table listing, and filters all of them, as Quarto’s does. A custom-template listing gets the cloud only when the page has no listing of those three types; its template must emit <code>metadataAttrs(item)</code> on each item for the filter to find the item’s categories.</p>
 </section>
+<section id="link-preview" class="level2">
+<h2 class="anchored" data-anchor-id="link-preview">Link previews</h2>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mathviz</span><span class="kw">:</span></span>
+<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">link-preview</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<p>Resting the pointer on a link to another page of your site shows a card with that page’s cover image, title and opening text, the way Wikipedia previews an article. The card is read from the page itself when the link is first hovered, so there is nothing to write and nothing to keep up to date.</p>
+<ul>
+<li><p><strong>Which links.</strong> Links in a page’s text and in a list or table listing, to another page of the same site. Not the navbar, the sidebar, the table of contents, the footer, breadcrumbs, previous/next links, category chips or search results; not the cards of a grid listing, which already show their page; not links to other sites or to files; not cross-references, footnotes and citations, which have Quarto’s own popups.</p></li>
+<li><p><strong>The text.</strong> The page’s first paragraphs of 80 characters or more, up to about 400 characters. A link to a place in a page (<code>page.qmd#section</code>, a theorem, a figure) shows that section’s heading and text instead. A page with no such paragraph shows its <code>description:</code>; a page with neither, and no cover, gets no card.</p></li>
+<li><p><strong>The cover.</strong> The page’s <code>image:</code>, which Quarto publishes only with <code>open-graph: true</code> under <code>website:</code>. A page without one gets a card of text.</p></li>
+<li><p><strong>Math</strong> in a card is typeset, with MathJax or KaTeX, whichever the site uses.</p></li>
+<li><p><strong>To leave a link out</strong>, give it, or anything around it, the class <code>vm-no-preview</code>:</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode markdown code-with-copy"><code class="sourceCode markdown"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="co">[</span><span class="ot">The archive</span><span class="co">](archive.qmd)</span>{.vm-no-preview}</span>
+<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a>::: {.vm-no-preview}</span>
+<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a>A whole block whose links get no card.</span>
+<span id="cb16-5"><a href="#cb16-5" aria-hidden="true" tabindex="-1"></a>:::</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div></li>
+<li><p><strong>To turn previews off on one page</strong>, set <code>link-preview: false</code> under <code>mathviz-page:</code> in its front matter. Links on that page get no card; links to it from other pages still do.</p></li>
+</ul>
+<p>Nothing shows on a touch screen, which has no hover. A link reached with the Tab key shows its card too, and Escape closes it.</p>
+</section>
 <section id="sidebar-rail" class="level2">
 <h2 class="anchored" data-anchor-id="sidebar-rail">Sidebar rail</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb15"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb15-1"><a href="#cb15-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mathviz</span><span class="kw">:</span></span>
-<span id="cb15-2"><a href="#cb15-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">sidebar-rail</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mathviz</span><span class="kw">:</span></span>
+<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">sidebar-rail</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For a site with Quarto sidebar navigation (<code>style: floating</code> or <code>docked</code>). The sidebar is hidden at every width, behind a slim rail at the left edge with two buttons: one to open it, one to pin it open (remembered across pages and visits). On a screen 992px or wider it starts pinned until the reader chooses otherwise, and a pinned sidebar there sits beside the page rather than over it (the page moves right only when the window is too narrow for the sidebar to fit beside it); on a phone it starts closed. Escape or the menu button closes and unpins it; a click outside closes an unpinned one. The body column takes the sidebar’s space and is as wide as your <code>grid: body-width</code> (Quarto’s 800px if unset); a page with a table of contents keeps a right margin for it, as wide as your <code>grid: margin-width</code> (Quarto’s 250px if unset), and its body column stays where a page without one has it, centred in the window, wherever the window has room for the list beside it. In a narrower window the column moves left only as far as the list needs; beside a pinned sidebar, which leaves it no room to move, the column narrows instead and the list keeps its width.</p>
 <p>If your pages need the whole window (a full-width split layout, say), start it closed at every width instead:</p>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb16"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb16-1"><a href="#cb16-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mathviz</span><span class="kw">:</span></span>
-<span id="cb16-2"><a href="#cb16-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">sidebar-rail</span><span class="kw">:</span></span>
-<span id="cb16-3"><a href="#cb16-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">pin-key</span><span class="kw">:</span><span class="at"> my-site-sidebar-pinned</span><span class="co">   # optional; vm-sidebar-pinned if unset</span></span>
-<span id="cb16-4"><a href="#cb16-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">default</span><span class="kw">:</span><span class="at"> closed</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb18"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb18-1"><a href="#cb18-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mathviz</span><span class="kw">:</span></span>
+<span id="cb18-2"><a href="#cb18-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">sidebar-rail</span><span class="kw">:</span></span>
+<span id="cb18-3"><a href="#cb18-3" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">pin-key</span><span class="kw">:</span><span class="at"> my-site-sidebar-pinned</span><span class="co">   # optional; vm-sidebar-pinned if unset</span></span>
+<span id="cb18-4"><a href="#cb18-4" aria-hidden="true" tabindex="-1"></a><span class="at">    </span><span class="fu">default</span><span class="kw">:</span><span class="at"> closed</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>A reader who pins it still gets it pinned. <code>default: pinned</code> is the same as leaving <code>default</code> out.</p>
 <p>It changes nothing on a site or page that doesn’t turn it on, or on a page without a sidebar: to switch it off for one page, set <code>mathviz-page: {sidebar-rail: false}</code>.</p>
 </section>
 <section id="sidebar-search" class="level2">
 <h2 class="anchored" data-anchor-id="sidebar-search">Sidebar search</h2>
-<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb17"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mathviz</span><span class="kw">:</span></span>
-<span id="cb17-2"><a href="#cb17-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">sidebar-search</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb19"><pre class="sourceCode yaml code-with-copy"><code class="sourceCode yaml"><span id="cb19-1"><a href="#cb19-1" aria-hidden="true" tabindex="-1"></a><span class="fu">mathviz</span><span class="kw">:</span></span>
+<span id="cb19-2"><a href="#cb19-2" aria-hidden="true" tabindex="-1"></a><span class="at">  </span><span class="fu">sidebar-search</span><span class="kw">:</span><span class="at"> </span><span class="ch">true</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <p>For a site with Quarto sidebar navigation, with or without the rail. A search box at the top of the sidebar narrows the menu as the reader types. It searches titles only, not page text: Quarto’s own full-text search allows one box per page, so keep that one in the navbar.</p>
 <ul>
 <li>Each word typed must start a word of a title, in any order: “ode” finds “Methods for ODEs” but not “Model Fitting”. Case, accents and punctuation are ignored, and so are apostrophes, straight or curly.</li>
