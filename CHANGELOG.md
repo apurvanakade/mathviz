@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.22.1] - 2026-12-17
+
 ### Fixed
 
 - Sidebar rail: below 992px, a page with a single breadcrumb (a homepage, a section's own page) no longer shows Quarto's breadcrumb bar under the navbar. The lone crumb was the page's own title (unlinked, or a link to the page itself), repeated just above the title. A trail of two or more crumbs still shows.
@@ -674,7 +676,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.22.0...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.22.1...HEAD
+[1.22.1]: https://github.com/apurvanakade/mathviz/compare/v1.22.0...v1.22.1
 [1.22.0]: https://github.com/apurvanakade/mathviz/compare/v1.21.0...v1.22.0
 [1.21.0]: https://github.com/apurvanakade/mathviz/compare/v1.20.1...v1.21.0
 [1.20.1]: https://github.com/apurvanakade/mathviz/compare/v1.20.0...v1.20.1
