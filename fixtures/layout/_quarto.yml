@@ -4,7 +4,7 @@
 
 # The fixture site for scripts/check-layout.mjs: a few small pages that use
 # every piece of mathviz chrome that affects layout (theme, fonts, sidebar
-# rail and search, share + embed, category cloud), configured the way Visual
+# rail and search, share + embed, category cloud, link previews), configured the way Visual
 # Math Lab configures them -- except category-cloud, which cards.qmd turns on
 # for itself with mathviz-page:, the way a site turns on a one-page option,
 # so the check sees that page keep these project options too, and
@@ -25,6 +25,7 @@ mathviz:
   sidebar-search: true
   share:
     site-url: https://example.com
+  link-preview: true
 
 execute:
   echo: false
@@ -33,6 +34,8 @@ execute:
 website:
   title: "mathviz layout fixtures"
   page-navigation: true
+  # Writes a page's image: as og:image, which a link preview's cover is.
+  open-graph: true
   # A fixed navbar, as most sites have: the sidebar rail starts under it,
   # and a same-page link's target has to stop below it (smooth-scroll).
   navbar:

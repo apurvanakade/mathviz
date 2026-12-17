@@ -2,6 +2,9 @@
 title: "Function explorer"
 description: "A floating legend that toggles traces, and a field that turns red on bad input."
 categories: ["plotly", "legend", "inputs"]
+# Its og:image (open-graph is on in _quarto.yml): the cover of a link
+# preview to this page, and of a shared link.
+image: images/thumbnail.svg
 ---
 
 <!--

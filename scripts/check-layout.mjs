@@ -66,6 +66,13 @@
 //   - an overlay legend under the Plotly modebar while the chart is
 //     hovered (a top-right one at rest, or any one dragged there), or a
 //     legend row the modebar keeps from being clicked.
+//   - a link preview without the target page's cover, title or opening
+//     text, with a section link showing the page instead of the section,
+//     with untypeset math, outside the window or over its own link, left
+//     open after the pointer goes or Escape is pressed; or a card on a link
+//     that should have none (this page, another site, the navbar, inside
+//     .vm-no-preview, an SVG <a>), on a device that can't hover, or in
+//     embed mode.
 //
 // The checks came from Visual Math Lab's crawl, which ran them on every one
 // of its pages and was cut back because a heavy page on a busy runner made
@@ -108,6 +115,8 @@ const quietTocPages = ['quiet-toc.html']
 const prosePages = ['prose.html']
 // The SVG modebar in each situation it has to tell apart.
 const modebarPages = ['modebar.html']
+// Links to other pages, with link-preview on.
+const previewPages = ['preview.html']
 
 // The fixture site is its own Quarto project, which only finds an extension
 // in its own _extensions/ -- so copy this checkout's in (gitignored), the
@@ -1819,6 +1828,222 @@ async function checkLegendPage(context, base, relPath) {
   return errors
 }
 
+// The open link-preview card, as a reader sees it, or null.
+function previewCard() {
+  const card = document.querySelector('.vm-link-preview')
+  if (!card || !card.matches(':popover-open')) return null
+  const box = card.getBoundingClientRect()
+  const text = (selector) => {
+    const el = card.querySelector(selector)
+    return el ? el.textContent.replace(/\s+/g, ' ').trim() : null
+  }
+  const img = card.querySelector('.vm-link-preview-image')
+  return {
+    left: box.left,
+    top: box.top,
+    right: box.right,
+    bottom: box.bottom,
+    windowWidth: document.documentElement.clientWidth,
+    windowHeight: document.documentElement.clientHeight,
+    title: text('.vm-link-preview-title'),
+    text: text('.vm-link-preview-text'),
+    image: img ? { src: img.getAttribute('src'), loaded: img.complete && img.naturalWidth > 0, height: img.getBoundingClientRect().height } : null,
+    links: card.querySelectorAll('a').length,
+    ids: card.querySelectorAll('[id]').length,
+    typeset: card.querySelectorAll('mjx-container').length,
+    untypeset: Array.from(card.querySelectorAll('span.math')).filter(el => !el.querySelector('mjx-container')).length
+  }
+}
+
+const previewOpen = () => document.querySelector('.vm-link-preview:popover-open') !== null
+
+// Hovers the link with this id and returns its card once `ready` (a
+// function of the page, run there) holds, or null if none opened.
+async function hoverForCard(page, id, ready = previewOpen) {
+  await page.locator(`#${id}`).hover()
+  try {
+    await page.waitForFunction(ready, null, { timeout: settleTimeoutMs, polling: 50 })
+  } catch {
+    return null
+  }
+  return page.evaluate(previewCard)
+}
+
+// Moves the pointer off every link and waits for the card to go.
+async function leaveCard(page) {
+  await page.locator('h1.title').hover()
+  try {
+    await page.waitForFunction(() => document.querySelector('.vm-link-preview:popover-open') === null, null, { timeout: 5000, polling: 50 })
+  } catch {
+    return ['the card is still open 5s after the pointer left its link']
+  }
+  return []
+}
+
+async function linkBox(page, id) {
+  return page.locator(`#${id}`).evaluate((el) => {
+    const box = el.getBoundingClientRect()
+    return { left: box.left, top: box.top, right: box.right, bottom: box.bottom }
+  })
+}
+
+function cardPlacementProblems(card, link, side, label) {
+  const problems = []
+  if (card.left < 0 || card.top < 0 || card.right > card.windowWidth || card.bottom > card.windowHeight) {
+    problems.push(`${label}: the card (${Math.round(card.left)},${Math.round(card.top)} to ${Math.round(card.right)},${Math.round(card.bottom)}) leaves the ${card.windowWidth}x${card.windowHeight} window`)
+  }
+  if (side === 'below' && card.top < link.bottom) problems.push(`${label}: the card's top (${Math.round(card.top)}) is above its link's bottom (${Math.round(link.bottom)})`)
+  if (side === 'above' && card.bottom > link.top) problems.push(`${label}: the card's bottom (${Math.round(card.bottom)}) is below its link's top (${Math.round(link.top)})`)
+  return problems
+}
+
+// preview.html: what each link's card holds, where it sits, and which
+// links have none.
+async function previewProblems(page) {
+  const problems = []
+
+  // A page: its cover, its title, its opening paragraphs and nothing else.
+  let card = await hoverForCard(page, 'to-page', () => {
+    const img = document.querySelector('.vm-link-preview:popover-open .vm-link-preview-image')
+    return img !== null && img.complete
+  })
+  if (!card) return ['no card (with a cover) on a link to another page']
+  if (card.title !== 'The page a link previews') problems.push(`page link: the card's title is ${JSON.stringify(card.title)}`)
+  if (!card.text || !card.text.startsWith('The opening paragraph')) problems.push(`page link: the card's text starts ${JSON.stringify((card.text || '').slice(0, 40))}, not with the page's first long paragraph`)
+  if (card.text && !card.text.includes('A second paragraph')) problems.push('page link: the card stops before the excerpt length is reached')
+  if (card.text && card.text.includes('A third paragraph')) problems.push('page link: the card reads past the excerpt length')
+  if (card.text && /byline|callout/.test(card.text)) problems.push('page link: the card shows a byline or a callout as prose')
+  if (card.links > 0) problems.push(`page link: ${card.links} link(s) inside the card`)
+  if (card.ids > 0) problems.push(`page link: ${card.ids} id(s) copied into the card`)
+  if (!card.image || !card.image.src.endsWith('preview-cover.svg') || !card.image.loaded) problems.push(`page link: the cover is ${JSON.stringify(card.image)}, not the page's image`)
+  else if (card.image.height < 100) problems.push(`page link: the cover is ${card.image.height}px tall`)
+  problems.push(...cardPlacementProblems(card, await linkBox(page, 'to-page'), 'below', 'page link'))
+  // The card stays while the pointer is on it.
+  await page.mouse.move((card.left + card.right) / 2, (card.top + card.bottom) / 2, { steps: 4 })
+  await page.waitForTimeout(600)
+  if (!(await page.evaluate(previewOpen))) problems.push('page link: the card closed with the pointer on it')
+  problems.push(...await leaveCard(page))
+
+  // A section: its heading and its text, however short.
+  card = await hoverForCard(page, 'to-section')
+  if (!card) problems.push('no card on a link to a section of another page')
+  else {
+    if (card.title !== 'Second section') problems.push(`section link: the card's title is ${JSON.stringify(card.title)}`)
+    if (card.text !== 'Section text.') problems.push(`section link: the card's text is ${JSON.stringify(card.text)}`)
+  }
+  problems.push(...await leaveCard(page))
+
+  // Math, on a page that has none of its own.
+  card = await hoverForCard(page, 'to-math', () => {
+    const open = document.querySelector('.vm-link-preview:popover-open')
+    if (!open) return false
+    const math = Array.from(open.querySelectorAll('span.math'))
+    return math.length > 0 && math.every(el => el.querySelector('mjx-container'))
+  })
+  if (!card) problems.push('math link: no card with every formula typeset')
+  else {
+    if (card.title !== 'Prose with math') problems.push(`math link: the card's title is ${JSON.stringify(card.title)}`)
+    if (card.typeset === 0 || card.untypeset > 0) problems.push(`math link: ${card.typeset} formula(s) typeset, ${card.untypeset} left as TeX`)
+    // Typesetting changed the card's height after it was placed.
+    problems.push(...cardPlacementProblems(card, await linkBox(page, 'to-math'), 'below', 'math link'))
+  }
+  problems.push(...await leaveCard(page))
+
+  // Links with no card. Long enough for a fetch and the opening delay.
+  const quiet = [
+    ['#to-self', 'a place on this page'],
+    ['#to-external', 'another site'],
+    ['#to-opted-out', 'inside .vm-no-preview'],
+    ['#to-svg text', 'inside an SVG <a>'],
+    ['.navbar-nav a.nav-link', 'in the navbar']
+  ]
+  for (const [selector, what] of quiet) {
+    await page.locator(selector).first().hover()
+    await page.waitForTimeout(1200)
+    if (await page.evaluate(previewOpen)) problems.push(`a card opened on a link ${what}`)
+    problems.push(...await leaveCard(page))
+  }
+
+  // The keyboard: Tab to the link shows its card, Escape closes it.
+  await page.locator('#to-page-text').click()
+  let reached = false
+  for (let i = 0; i < 80 && !reached; i++) {
+    await page.keyboard.press('Tab')
+    reached = await page.evaluate(() => document.activeElement !== null && document.activeElement.id === 'to-page')
+  }
+  if (!reached) problems.push('Tab never reached the first link')
+  else {
+    try {
+      await page.waitForFunction(previewOpen, null, { timeout: 5000, polling: 50 })
+      await page.keyboard.press('Escape')
+      if (await page.evaluate(previewOpen)) problems.push('Escape left the card open')
+    } catch {
+      problems.push('no card on a link focused with Tab')
+    }
+  }
+
+  // A link at the foot of the window: the card opens above it.
+  await page.evaluate(() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }))
+  await page.waitForTimeout(300)
+  card = await hoverForCard(page, 'to-page-low')
+  if (!card) problems.push('no card on a link at the foot of the window')
+  else problems.push(...cardPlacementProblems(card, await linkBox(page, 'to-page-low'), 'above', 'foot link'))
+  // And goes when the page scrolls under it.
+  await page.mouse.wheel(0, -400)
+  try {
+    await page.waitForFunction(() => document.querySelector('.vm-link-preview:popover-open') === null, null, { timeout: 5000, polling: 50 })
+  } catch {
+    problems.push('the card stayed open while the page scrolled')
+  }
+  return problems
+}
+
+async function checkPreviewPage(context, base, relPath) {
+  const errors = []
+  const page = await context.newPage()
+  await page.setViewportSize({ width: 1280, height: 844 })
+  page.on('pageerror', err => errors.push(`desktop pageerror: ${err.message}`))
+  // The script warns on a fetch that fails: every link here names a page
+  // that exists, so any warning is a link it misread (an SVG <a>'s href).
+  page.on('console', msg => {
+    if (msg.type() === 'warning' && msg.text().startsWith('link preview:')) errors.push(`desktop: ${msg.text()}`)
+  })
+  for (const problem of await load(page, base + relPath)) errors.push(`desktop: ${problem}`)
+  for (const problem of await previewProblems(page)) errors.push(`desktop: ${problem}`)
+  await page.close()
+
+  // Embed mode: a framed app binds nothing, so a pointer over a link
+  // fetches nothing. embed.css hides the links (the page has no .vm-app),
+  // so the event is dispatched rather than hovered.
+  const framed = await context.newPage()
+  await framed.setViewportSize({ width: 1280, height: 844 })
+  framed.on('pageerror', err => errors.push(`embed pageerror: ${err.message}`))
+  for (const problem of await load(framed, `${base}${relPath}?embed=1`)) errors.push(`embed: ${problem}`)
+  if (!(await framed.evaluate(() => document.documentElement.classList.contains('vm-embed')))) errors.push('embed: html.vm-embed not set')
+  const fetched = []
+  framed.on('request', req => { if (req.url().includes('preview-target')) fetched.push(req.url()) })
+  await framed.dispatchEvent('#to-page', 'pointerover', { pointerType: 'mouse' })
+  await framed.waitForTimeout(1200)
+  if (fetched.length > 0) errors.push(`embed: a pointer over a link fetched ${fetched[0]} (link preview is on in a frame)`)
+  if (await framed.evaluate(() => document.querySelector('.vm-link-preview') !== null)) errors.push('embed: a card was built in a frame')
+  await framed.close()
+
+  // A device that can't hover: the script binds nothing and builds no card.
+  const touch = await context.browser().newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
+  try {
+    const phone = await touch.newPage()
+    phone.on('pageerror', err => errors.push(`touch pageerror: ${err.message}`))
+    for (const problem of await load(phone, base + relPath)) errors.push(`touch: ${problem}`)
+    if (await phone.evaluate(() => matchMedia('(hover: hover)').matches)) errors.push('touch: the touch context reports hover, so this check tests nothing')
+    await phone.locator('#to-page').hover()
+    await phone.waitForTimeout(1200)
+    if (await phone.evaluate(() => document.querySelector('.vm-link-preview') !== null)) errors.push('touch: a card was built on a device that cannot hover')
+  } finally {
+    await touch.close()
+  }
+  return errors
+}
+
 async function main() {
   if (!process.argv.includes('--no-render')) {
     render(siteDir)
@@ -1841,7 +2066,7 @@ async function main() {
   let failed = false
   try {
     const runs = [
-      ...[...pages, ...listingPages, ...dragPages, ...railPages, ...quietTocPages, ...prosePages, ...modebarPages, ...legendPages].map((relPath) => [base, relPath, 'fixtures/layout/']),
+      ...[...pages, ...listingPages, ...dragPages, ...railPages, ...quietTocPages, ...prosePages, ...modebarPages, ...legendPages, ...previewPages].map((relPath) => [base, relPath, 'fixtures/layout/']),
       ...pageOptionsPages.map((relPath) => [pageOptionsBase, relPath, 'fixtures/page-options/'])
     ]
     for (const [siteBase, relPath, label] of runs) {
@@ -1853,6 +2078,7 @@ async function main() {
       if (dragPages.includes(relPath)) check = checkDragPage
       if (modebarPages.includes(relPath)) check = checkModebarPage
       if (legendPages.includes(relPath)) check = checkLegendPage
+      if (previewPages.includes(relPath)) check = checkPreviewPage
       if (siteBase === pageOptionsBase) check = checkPostsPage
       const errors = await check(context, siteBase, relPath)
       if (errors.length === 0) {

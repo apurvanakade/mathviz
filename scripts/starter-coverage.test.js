@@ -128,6 +128,12 @@ const shownBy = [
     config: /^\s*sidebar-search:/m,
     names: ['vm-sidebar-search', 'vm-sidebar-search-empty', 'vm-sidebar-search-hidden']
   },
+  {
+    what: 'mathviz: link-preview',
+    config: /^\s*link-preview:/m,
+    names: ['vm-link-preview', 'vm-link-preview-image', 'vm-link-preview-body', 'vm-link-preview-title',
+      'vm-link-preview-text', 'vm-link-preview-clipped']
+  },
   // On by default, so the filter alone shows it.
   { what: 'the mathviz filter (smooth scroll is on by default)', config: /^\s*-\s*mathviz\s*$/m, names: ['vm-smooth-scroll'] }
 ]

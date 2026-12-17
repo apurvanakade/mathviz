@@ -15,11 +15,13 @@ Authors: Apurva Nakade
 Shows: every vm-swatch modifier beside the trace it names, and the prose
 the mathviz theme styles (headings, callouts, a theorem and proof, a table,
 a blockquote, a figure on its dark-mode backing, code, inline and display
-math, a reference list), and embedding one app (?embed=palette).
+math, a reference list), embedding one app (?embed=palette), and link
+previews (link-preview: true in _quarto.yml).
 
   vm-swatch: https://apurvanakade.github.io/mathviz/docs/markup.html#vm-swatch
   theme:     https://apurvanakade.github.io/mathviz/docs/site.html#theme
   embedding: https://apurvanakade.github.io/mathviz/docs/site.html#embedding
+  link previews: https://apurvanakade.github.io/mathviz/docs/site.html#link-preview
 -->
 
 ```{ojs}
@@ -131,6 +133,9 @@ The quotation above is from @hamming1962; the mean value theorem is in any analy
 
 Press Share above the palette chart, or add `?embed=palette` to this page's address: the app shows alone and as wide as its window (not this page's text column), ready for another site's `<iframe>`. The note at the very bottom of every page (`banner.html`) is the site's own chrome, outside the page content; its `data-vm-embed-hide` attribute is what keeps it out of the frame. Add `&theme=dark` to that address and the framed app is dark whatever this site's toggle says, which is how a dark page asks for a matching frame.
 
+## Link previews
+
+Rest the pointer on a link to another page of the site and a card shows that page's title and opening text: the [distribution explorer](distribution-explorer.qmd), say. A page with an `image:` shows it as the card's cover: the [function explorer](function-explorer.qmd). A link to a place in a page shows that section instead, with its math typeset: [the error of an area estimate](quiet-toc.qmd#its-error). A link with class `vm-no-preview`, or inside an element with it, gets no card: [all pages](gallery.qmd){.vm-no-preview}. Links in the navbar and the sidebar, links to other sites and the cards of a grid listing never get one.
 
 ## References
 

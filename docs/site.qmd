@@ -9,7 +9,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Apurva Nakade
 -->
 
-Everything on this page is optional and off by default. The extension can also dress up the site *around* your charts: self-hosted fonts, a Quarto theme in the same colors as the panels, and a few pieces of site chrome (a collapsible sidebar, a sidebar search box, a category cloud above a listing, embedding, a Share button, a quieter look for apps, a quieter table of contents). Each is one key under `mathviz:` in `_quarto.yml`, or under `mathviz-page:` in one page's front matter for a piece only that page uses (never `mathviz:` there -- see [Options for one page](install.qmd#page-options)). A site pays only for the pieces it turns on.
+Everything on this page is optional and off by default. The extension can also dress up the site *around* your charts: self-hosted fonts, a Quarto theme in the same colors as the panels, and a few pieces of site chrome (a collapsible sidebar, a sidebar search box, a category cloud above a listing, link previews, embedding, a Share button, a quieter look for apps, a quieter table of contents). Each is one key under `mathviz:` in `_quarto.yml`, or under `mathviz-page:` in one page's front matter for a piece only that page uses (never `mathviz:` there -- see [Options for one page](install.qmd#page-options)). A site pays only for the pieces it turns on.
 
 These come with the Quarto extension only. The plain script bundle doesn't include them.
 
@@ -21,6 +21,7 @@ mathviz:
   sidebar-rail: my-site-sidebar-pinned     # or true
   sidebar-search: true
   category-cloud: true
+  link-preview: true
   embed: true
   share:
     site-url: https://example.com
@@ -35,6 +36,7 @@ mathviz:
 | `sidebar-rail` | `true`, a storage key, or a map (see [Sidebar rail](#sidebar-rail)) | Hides Quarto's sidebar behind a slim rail at the left edge. |
 | `sidebar-search` | `true` | Adds a search box at the top of the sidebar that narrows it to matching titles. |
 | `category-cloud` | `true` | Moves a listing's category cloud above its cards and adds an "All" entry. |
+| `link-preview` | `true` | Shows a card with a page's cover, title and opening text when the reader hovers a link to it. |
 | `embed` | `true` | Lets another site show one app alone in an `<iframe>`. |
 | `share` | a map (see [Share](#share)) | Adds a "Share" button to every app. Turns `embed` on too. |
 | `quiet-apps` | `true` | Draws every app without panel boxes, for pages that are mostly prose. |
@@ -223,6 +225,33 @@ The cloud is unstyled: it looks the way Quarto draws it until your own CSS resty
 ```
 
 With more than one listing on the page, the cloud goes above the first grid, default or table listing, and filters all of them, as Quarto's does. A custom-template listing gets the cloud only when the page has no listing of those three types; its template must emit `metadataAttrs(item)` on each item for the filter to find the item's categories.
+
+## Link previews {#link-preview}
+
+```yaml
+mathviz:
+  link-preview: true
+```
+
+Resting the pointer on a link to another page of your site shows a card with that page's cover image, title and opening text, the way Wikipedia previews an article. The card is read from the page itself when the link is first hovered, so there is nothing to write and nothing to keep up to date.
+
+- **Which links.** Links in a page's text and in a list or table listing, to another page of the same site. Not the navbar, the sidebar, the table of contents, the footer, breadcrumbs, previous/next links, category chips or search results; not the cards of a grid listing, which already show their page; not links to other sites or to files; not cross-references, footnotes and citations, which have Quarto's own popups.
+- **The text.** The page's first paragraphs of 80 characters or more, up to about 400 characters. A link to a place in a page (`page.qmd#section`, a theorem, a figure) shows that section's heading and text instead. A page with no such paragraph shows its `description:`; a page with neither, and no cover, gets no card.
+- **The cover.** The page's `image:`, which Quarto publishes only with `open-graph: true` under `website:`. A page without one gets a card of text.
+- **Math** in a card is typeset, with MathJax or KaTeX, whichever the site uses.
+- **To leave a link out**, give it, or anything around it, the class `vm-no-preview`:
+
+  ```markdown
+  [The archive](archive.qmd){.vm-no-preview}
+
+  ::: {.vm-no-preview}
+  A whole block whose links get no card.
+  :::
+  ```
+
+- **To turn previews off on one page**, set `link-preview: false` under `mathviz-page:` in its front matter. Links on that page get no card; links to it from other pages still do.
+
+Nothing shows on a touch screen, which has no hover. A link reached with the Tab key shows its card too, and Escape closes it.
 
 ## Sidebar rail {#sidebar-rail}
 
