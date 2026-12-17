@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.24.0] - 2026-12-17
+
 ### Added
 
 - Link previews: a link to a place on the same page (`#section`) gets a card too, with that section's heading and text and no cover, while the place is off screen. Quarto's own cross-references (a figure, a theorem, an exercise) keep Quarto's popup. Until now only links to another page had a card, so on a long page a link to a section or an app showed nothing.
@@ -700,7 +702,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.23.1...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.24.0...HEAD
+[1.24.0]: https://github.com/apurvanakade/mathviz/compare/v1.23.1...v1.24.0
 [1.23.1]: https://github.com/apurvanakade/mathviz/compare/v1.23.0...v1.23.1
 [1.23.0]: https://github.com/apurvanakade/mathviz/compare/v1.22.1...v1.23.0
 [1.22.1]: https://github.com/apurvanakade/mathviz/compare/v1.22.0...v1.22.1
