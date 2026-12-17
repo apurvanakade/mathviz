@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.23.0] - 2026-12-17
+
 ### Added
 
 - `link-preview: true`: resting the pointer on a link to another page of the site shows a card with that page's cover image, title and opening text. The card is read from the target page on first hover, so a site writes nothing for it. It covers links in a page's text and in list and table listings; not navigation (navbar, sidebar, table of contents, footer, breadcrumbs, previous/next, category chips, search results), grid listing cards, links to other sites or files, or Quarto's cross-references, footnotes and citations. A link to a place in a page (`page.qmd#section`) shows that section's heading and text. The cover is the page's `og:image` (a page's `image:` with `website: open-graph: true`). Math in a card is typeset with the site's MathJax or KaTeX. Class `vm-no-preview` on a link or anything around it leaves it out; `mathviz-page: {link-preview: false}` turns previews off on that page (links to it from other pages still get one). Nothing shows on a touch screen; a link reached with Tab shows its card, and Escape closes it. The guide's "Site extras" page documents it, and the starter's `prose.qmd` shows it.
@@ -680,7 +682,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.22.1...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.23.0...HEAD
+[1.23.0]: https://github.com/apurvanakade/mathviz/compare/v1.22.1...v1.23.0
 [1.22.1]: https://github.com/apurvanakade/mathviz/compare/v1.22.0...v1.22.1
 [1.22.0]: https://github.com/apurvanakade/mathviz/compare/v1.21.0...v1.22.0
 [1.21.0]: https://github.com/apurvanakade/mathviz/compare/v1.20.1...v1.21.0
