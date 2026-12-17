@@ -12,7 +12,7 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ### Fixed
 
-- Sidebar rail: below 992px, a page with a single breadcrumb (a homepage, a section's own page) no longer shows Quarto's breadcrumb bar under the navbar. The lone crumb was the page's own title, unlinked, repeated just above the title. A trail of two or more crumbs still shows.
+- Sidebar rail: below 992px, a page with a single breadcrumb (a homepage, a section's own page) no longer shows Quarto's breadcrumb bar under the navbar. The lone crumb was the page's own title (unlinked, or a link to the page itself), repeated just above the title. A trail of two or more crumbs still shows.
 
 ## [1.22.0] - 2026-12-16
 

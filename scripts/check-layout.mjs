@@ -40,7 +40,9 @@
 //   - a page that sets an option with mathviz-page: losing the options
 //     _quarto.yml sets (the referrer meta, fonts, sidebar rail and search);
 //   - the sidebar rail not hiding the sidebar, not opening, pinning and
-//     closing, not centring the body column at the grid: width (in a frame
+//     closing, showing Quarto's phone breadcrumb bar with a lone crumb or
+//     hiding a two-crumb trail, starting the sidebar or itself anywhere
+//     but under whichever of the navbar and that bar is lowest, not centring the body column at the grid: width (in a frame
 //     too), squeezing a TOC, or drawing a rail in a frame -- or anything of
 //     it reaching a page that turns it off (no-rail.qmd); a page with a
 //     TOC not keeping its body column centred where the window has room
@@ -96,9 +98,10 @@ const pageOptionsPages = ['posts.html']
 const dragPages = ['drag.html']
 // Overlay legends in both top corners, against the Plotly modebar.
 const legendPages = ['legend.html']
-// Prose pages for the sidebar rail: one with a TOC under it, one that turns
-// it off with mathviz-page:.
-const railPages = ['rail-toc.html', 'no-rail.html']
+// Prose pages for the sidebar rail: one with a TOC under it, one inside a
+// sidebar section (two breadcrumbs, where every other page has one), one
+// that turns it off with mathviz-page:.
+const railPages = ['rail-toc.html', 'crumbs.html', 'no-rail.html']
 // A long prose page with a TOC and quiet-toc, under the rail.
 const quietTocPages = ['quiet-toc.html']
 // Lecture-notes prose: inline math, theorems, an exercise, a callout.
@@ -432,6 +435,31 @@ async function railInteractionProblems(page) {
   await page.mouse.click(900, 400)
   await settle()
   if (await isOpen()) problems.push('a click outside did not close the sidebar')
+  return problems
+}
+
+// Below 992px Quarto's breadcrumb bar sits under the navbar. The rail hides
+// it when it holds a single crumb (the page's own title, right above that
+// title) and keeps a longer trail; either way the sidebar and the rail
+// start at the bottom of what shows -- the bar if it does, else the navbar.
+function breadcrumbBarProblems(expectShown) {
+  const problems = []
+  const bar = document.querySelector('.quarto-secondary-nav')
+  if (!bar) return ['no .quarto-secondary-nav']
+  const crumbs = bar.querySelectorAll('.breadcrumb-item').length
+  if (expectShown ? crumbs < 2 : crumbs !== 1) problems.push(`the fixture page has ${crumbs} breadcrumbs, expected ${expectShown ? 'two or more' : 'one'}`)
+  const box = bar.getBoundingClientRect()
+  const shown = getComputedStyle(bar).display !== 'none' && box.height > 0
+  if (shown !== expectShown) problems.push(`the breadcrumb bar with ${crumbs} crumb(s) is ${shown ? 'shown' : 'hidden'}`)
+  const header = document.getElementById('quarto-header')
+  if (!header) return [...problems, 'no #quarto-header']
+  const expectTop = Math.round(shown ? Math.max(box.bottom, header.getBoundingClientRect().bottom) : header.getBoundingClientRect().bottom)
+  for (const id of ['quarto-sidebar', 'vm-sidebar-rail']) {
+    const el = document.getElementById(id)
+    if (!el) { problems.push(`no #${id}`); continue }
+    const top = Math.round(el.getBoundingClientRect().top)
+    if (Math.abs(top - expectTop) > 1) problems.push(`#${id} starts at ${top}px, not under the ${shown ? 'breadcrumb bar' : 'navbar'} (${expectTop}px)`)
+  }
   return problems
 }
 
@@ -1166,8 +1194,10 @@ function noSmoothScrollProblems() {
   return problems
 }
 
-// The rail's prose pages: rail-toc.html (rail on, with a TOC) and
-// no-rail.html (rail off), each at desktop width and on a phone.
+// The rail's prose pages: rail-toc.html (rail on, with a TOC, one
+// breadcrumb), crumbs.html (the same, in a sidebar section: two
+// breadcrumbs) and no-rail.html (rail off), each at desktop width and on a
+// phone.
 async function checkRailPage(context, base, relPath) {
   const errors = []
   const watch = (page, prefix) => {
@@ -1199,7 +1229,10 @@ async function checkRailPage(context, base, relPath) {
   await phone.setViewportSize({ width: 390, height: 844 })
   watch(phone, 'phone ')
   for (const problem of await load(phone, base + relPath)) errors.push(`phone: ${problem}`)
-  if (!off) for (const problem of await phone.evaluate(railAtRestProblems, null)) errors.push(`phone: ${problem}`)
+  if (!off) {
+    for (const problem of await phone.evaluate(railAtRestProblems, null)) errors.push(`phone: ${problem}`)
+    for (const problem of await phone.evaluate(breadcrumbBarProblems, relPath === 'crumbs.html')) errors.push(`phone: ${problem}`)
+  }
   const scrollWidth = await phone.evaluate(() => document.documentElement.scrollWidth)
   if (scrollWidth > 390) errors.push(`phone: the page scrolls sideways (${scrollWidth}px wide in a 390px window)`)
   await phone.close()
