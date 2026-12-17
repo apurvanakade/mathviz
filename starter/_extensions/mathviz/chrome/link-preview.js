@@ -8,11 +8,11 @@
 // page's cover image, title and opening text, the way Wikipedia previews
 // an article. Opt-in: `mathviz: {link-preview: true}`.
 //
-// Which links. Only links in the page's content (<main>) to another page
-// of the same origin: a different site can't be read from here, and a link
-// to a place on this page already has Quarto's own hover and the scroll.
-// Navigation is left alone (the navbar, the sidebar, breadcrumbs,
-// previous/next, category chips), as are a grid listing's cards, which
+// Which links. Only links to another page of the same origin: a different
+// site can't be read from here, and a link to a place on this page already
+// has Quarto's own hover and the scroll. Navigation is left alone (the
+// navbar, the sidebar, the table of contents, the footer, breadcrumbs,
+// previous/next, category chips, search results), as are a grid listing's cards, which
 // already show their page, Quarto's cross-references, footnotes and
 // citations, which have popups of their own, and anything inside an
 // element with class `vm-no-preview`.
@@ -61,8 +61,10 @@
   const EDGE = 8
 
   // Links that are navigation or have a popup of their own, by ancestor.
+  // Not "inside <main>": a site's own include after the body (a home
+  // page's lists) is content too, and sits outside it.
   const SKIPPED_LINKS = [
-    "nav", ".quarto-title-breadcrumbs", ".page-navigation", ".pagination",
+    "nav", "header", "footer", "aside", ".sidebar", ".aa-Panel", ".aa-DetachedOverlay", ".quarto-title-breadcrumbs", ".page-navigation", ".pagination",
     ".quarto-categories", ".quarto-category", ".quarto-listing-category", ".listing-categories",
     // A grid listing's card is already its page's image, title and
     // description.
@@ -439,8 +441,7 @@
     const link = node && node.closest ? node.closest("a[href]") : null
     if (!link) return null
     if (!targets.has(link)) {
-      const eligible = link.closest("main") !== null
-        && link.closest(SKIPPED_LINKS) === null
+      const eligible = link.closest(SKIPPED_LINKS) === null
         // A link around an image alone (a listing's thumbnail) would
         // show a card of that same image.
         && link.textContent.trim() !== ""
