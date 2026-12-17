@@ -271,9 +271,6 @@ function Pandoc(doc)
   if enabled(opts, "sidebar-search") then
     chrome("sidebar-search")
   end
-  if enabled(opts, "link-preview") then
-    chrome("link-preview")
-  end
   -- On unless `smooth-scroll: false`: the one piece of chrome a site opts
   -- out of, since it changes nothing a page is laid out with. Not on a page
   -- that turns on Quarto's own `smooth-scroll` (format metadata, so a plain
@@ -314,6 +311,11 @@ function Pandoc(doc)
       ["share-site-url"] = subOption(opts, "share", "site-url"),
       ["share-embed-docs"] = subOption(opts, "share", "embed-docs")
     })
+  end
+  -- After embed: the chrome scripts run in this order, and link-preview.js
+  -- reads the html.vm-embed that embed.js sets.
+  if enabled(opts, "link-preview") then
+    chrome("link-preview")
   end
 
   -- Opt-in, because a site with its own typography shouldn't carry ~400kB of

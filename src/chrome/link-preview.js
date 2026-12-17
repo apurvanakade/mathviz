@@ -122,7 +122,8 @@
   // Everything below needs a document, a pointer that hovers, and the
   // top layer.
   if (!document || !document.addEventListener) return
-  // A framed app (embed.js, which runs first) is not a page to browse from.
+  // A framed app is not a page to browse from. The filter adds this script
+  // after embed.js, so html.vm-embed is already set.
   if (document.documentElement.classList.contains("vm-embed")) return
   if (!globalThis.matchMedia || !globalThis.matchMedia("(hover: hover)").matches) return
   if (!globalThis.HTMLElement || !globalThis.HTMLElement.prototype.showPopover) return
@@ -439,7 +440,9 @@
   const targets = new WeakMap()
   const linkAt = (node) => {
     const link = node && node.closest ? node.closest("a[href]") : null
-    if (!link) return null
+    // An SVG <a> (Observable Plot's href channel) has an SVGAnimatedString
+    // for its href, not a URL.
+    if (!link || !(link instanceof globalThis.HTMLAnchorElement)) return null
     if (!targets.has(link)) {
       const eligible = link.closest(SKIPPED_LINKS) === null
         // A link around an image alone (a listing's thumbnail) would

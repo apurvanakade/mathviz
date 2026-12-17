@@ -135,7 +135,7 @@ Press Share above the palette chart, or add `?embed=palette` to this page's addr
 
 ## Link previews
 
-Rest the pointer on a link to another page of the site and a card shows that page's title and opening text: the [function explorer](function-explorer.qmd), say, or the [distribution explorer](distribution-explorer.qmd). A link to a place in a page shows that section instead, with its math typeset: [the error of an area estimate](quiet-toc.qmd#its-error). A link with class `vm-no-preview`, or inside an element with it, gets no card: [all pages](gallery.qmd){.vm-no-preview}. Links in the navbar and the sidebar, links to other sites and the cards of a grid listing never get one.
+Rest the pointer on a link to another page of the site and a card shows that page's title and opening text: the [distribution explorer](distribution-explorer.qmd), say. A page with an `image:` shows it as the card's cover: the [function explorer](function-explorer.qmd). A link to a place in a page shows that section instead, with its math typeset: [the error of an area estimate](quiet-toc.qmd#its-error). A link with class `vm-no-preview`, or inside an element with it, gets no card: [all pages](gallery.qmd){.vm-no-preview}. Links in the navbar and the sidebar, links to other sites and the cards of a grid listing never get one.
 
 ## References
 

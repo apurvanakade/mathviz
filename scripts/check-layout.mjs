@@ -71,7 +71,8 @@
 //     with untypeset math, outside the window or over its own link, left
 //     open after the pointer goes or Escape is pressed; or a card on a link
 //     that should have none (this page, another site, the navbar, inside
-//     .vm-no-preview), or on a device that can't hover.
+//     .vm-no-preview, an SVG <a>), on a device that can't hover, or in
+//     embed mode.
 //
 // The checks came from Visual Math Lab's crawl, which ran them on every one
 // of its pages and was cut back because a heavy page on a busy runner made
@@ -1953,6 +1954,7 @@ async function previewProblems(page) {
     ['#to-self', 'a place on this page'],
     ['#to-external', 'another site'],
     ['#to-opted-out', 'inside .vm-no-preview'],
+    ['#to-svg text', 'inside an SVG <a>'],
     ['.navbar-nav a.nav-link', 'in the navbar']
   ]
   for (const [selector, what] of quiet) {
@@ -2001,9 +2003,30 @@ async function checkPreviewPage(context, base, relPath) {
   const page = await context.newPage()
   await page.setViewportSize({ width: 1280, height: 844 })
   page.on('pageerror', err => errors.push(`desktop pageerror: ${err.message}`))
+  // The script warns on a fetch that fails: every link here names a page
+  // that exists, so any warning is a link it misread (an SVG <a>'s href).
+  page.on('console', msg => {
+    if (msg.type() === 'warning' && msg.text().startsWith('link preview:')) errors.push(`desktop: ${msg.text()}`)
+  })
   for (const problem of await load(page, base + relPath)) errors.push(`desktop: ${problem}`)
   for (const problem of await previewProblems(page)) errors.push(`desktop: ${problem}`)
   await page.close()
+
+  // Embed mode: a framed app binds nothing, so a pointer over a link
+  // fetches nothing. embed.css hides the links (the page has no .vm-app),
+  // so the event is dispatched rather than hovered.
+  const framed = await context.newPage()
+  await framed.setViewportSize({ width: 1280, height: 844 })
+  framed.on('pageerror', err => errors.push(`embed pageerror: ${err.message}`))
+  for (const problem of await load(framed, `${base}${relPath}?embed=1`)) errors.push(`embed: ${problem}`)
+  if (!(await framed.evaluate(() => document.documentElement.classList.contains('vm-embed')))) errors.push('embed: html.vm-embed not set')
+  const fetched = []
+  framed.on('request', req => { if (req.url().includes('preview-target')) fetched.push(req.url()) })
+  await framed.dispatchEvent('#to-page', 'pointerover', { pointerType: 'mouse' })
+  await framed.waitForTimeout(1200)
+  if (fetched.length > 0) errors.push(`embed: a pointer over a link fetched ${fetched[0]} (link preview is on in a frame)`)
+  if (await framed.evaluate(() => document.querySelector('.vm-link-preview') !== null)) errors.push('embed: a card was built in a frame')
+  await framed.close()
 
   // A device that can't hover: the script binds nothing and builds no card.
   const touch = await context.browser().newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })

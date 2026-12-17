@@ -249,7 +249,7 @@ Resting the pointer on a link to another page of your site shows a card with tha
   :::
   ```
 
-- **To leave a page out**, set `link-preview: false` under `mathviz-page:` in its front matter.
+- **To turn previews off on one page**, set `link-preview: false` under `mathviz-page:` in its front matter. Links on that page get no card; links to it from other pages still do.
 
 Nothing shows on a touch screen, which has no hover. A link reached with the Tab key shows its card too, and Escape closes it.
 

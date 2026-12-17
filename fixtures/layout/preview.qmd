@@ -13,7 +13,8 @@ Authors: Apurva Nakade
      page whose opening has math, which this page has none of, so the
      script has to bring MathJax in); the rest get none: a place on this
      page, another site, a link inside .vm-no-preview. The navbar's link to
-     index.html gets none either. The last link sits at the foot of a tall
+     index.html gets none either, nor does an SVG <a> (Observable Plot's
+     href channel draws those), whose href is no URL. The last link sits at the foot of a tall
      page, for a card that has to open above its link. -->
 
 A link to [another page]{#to-page-text}: [the target](preview-target.qmd){#to-page}.
@@ -25,6 +26,19 @@ A link to [a page with math](prose.qmd){#to-math}.
 A link to [a place on this page](#the-foot){#to-self}.
 
 A link to [another site](https://example.com/){#to-external}.
+
+```{=html}
+<div id="svg-link-host"></div>
+<script>
+  // Added at load, as an OJS cell would draw it: Quarto's quarto-nav.js
+  // rewrites every <a>'s href as a string on DOMContentLoaded and throws on
+  // an SVG <a> already in the page.
+  window.addEventListener("load", () => {
+    document.getElementById("svg-link-host").innerHTML =
+      '<svg width="240" height="24" role="img" aria-label="An SVG link"><a id="to-svg" href="preview-target.html"><text x="0" y="16">An SVG link to the target</text></a></svg>'
+  })
+</script>
+```
 
 ::: {.vm-no-preview}
 A link that [opted out](preview-target.qmd){#to-opted-out}.
