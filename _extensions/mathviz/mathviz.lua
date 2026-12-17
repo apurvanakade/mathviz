@@ -32,6 +32,9 @@
 --                                  # instead of pinned from 992px up)
 --     sidebar-search: true         # a search box atop Quarto's sidebar that
 --                                  # narrows the menu to matching titles
+--     link-preview: true           # hovering a link to another page of
+--                                  # the site shows a card with that
+--                                  # page's cover, title and opening text
 --     category-cloud: true         # a listing's category cloud above its
 --                                  # cards, with an "All" entry (script
 --                                  # only: the site styles the cloud)
@@ -267,6 +270,9 @@ function Pandoc(doc)
   end
   if enabled(opts, "sidebar-search") then
     chrome("sidebar-search")
+  end
+  if enabled(opts, "link-preview") then
+    chrome("link-preview")
   end
   -- On unless `smooth-scroll: false`: the one piece of chrome a site opts
   -- out of, since it changes nothing a page is laid out with. Not on a page

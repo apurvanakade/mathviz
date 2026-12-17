@@ -38,6 +38,9 @@ mathviz:
   # snippet. Set site-url to your site's public address.
   share:
     site-url: https://example.com
+  # Hovering a link to another page of the site shows a card with that
+  # page's title and opening text (and its image:, with open-graph below).
+  link-preview: true
 
 execute:
   # Pages here read as apps: the code stays in the .qmd source. Flip to
@@ -48,6 +51,9 @@ execute:
 website:
   title: "My math site"
   page-navigation: true
+  # A page's image: becomes its og:image: the picture a shared link shows,
+  # and the cover of its link preview.
+  open-graph: true
   navbar:
     left:
       - href: index.qmd

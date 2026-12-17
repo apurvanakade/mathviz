@@ -57,7 +57,8 @@ Notes for working on mathviz itself: the shared chart/control/numerics library b
     - the Share dialog's links and snippet;
     - the theme's reading rhythm on a math-heavy page (`prose.qmd`): lines with inline math at the paragraph's line height, math at 110%, one gap around every callout/theorem/table, none under a heading;
     - smooth scroll, on the same page: a same-page link scrolls rather than jumps; a link up the page stops its target below the navbar; a link into the page (`prose.html#exr-ci`) ends with its target below the navbar after content above it renders, and lets go once the reader scrolls; Back returns to the line left. On `no-rail.qmd` (`smooth-scroll: false`) links jump;
-    - `vm-figure-row` (`modebar.qmd`'s `#figure-row`): two figures side by side on a desktop, stacked at 390px, both on screen side by side in fullscreen.
+    - `vm-figure-row` (`modebar.qmd`'s `#figure-row`): two figures side by side on a desktop, stacked at 390px, both on screen side by side in fullscreen;
+    - link previews (`preview.qmd`, whose links point at `preview-target.qmd` and `prose.qmd`): a hovered link's card shows the target's cover, title and opening text inside the window; a link to a section shows that section; math is typeset; links to this page, another site, the navbar and a `vm-no-preview` element get none; the card closes when the pointer leaves.
 - **Trying the extension in another Quarto project**: `quarto add /path/to/mathviz --no-prompt` from that project. It copies `_extensions/mathviz/` in, so re-run it after each `npm run build`. A symlink at `_extensions/mathviz` is not discovered (Quarto checks `isDirectory()` on the raw dirent).
 
 ## Layout and the rules that hold it together
@@ -68,7 +69,7 @@ dist/                  generated bundle (readable + .min + map) and theme/, comm
 src/manifest.mjs       THE load order, for both the build and the tests
 src/js/<category>/     one VM.<category>.<fn> per file (exceptions: API surface), IIFE extending window.VM; tests colocated
 src/css/               tokens.css (all --vm-* defaults), then panel, chart-block, swatch, legend-controls, static-key, draggable-points, modebar, sliders, table, stat-row, flow
-src/chrome/            opt-in site chrome (sidebar-rail, sidebar-search, category-cloud, embed, share, quiet-apps, quiet-toc + shared site.js) and smooth-scroll, on unless a site turns it off; each its own Lua-added dependency, not in the bundle
+src/chrome/            opt-in site chrome (sidebar-rail, sidebar-search, category-cloud, link-preview, embed, share, quiet-apps, quiet-toc + shared site.js) and smooth-scroll, on unless a site turns it off; each its own Lua-added dependency, not in the bundle
 src/fonts/             opt-in self-hosted Inter/JetBrains Mono (fonts: true); fonts.test.js guards the url()s
 src/theme/theme.scss   the optional Quarto theme's template
 scripts/               load-vm.mjs, build.mjs, release.mjs, check-layout.mjs, playwright.mjs, {docs,css,starter}-coverage.test.js

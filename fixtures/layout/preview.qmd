@@ -1,0 +1,38 @@
+---
+title: "Links with previews"
+---
+
+<!--
+Copyright (c) 2026 Apurva Nakade. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Apurva Nakade
+-->
+
+<!-- link-preview (on in _quarto.yml): check-layout.mjs hovers each link
+     here by its id. The first three get a card (a page, a section of it, a
+     page whose opening has math, which this page has none of, so the
+     script has to bring MathJax in); the rest get none: a place on this
+     page, another site, a link inside .vm-no-preview. The navbar's link to
+     index.html gets none either. The last link sits at the foot of a tall
+     page, for a card that has to open above its link. -->
+
+A link to [another page]{#to-page-text}: [the target](preview-target.qmd){#to-page}.
+
+A link to [a section of it](preview-target.qmd#second-section){#to-section}.
+
+A link to [a page with math](prose.qmd){#to-math}.
+
+A link to [a place on this page](#the-foot){#to-self}.
+
+A link to [another site](https://example.com/){#to-external}.
+
+::: {.vm-no-preview}
+A link that [opted out](preview-target.qmd){#to-opted-out}.
+:::
+
+::: {style="height: 1400px"}
+:::
+
+## The foot
+
+A link at the [foot of the page](preview-target.qmd){#to-page-low}.

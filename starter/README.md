@@ -38,7 +38,7 @@ The pages, simplest first:
 | `draggable-points.qmd` | points the reader drags on a chart, as an input; one kept inside a triangle |
 | `panels.qmd` | every panel layout class (`ojs-row`, `ojs-grid`, `ojs-fill`, `ojs-auto`, `ojs-end`) and every kind of input; a bar of sliders, one without a play button |
 | `readouts.qmd` | a static key and a stat row under a chart; a legend in the top-right corner; a hand-built SVG with the modebar, and a chart without one |
-| `prose.qmd` | color words that match their traces; callouts, a theorem, a table, a figure and a reference list in the theme; one app to embed |
+| `prose.qmd` | color words that match their traces; callouts, a theorem, a table, a figure and a reference list in the theme; one app to embed; links with hover previews |
 | `flowcharts.qmd` | a flowchart in plain markup (`vm-flow`): a column of steps, inputs and outputs beside them, a loop back and named phases |
 | `quiet-apps.qmd` | the unboxed look for prose-first sites (`quiet-apps`), on this page alone |
 | `quiet-toc.qmd` | a long prose page with the quiet table of contents (`quiet-toc`), on this page alone |
@@ -46,7 +46,7 @@ The pages, simplest first:
 
 Each file starts with a comment saying what it demonstrates and where the relevant documentation is.
 
-`_quarto.yml` turns on every site option (theme, fonts, sidebar rail and search, embed, Share), each with a comment, and three pages turn on one for themselves (`category-cloud`, `quiet-apps`, `quiet-toc`); `banner.html` is a note of the site's own that embedded apps hide. Delete what you don't want.
+`_quarto.yml` turns on every site option (theme, fonts, sidebar rail and search, embed, Share, link previews), each with a comment, and three pages turn on one for themselves (`category-cloud`, `quiet-apps`, `quiet-toc`); `banner.html` is a note of the site's own that embedded apps hide. Delete what you don't want.
 
 ## Make it yours
 

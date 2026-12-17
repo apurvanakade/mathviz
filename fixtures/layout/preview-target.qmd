@@ -1,0 +1,38 @@
+---
+title: "The page a link previews"
+image: preview-cover.svg
+# No page shows the image, so nothing else tells Quarto to publish it.
+resources:
+  - preview-cover.svg
+---
+
+<!--
+Copyright (c) 2026 Apurva Nakade. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Apurva Nakade
+-->
+
+<!-- What preview.qmd's links point at. check-layout.mjs hovers them and
+     reads the card: the cover is this page's image: (og:image, with
+     open-graph on in _quarto.yml; in a real site a listing shows the image,
+     which is what publishes it, and here resources: does), the title is the one above, and the
+     text starts at "The opening paragraph": the byline under this comment
+     is too short to be a page's opening, and the callout is not prose. A
+     link to #second-section shows that section's heading and its short
+     paragraph instead. -->
+
+A short byline.
+
+::: {.callout-note}
+A callout ahead of the text, long enough to pass for a paragraph if callouts were read as prose, which they are not.
+:::
+
+The opening paragraph of the target page, long enough to be taken as the page's opening text, with a [link](index.qmd) that the card shows as plain words.
+
+A second paragraph, which a card also shows, because the first one alone is shorter than an excerpt and an excerpt is made of whole paragraphs. It carries on for a while so that the two together pass the length at which an excerpt stops, and nothing after them is read. Reading on, a reader would find the section below.
+
+A third paragraph, which no card shows.
+
+## Second section
+
+Section text.

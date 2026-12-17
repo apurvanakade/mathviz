@@ -170,7 +170,7 @@ Each of the starter's other pages adds one thing to this pattern:
 | [draggable-points.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/draggable-points.qmd) | points the reader drags on a chart, as an input ([`draggablePoints`](reference/plotting.qmd#draggablePoints)) |
 | [panels.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/panels.qmd) | every [panel layout](markup.qmd#panels) and every kind of input |
 | [readouts.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/readouts.qmd) | a [static key](reference/ui.qmd#staticKey) and a [stat row](reference/ui.qmd#statRow) under a chart; a hand-built SVG with the modebar |
-| [prose.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/prose.qmd) | [color words](markup.qmd#vm-swatch) and the [theme](site.qmd#theme)'s prose; one app embedded |
+| [prose.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/prose.qmd) | [color words](markup.qmd#vm-swatch) and the [theme](site.qmd#theme)'s prose; one app embedded; [link previews](site.qmd#link-preview) |
 | [flowcharts.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/flowcharts.qmd) | a [flowchart](markup.qmd#vm-flow) in plain markup, with inputs, outputs, a loop and phases |
 | [quiet-apps.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/quiet-apps.qmd) | the unboxed look for prose-first sites ([`quiet-apps`](site.qmd#quiet-apps)) |
 | [quiet-toc.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/quiet-toc.qmd) | a long prose page with the quiet table of contents ([`quiet-toc`](site.qmd#quiet-toc)) |
