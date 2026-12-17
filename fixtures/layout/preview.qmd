@@ -14,7 +14,9 @@ Authors: Apurva Nakade
      script has to bring MathJax in); the rest get none: a place on this
      page, another site, a link inside .vm-no-preview. The navbar's link to
      index.html gets none either, nor does an SVG <a> (Observable Plot's
-     href channel draws those), whose href is no URL. The last link sits at the foot of a tall
+     href channel draws those), whose href is no URL, nor does a link in
+     a role="dialog" banner. check-layout.mjs also hovers a grid card on
+     cards.html, which gets none. The last link sits at the foot of a tall
      page, for a card that has to open above its link. -->
 
 A link to [another page]{#to-page-text}: [the target](preview-target.qmd){#to-page}.
@@ -22,6 +24,10 @@ A link to [another page]{#to-page-text}: [the target](preview-target.qmd){#to-pa
 A link to [a section of it](preview-target.qmd#second-section){#to-section}.
 
 A link to [a page with math](prose.qmd){#to-math}.
+
+```{=html}
+<div role="dialog" aria-label="A banner"><p>A banner of the site's own, with <a id="to-dialog" href="preview-target.html">a link</a>.</p></div>
+```
 
 A link to [a place on this page](#the-foot){#to-self}.
 

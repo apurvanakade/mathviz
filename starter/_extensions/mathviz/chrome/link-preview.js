@@ -68,7 +68,11 @@
     ".quarto-categories", ".quarto-category", ".quarto-listing-category", ".listing-categories",
     // A grid listing's card is already its page's image, title and
     // description.
-    ".quarto-grid-item",
+    // The link wraps the card (.quarto-grid-link around .quarto-grid-item),
+    // so it is matched itself; the second name is for a link inside one.
+    ".quarto-grid-link", ".quarto-grid-item",
+    // A site's own banner or dialog (a consent notice) is chrome too.
+    "dialog", '[role="dialog"]', '[role="alertdialog"]',
     ".quarto-xref", ".footnote-ref", ".footnote-back", '[role="doc-biblioref"]', ".anchorjs-link",
     "[download]", ".vm-no-preview", ".vm-link-preview"
   ].join(", ")

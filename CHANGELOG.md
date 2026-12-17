@@ -10,6 +10,10 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Fixed
+
+- Link previews: a grid listing's cards no longer get a hover card, as documented. Quarto puts the link around the card (`a.quarto-grid-link`), and only links inside one were left out, so every card of a grid showed a preview of the page it already pictures. Links in a dialog or banner (`dialog`, `role="dialog"`, `role="alertdialog"`: a site's consent notice) are left out too.
+
 ## [1.23.0] - 2026-12-17
 
 ### Added
