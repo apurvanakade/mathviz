@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.25.0] - 2026-12-23
+
 ### Added
 
 - `VM.ui.staticFigure(chart, {title, key})`: wraps an Observable Plot chart with a title above and a `VM.ui.staticKey` below, as wide as the chart and centered in its column. An array of charts goes side by side under one title and one key, wrapping on a narrow screen. Its classes are `vm-static-figure`, `vm-static-figure-title` and `vm-static-figure-row`. The title is a div: Plot's own `title` option renders an `<h2>`, which takes a page's section-heading style.
@@ -710,7 +712,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.24.0...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.25.0...HEAD
+[1.25.0]: https://github.com/apurvanakade/mathviz/compare/v1.24.0...v1.25.0
 [1.24.0]: https://github.com/apurvanakade/mathviz/compare/v1.23.1...v1.24.0
 [1.23.1]: https://github.com/apurvanakade/mathviz/compare/v1.23.0...v1.23.1
 [1.23.0]: https://github.com/apurvanakade/mathviz/compare/v1.22.1...v1.23.0
