@@ -21,7 +21,15 @@ Authors: Apurva Nakade
        #ramp       Plot's color-ramp legend alone in a cell: no bar.
        #figure-row two captioned Plot figures in a .vm-figure-row in a
                    block: side by side on a desktop, stacked on a phone,
-                   both on screen and side by side in fullscreen. -->
+                   both on screen and side by side in fullscreen.
+       #static-figure  VM.ui.staticFigure given two Plot charts, with a
+                   title and a key, in a bare cell: the figure centered in
+                   the column and the title over the charts; the charts
+                   side by side on a desktop, stacked on a phone, both on
+                   screen and side by side in fullscreen.
+       #static-figure-wide  VM.ui.staticFigure given one narrow chart and a
+                   key wider than it: the chart and the title centered in
+                   the figure. -->
 
 ```{ojs}
 //| output: false
@@ -147,5 +155,39 @@ Plot.legend({color: {type: "linear", domain: [0, 1]}, width: 320})
 ```
 
 </div>
+
+</div>
+
+<div id="static-figure">
+
+```{ojs}
+{
+  const chart = (color) => Plot.plot(VM.plotting.plotOptions({
+    width: 300, height: 200,
+    marks: [Plot.dot([[0, 0], [1, 1], [2, 0]], {fill: color})]
+  }))
+  return VM.ui.staticFigure([chart(chartColors.fn), chart(chartColors.alt)], {
+    title: "A pair of charts",
+    key: [{label: "left", mark: "dot", fill: chartColors.fn}, {label: "right", mark: "dot", fill: chartColors.alt}]
+  })
+}
+```
+
+</div>
+
+<div id="static-figure-wide">
+
+```{ojs}
+VM.ui.staticFigure(Plot.plot(VM.plotting.plotOptions({
+  width: 200, height: 150,
+  marks: [Plot.dot([[0, 0], [1, 1]], {fill: chartColors.fn})]
+})), {
+  title: "Narrow chart",
+  key: [
+    {label: "a first series with a long label", stroke: chartColors.fn},
+    {label: "a second series with a long label", stroke: chartColors.alt, strokeDasharray: "6,4"}
+  ]
+})
+```
 
 </div>

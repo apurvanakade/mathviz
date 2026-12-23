@@ -15,7 +15,9 @@
   //
   // The wrapper is as wide as its chart and centered (static-figure.css),
   // so the title is centered over the chart and the key starts at the
-  // chart's left edge, whatever the width of the column around them.
+  // chart's left edge, whatever the width of the column around them. A key
+  // wider than the chart widens the wrapper; the chart is then centered
+  // in it, under the title.
 
   /**
    * Wraps an Observable Plot chart, or several side by side, with an

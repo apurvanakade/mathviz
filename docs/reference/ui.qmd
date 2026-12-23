@@ -187,6 +187,8 @@ The wrapper around a simple figure: a title above the chart, a [static key](#sta
 
 **Returns** a `div.vm-static-figure` holding, in order: a `div.vm-static-figure-title` if there is a title; the chart, or a `div.vm-static-figure-row` holding the charts if `chart` is an array; the key if there is one. The charts are moved into it, not copied.
 
+A key wider than the chart widens the wrapper to the key's width; the chart and the title are then centered in it. In fullscreen (the SVG modebar's button) the charts of a row stay side by side.
+
 Use the title here rather than Plot's own `title` option: Plot renders that as an `<h2>`, which takes the page's section-heading style.
 
 ### Draggable legend {#draggable-legend}
