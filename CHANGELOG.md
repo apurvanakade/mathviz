@@ -10,6 +10,14 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- `VM.ui.staticFigure(chart, {title, key})`: wraps an Observable Plot chart with a title above and a `VM.ui.staticKey` below, as wide as the chart and centered in its column. An array of charts goes side by side under one title and one key, wrapping on a narrow screen. Its classes are `vm-static-figure`, `vm-static-figure-title` and `vm-static-figure-row`. The title is a div: Plot's own `title` option renders an `<h2>`, which takes a page's section-heading style.
+- `VM.plotting.logAxis(lo, hi, options?)`: an Observable Plot log scale with a tick at each power of ten inside the domain and none outside, labelled like `10⁻³`. `every: 2` ticks every second decade; `pad` widens the domain; every other option is a Plot scale option laid over the result.
+- `VM.plotting.powerOfTen(value)`: the tick format `logAxis` uses, `0.001` → `"10⁻³"`.
+
+  All three are the helpers Monte Carlo Methods' chapters each carried a copy of. The reference documents them, the guide's "Plotly or Observable Plot" section uses them, and the starter's `readouts.qmd` shows them.
+
 ## [1.24.0] - 2026-12-17
 
 ### Added

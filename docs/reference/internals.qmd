@@ -129,6 +129,7 @@ The library writes these itself; a page never authors them.
 |---|---|
 | `ojs-legend-overlay`, `ojs-legend-item`, `ojs-legend-swatch`, `ojs-legend-top-right` | `VM.ui.legendOverlay` (the last for `corner: "top-right"`) |
 | `vm-static-key`, `vm-static-key-item` | `VM.ui.staticKey` (its swatch SVGs are excluded from the SVG modebar's figure and from centering) |
+| `vm-static-figure`, `vm-static-figure-title`, `vm-static-figure-row` | `VM.ui.staticFigure`: the wrapper (as wide as its chart, centered), the title above the chart, and the row holding the charts when it is given several |
 | `vm-overlay-grip`, `vm-overlay-dragging`, `data-vm-draggable` | the draggable-legend module |
 | `vm-play`, `vm-play-button`, `vm-play-more`, `vm-play-panel`, `vm-play-group`, `vm-play-pills`, `vm-play-pill`, `vm-play-pill-on`, `vm-playing`, `vm-has-play`, `data-vm-play-ready` | slider playback |
 | `vm-svg-host`, `vm-svg-modebar`, `vm-svg-modebar-button`, `data-vm-button`, `vm-fs-figure` | the SVG modebar: the element it belongs to (what fullscreen enlarges), the bar, each button (`data-vm-button` is its name, e.g. `fullscreen`), each figure SVG |

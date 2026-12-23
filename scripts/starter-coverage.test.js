@@ -94,6 +94,8 @@ const shownBy = [
   { what: 'VM.ui.renderTable', pattern: /VM\.ui\.renderTable\(/, names: ['ojs-table-toolbar', 'ojs-table-container'] },
   { what: 'VM.ui.statRow', pattern: /VM\.ui\.statRow\(/, names: ['vm-stat-row', 'vm-stat', 'vm-stat-label', 'vm-stat-value'] },
   { what: 'VM.ui.staticKey', pattern: /VM\.ui\.staticKey\(/, names: ['vm-static-key', 'vm-static-key-item'] },
+  { what: 'VM.ui.staticFigure', pattern: /VM\.ui\.staticFigure\(/, names: ['vm-static-figure', 'vm-static-figure-title'] },
+  { what: 'VM.ui.staticFigure given an array of charts', pattern: /VM\.ui\.staticFigure\(\[/, names: ['vm-static-figure-row'] },
   {
     what: 'VM.plotting.draggablePoints',
     pattern: /VM\.plotting\.draggablePoints\(/,

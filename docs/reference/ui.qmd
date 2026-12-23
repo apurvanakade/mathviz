@@ -17,7 +17,7 @@ Most of what `VM.ui` does needs **no call at all**. Three modules are self-insta
 | [Draggable legend](#draggable-legend) -- a grip that lets the reader move the floating legend, remembered per page | every `.ojs-legend-overlay` inside `.ojs-chart-block` | -- |
 | Slider fill -- paints the filled part of the track in WebKit/Blink, which have no native progress pseudo-element | every `input[type="range"]` | -- |
 
-The callable API is small: a legend that is also an Observable view, a table renderer, a row of stat readouts, a pair of URL-state helpers, the "try an example" helpers, a scroll to an element that clears the navbar, and the pure arithmetic behind playback (exported for tests and for anyone building their own).
+The callable API is small: a legend that is also an Observable view, a key and a wrapper for a static figure, a table renderer, a row of stat readouts, a pair of URL-state helpers, the "try an example" helpers, a scroll to an element that clears the navbar, and the pure arithmetic behind playback (exported for tests and for anyone building their own).
 
 ```{ojs}
 //| echo: false
@@ -139,6 +139,55 @@ An item's options are the mark's own, under Plot's names and with Plot's default
 | `options.swatchWidth` | `number` | `28` | Swatch width in px -- two periods of a `"6,4"` dash. |
 
 **Returns** a `div.vm-static-key` with one `span.vm-static-key-item` per item: an `aria-hidden` SVG swatch, then the label. Colors are used as given, so take them from `chartColors` and the cell redraws the key with the chart on a theme toggle. A `mark` other than the three throws a `TypeError`. The key doesn't toggle anything.
+
+### VM.ui.staticFigure(chart, options?) {#staticFigure}
+
+The wrapper around a simple figure: a title above the chart, a [static key](#staticKey) below it, the whole thing as wide as the chart and centered. It replaces the `div` built by hand above. Give it an array of charts and it puts them side by side under one title and one key.
+
+```{ojs}
+{
+  // The error at n = 1, 2, 5, 10, 20, 50, ..., 100000.
+  const checkpoints = new Set()
+  for (let decade = 1; decade <= 100000; decade *= 10) {
+    for (const lead of [1, 2, 5]) checkpoints.add(lead * decade)
+  }
+  const errors = []
+  const random = VM.sampling.seededRandom(3)
+  let inside = 0
+  for (let n = 1; n <= 100000; n++) {
+    const x = random(), y = random()
+    if (x * x + y * y <= 1) inside++
+    if (checkpoints.has(n)) errors.push({n, error: Math.abs(4 * inside / n - Math.PI)})
+  }
+  const chart = Plot.plot(VM.plotting.plotOptions({
+    width: 480, height: 280,
+    x: VM.plotting.logAxis(1, 1e5, {label: "points n"}),
+    y: VM.plotting.logAxis(1e-4, 10, {label: "error"}),
+    marks: [
+      Plot.line([{n: 1, e: 1.6}, {n: 1e5, e: 1.6 / Math.sqrt(1e5)}], {x: "n", y: "e", stroke: chartColors.alt, strokeDasharray: "6,4"}),
+      Plot.dot(errors, {x: "n", y: "error", fill: chartColors.fn, r: 3})
+    ]
+  }))
+  return VM.ui.staticFigure(chart, {
+    title: "Error of a Monte Carlo estimate of π",
+    key: [
+      {label: "|estimate − π|", mark: "dot", fill: chartColors.fn, r: 3},
+      {label: "1.6 / √n", stroke: chartColors.alt, strokeDasharray: "6,4"}
+    ]
+  })
+}
+```
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `chart` | `Node` or `Node[]` | | The chart `Plot.plot` returns (or any node). An array puts its charts side by side in one row, each at its own width; the row wraps when the column is too narrow for them. |
+| `options.title` | `string` | | Shown centered above the chart, as text. Omitted or empty: no title. |
+| `options.key` | `object[]` | | The items for [`staticKey`](#staticKey), which is appended under the chart. Omitted or empty: no key. |
+| `options.swatchWidth` | `number` | `28` | Passed to `staticKey`. |
+
+**Returns** a `div.vm-static-figure` holding, in order: a `div.vm-static-figure-title` if there is a title; the chart, or a `div.vm-static-figure-row` holding the charts if `chart` is an array; the key if there is one. The charts are moved into it, not copied.
+
+Use the title here rather than Plot's own `title` option: Plot renders that as an `<h2>`, which takes the page's section-heading style.
 
 ### Draggable legend {#draggable-legend}
 

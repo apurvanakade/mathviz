@@ -304,6 +304,42 @@ The Observable Plot equivalent of `layout()`: same font, grid color and `colorwa
 }
 ```
 
+### VM.plotting.logAxis(lo, hi, options?) {#logAxis}
+
+A log scale for an Observable Plot convergence or error plot, with a tick at each power of ten inside the domain and none outside, each labelled like `10⁻³` ([`powerOfTen`](#powerOfTen)). Plot's own log scale also ticks 2, 3 and 5 between the decades and labels them `1e-3`, which crowds an axis that spans many decades.
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `lo`, `hi` | `number` | | The domain, both positive, `lo` below `hi`. |
+| `options.every` | `number` | `1` | Tick only the exponents that are multiples of this: `2` ticks 10⁻², 10⁰, 10², ... For an axis spanning too many decades to label each. |
+| `options.pad` | `number` | `1` | Widens the domain to `[lo / pad, hi * pad]`, so data at the bounds doesn't sit on the frame. The ticks are the powers of ten inside the widened domain. |
+| other `options` keys | | | Plot scale options (`label`, `labelAnchor`, `tickFormat`, ...), laid over the result, so they can replace `ticks`, `tickFormat` or `domain` too. |
+
+**Returns** `{type: "log", domain, ticks, tickFormat, ...}` for a `Plot.plot` scale. `ticks` is empty when the domain holds no ticked power of ten, or when a bound isn't positive (the bounds aren't validated otherwise).
+
+```{ojs}
+{
+  const pts = []
+  for (let k = 0; k <= 12; k++) pts.push({h: 10 ** (-k / 2), error: 0.4 * 10 ** (-k)})
+  return Plot.plot(VM.plotting.plotOptions({
+    height: 240,
+    x: VM.plotting.logAxis(1e-6, 1, {label: "step size h"}),
+    y: VM.plotting.logAxis(1e-13, 1, {label: "error", every: 3}),
+    marks: [Plot.line(pts, {x: "h", y: "error", stroke: chartColors.fn, strokeWidth: 2}), Plot.dot(pts, {x: "h", y: "error", fill: chartColors.fn})]
+  }))
+}
+```
+
+### VM.plotting.powerOfTen(value) {#powerOfTen}
+
+A power of ten written with a superscript exponent, for a log scale's `tickFormat` when every tick is a power of ten. [`logAxis`](#logAxis) uses it.
+
+**Returns** `"10"` followed by the exponent, `Math.round(Math.log10(value))`, in superscript digits. A value that is not a power of ten is labelled as the nearest one. Not validated: zero or a negative number gives a label with no usable exponent.
+
+```{ojs}
+[VM.plotting.powerOfTen(0.001), VM.plotting.powerOfTen(1), VM.plotting.powerOfTen(1e12), VM.plotting.powerOfTen(3000)]
+```
+
 ### VM.plotting.themePatch(opts?) {#themePatch}
 
 The theme-dependent style attributes as a **flat**, dotted-path object for `Plotly.relayout` -- `{"xaxis.gridcolor": …, "hoverlabel.bgcolor": …, colorway: […]}`. `relayout` replaces whatever attribute each key names wholesale, so a nested `{xaxis: {...}}` would wipe the page's own `xaxis.title`/`range`; dotted keys patch only the one sub-property. The patch runs this over every live `.js-plotly-plot` on each theme flip. A page shouldn't need to call it.

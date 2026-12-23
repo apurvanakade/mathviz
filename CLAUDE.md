@@ -68,7 +68,7 @@ _extensions/mathviz/   the Quarto extension: _extension.yml, mathviz.lua; dist/,
 dist/                  generated bundle (readable + .min + map) and theme/, committed (jsDelivr target)
 src/manifest.mjs       THE load order, for both the build and the tests
 src/js/<category>/     one VM.<category>.<fn> per file (exceptions: API surface), IIFE extending window.VM; tests colocated
-src/css/               tokens.css (all --vm-* defaults), then panel, chart-block, swatch, legend-controls, static-key, draggable-points, modebar, sliders, table, stat-row, flow
+src/css/               tokens.css (all --vm-* defaults), then panel, chart-block, swatch, legend-controls, static-key, static-figure, draggable-points, modebar, sliders, table, stat-row, flow
 src/chrome/            opt-in site chrome (sidebar-rail, sidebar-search, category-cloud, link-preview, embed, share, quiet-apps, quiet-toc + shared site.js) and smooth-scroll, on unless a site turns it off; each its own Lua-added dependency, not in the bundle
 src/fonts/             opt-in self-hosted Inter/JetBrains Mono (fonts: true); fonts.test.js guards the url()s
 src/theme/theme.scss   the optional Quarto theme's template
@@ -153,6 +153,7 @@ Consumers running `kit/update-mathviz.sh` as a pre-render hook get the newest ta
   | `plotting/plot-with-legend.js` | `plotWithLegend` and its two pure helpers |
   | `plotting/anchored-view.js` | `trackView`, `fitView`, `rangeFromRelayout` |
   | `plotting/svg-modebar.js` | two pure helpers, exported for tests |
+  | `plotting/log-axis.js` | `logAxis` and `powerOfTen`, its tick format |
   | `ui/draggable-overlay.js` | three |
 
 - `ui/range-progress.js` exports `sliderBounds` (not named after the file), which slider-play shares.
