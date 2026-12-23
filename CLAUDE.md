@@ -58,6 +58,7 @@ Notes for working on mathviz itself: the shared chart/control/numerics library b
     - the theme's reading rhythm on a math-heavy page (`prose.qmd`): lines with inline math at the paragraph's line height, math at 110%, one gap around every callout/theorem/table, none under a heading;
     - smooth scroll, on the same page: a same-page link scrolls rather than jumps; a link up the page stops its target below the navbar; a link into the page (`prose.html#exr-ci`) ends with its target below the navbar after content above it renders, and lets go once the reader scrolls; Back returns to the line left. On `no-rail.qmd` (`smooth-scroll: false`) links jump;
     - `vm-figure-row` (`modebar.qmd`'s `#figure-row`): two figures side by side on a desktop, stacked at 390px, both on screen side by side in fullscreen;
+    - `VM.ui.staticFigure` (`modebar.qmd`'s `#static-figure`, `#static-figure-wide`): the figure centered in its column, its title and chart centered in it (a key wider than the chart included); a row of charts side by side on a desktop, stacked at 390px, both on screen side by side in fullscreen;
     - link previews (`preview.qmd`, whose links point at `preview-target.qmd` and `prose.qmd`): a hovered link's card shows the target's cover, title and opening text inside the window; a link to a section shows that section, a link to an app the section it sits in, and a link to an off-screen section of the same page that section, while one that is on screen gets none; math is typeset; links to this page, another site, the navbar, a `vm-no-preview` element, a `role="dialog"` banner, an SVG `<a>` and a grid listing's card (`cards.html`) get none; the card closes when the pointer leaves; with `?embed=1` a pointer over a link fetches nothing (the filter must add `link-preview` after `embed`, whose `html.vm-embed` it reads).
 - **Trying the extension in another Quarto project**: `quarto add /path/to/mathviz --no-prompt` from that project. It copies `_extensions/mathviz/` in, so re-run it after each `npm run build`. A symlink at `_extensions/mathviz` is not discovered (Quarto checks `isDirectory()` on the raw dirent).
 
@@ -68,7 +69,7 @@ _extensions/mathviz/   the Quarto extension: _extension.yml, mathviz.lua; dist/,
 dist/                  generated bundle (readable + .min + map) and theme/, committed (jsDelivr target)
 src/manifest.mjs       THE load order, for both the build and the tests
 src/js/<category>/     one VM.<category>.<fn> per file (exceptions: API surface), IIFE extending window.VM; tests colocated
-src/css/               tokens.css (all --vm-* defaults), then panel, chart-block, swatch, legend-controls, static-key, draggable-points, modebar, sliders, table, stat-row, flow
+src/css/               tokens.css (all --vm-* defaults), then panel, chart-block, swatch, legend-controls, static-key, static-figure, draggable-points, modebar, sliders, table, stat-row, flow
 src/chrome/            opt-in site chrome (sidebar-rail, sidebar-search, category-cloud, link-preview, embed, share, quiet-apps, quiet-toc + shared site.js) and smooth-scroll, on unless a site turns it off; each its own Lua-added dependency, not in the bundle
 src/fonts/             opt-in self-hosted Inter/JetBrains Mono (fonts: true); fonts.test.js guards the url()s
 src/theme/theme.scss   the optional Quarto theme's template
@@ -153,6 +154,7 @@ Consumers running `kit/update-mathviz.sh` as a pre-render hook get the newest ta
   | `plotting/plot-with-legend.js` | `plotWithLegend` and its two pure helpers |
   | `plotting/anchored-view.js` | `trackView`, `fitView`, `rangeFromRelayout` |
   | `plotting/svg-modebar.js` | two pure helpers, exported for tests |
+  | `plotting/log-axis.js` | `logAxis` and `powerOfTen`, its tick format |
   | `ui/draggable-overlay.js` | three |
 
 - `ui/range-progress.js` exports `sliderBounds` (not named after the file), which slider-play shares.

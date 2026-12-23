@@ -1449,6 +1449,59 @@ div.vm-plot-aspect {
   justify-content: center;
 }
 
+/* ---- src/css/static-figure.css ---- */
+/*
+ * Copyright (c) 2026 Apurva Nakade. All rights reserved.
+ * Released under Apache 2.0 license as described in the file LICENSE.
+ * Authors: Apurva Nakade
+ */
+
+/* VM.ui.staticFigure: an Observable Plot chart with a title above and a key
+ * below. The wrapper takes the width of its widest child (the chart, or a
+ * key wider than it) and is centered in its column, so the title sits over
+ * the chart and the key starts at the wrapper's left edge instead of the
+ * column's. A chart narrower than its key is centered in the wrapper too,
+ * under the title. max-width keeps a chart wider than a phone from pushing
+ * the page sideways: Plot's SVG then scales down inside it. */
+.vm-static-figure {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+}
+
+.vm-static-figure > svg {
+  display: block;
+  margin-inline: auto;
+}
+
+/* A div, not a heading: see static-figure.js. */
+.vm-static-figure-title {
+  font-weight: 600;
+  text-align: center;
+  color: var(--vm-text);
+}
+
+/* Charts side by side (staticFigure given an array). Each keeps its own
+ * width; the row wraps once the column is too narrow for all of them.
+ *
+ * In fullscreen the row is exempted from the SVG letterbox chain
+ * (chart-block.css), which turns every wrapper around a figure into a
+ * column and would stack the charts: it stays a row and stops wrapping,
+ * so the charts share the screen's width, as .vm-figure-row's do. The
+ * selector repeats the chain rule's and names the class, so it outweighs
+ * it (five classes and pseudo-classes against four and a type). */
+.vm-static-figure-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 1rem;
+}
+
+.vm-svg-host:not(:has(.js-plotly-plot)):fullscreen .vm-static-figure-row:has(.vm-fs-figure) {
+  flex-direction: row;
+  flex-wrap: nowrap;
+}
+
 /* ---- src/css/draggable-points.css ---- */
 /*
  * Copyright (c) 2026 Apurva Nakade. All rights reserved.

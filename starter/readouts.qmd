@@ -1,6 +1,6 @@
 ---
 title: "Keys, readouts and modebars"
-description: "A static key and a stat row under a chart, a legend in the top-right corner, the SVG modebar on a hand-built SVG, and two figures side by side."
+description: "A static key and a stat row under a chart, a legend in the top-right corner, the SVG modebar on a hand-built SVG, two figures side by side, and a static figure with a title and log axes."
 categories: ["observable plot", "plotly", "legend", "modebar"]
 ---
 
@@ -14,10 +14,13 @@ Authors: Apurva Nakade
 Shows: VM.ui.staticKey and VM.ui.statRow inside a chart block (both come
 along into fullscreen); VM.ui.legendOverlay with corner: "top-right",
 below the Plotly modebar; a hand-built <svg> given the SVG modebar by
-ojs-svg-block; two figures side by side (vm-figure-row); a Plot chart
+ojs-svg-block; two figures side by side (vm-figure-row); VM.ui.staticFigure
+with a title, a key and VM.plotting.logAxis axes; a Plot chart
 without one (data-vm-modebar="off").
 
   staticKey:     https://apurvanakade.github.io/mathviz/docs/reference/ui.html#staticKey
+  staticFigure:  https://apurvanakade.github.io/mathviz/docs/reference/ui.html#staticFigure
+  logAxis:       https://apurvanakade.github.io/mathviz/docs/reference/plotting.html#logAxis
   statRow:       https://apurvanakade.github.io/mathviz/docs/reference/ui.html#statRow
   legendOverlay: https://apurvanakade.github.io/mathviz/docs/reference/ui.html#legendOverlay
   SVG modebar:   https://apurvanakade.github.io/mathviz/docs/markup.html#svg-modebar
@@ -171,6 +174,61 @@ The library can't tell a hand-built `<svg>` chart from an icon, so it gets the S
 }
 ```
 :::
+
+## A static figure
+
+`VM.ui.staticFigure` wraps a chart with a title above and a key below, as wide as the chart and centered. `VM.plotting.logAxis` gives it log axes ticked at the powers of ten only.
+
+```{ojs}
+// The error of the running estimate at n = 1, 2, 5, 10, 20, 50, ...
+piErrors = {
+  const checkpoints = new Set()
+  for (let decade = 1; decade <= 1000; decade *= 10) {
+    for (const lead of [1, 2, 5]) checkpoints.add(lead * decade)
+  }
+  const rows = []
+  for (const row of piRun) {
+    if (checkpoints.has(row.n)) rows.push({n: row.n, error: Math.abs(row.estimate - Math.PI)})
+  }
+  return rows
+}
+```
+```{ojs}
+{
+  const chart = Plot.plot(VM.plotting.plotOptions({
+    width: 480, height: 280,
+    x: VM.plotting.logAxis(1, 2000, {label: "samples n"}),
+    y: VM.plotting.logAxis(1e-4, 10, {label: "error"}),
+    marks: [
+      Plot.line([{n: 1, e: 1.6}, {n: 2000, e: 1.6 / Math.sqrt(2000)}], {x: "n", y: "e", stroke: chartColors.alt, strokeDasharray: "6,4"}),
+      Plot.dot(piErrors, {x: "n", y: "error", fill: chartColors.fn, r: 3})
+    ]
+  }))
+  return VM.ui.staticFigure(chart, {
+    title: "Error of the estimate",
+    key: [
+      {label: "|estimate − π|", mark: "dot", fill: chartColors.fn, r: 3},
+      {label: "1.6 / √n", stroke: chartColors.alt, strokeDasharray: "6,4"}
+    ]
+  })
+}
+```
+
+Given an array, it puts the charts side by side under one title and one key; the row wraps on a narrow screen.
+
+```{ojs}
+{
+  const chart = (label, y) => Plot.plot(VM.plotting.plotOptions({
+    width: 300, height: 220,
+    x: {label: "n"}, y: {label},
+    marks: [Plot.line(piRun, {x: "n", y, stroke: chartColors.fn})]
+  }))
+  return VM.ui.staticFigure([chart("estimate", "estimate"), chart("half-width of the band", r => (r.hi - r.lo) / 2)], {
+    title: "The estimate and its band",
+    key: [{label: "seed 7", stroke: chartColors.fn}]
+  })
+}
+```
 
 ## A chart without a modebar
 

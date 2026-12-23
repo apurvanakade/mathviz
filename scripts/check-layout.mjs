@@ -62,6 +62,10 @@
 //     legend; a bare Plot cell moved by it; fullscreen enlarging anything
 //     but the host, or not letterboxing the figure; two figures in a
 //     .vm-figure-row not side by side on a desktop, not stacked on a
+//     phone, or not both on screen side by side in fullscreen; a
+//     VM.ui.staticFigure not centered in its column, its title or chart
+//     off the figure's centre (a key wider than the chart included), or
+//     its row of charts not side by side on a desktop, not stacked on a
 //     phone, or not both on screen side by side in fullscreen;
 //   - an overlay legend under the Plotly modebar while the chart is
 //     hovered (a top-right one at rest, or any one dragged there), or a
@@ -1711,6 +1715,86 @@ async function figureRowProblems(page, label) {
   return problems
 }
 
+// The #static-figure and #static-figure-wide cases (see modebar.qmd): the
+// column (the case's div), each figure's wrapper, the centre of its title's
+// text, and its charts' boxes; the window's size.
+function staticFigureBoxes() {
+  const box = (el) => {
+    const r = el.getBoundingClientRect()
+    return { left: r.left, right: r.right, top: r.top, bottom: r.bottom, width: r.width, height: r.height }
+  }
+  const measure = (id) => {
+    const column = document.getElementById(id)
+    const figure = column && column.querySelector('.vm-static-figure')
+    if (!figure) return null
+    const title = figure.querySelector('.vm-static-figure-title')
+    let titleCentre = null
+    if (title) {
+      const range = document.createRange()
+      range.selectNodeContents(title)
+      const r = range.getBoundingClientRect()
+      titleCentre = r.left + r.width / 2
+    }
+    const key = figure.querySelector('.vm-static-key')
+    const charts = [...figure.querySelectorAll(':scope > svg, :scope > .vm-static-figure-row > svg')]
+    return { column: box(column), figure: box(figure), titleCentre, key: key ? box(key) : null, charts: charts.map(box) }
+  }
+  return { row: measure('static-figure'), wide: measure('static-figure-wide'), width: window.innerWidth, height: window.innerHeight }
+}
+
+async function staticFigureProblems(page, label) {
+  const problems = []
+  const boxes = await page.evaluate(staticFigureBoxes)
+  const centre = (b) => b.left + b.width / 2
+  const off = (a, b) => Math.round(a - b)
+  for (const [id, m] of [['static-figure', boxes.row], ['static-figure-wide', boxes.wide]]) {
+    if (!m) { problems.push(`${label}: #${id}: case missing from the fixture`); continue }
+    const gap = off(m.figure.left - m.column.left, m.column.right - m.figure.right)
+    if (Math.abs(gap) > 2) problems.push(`${label}: #${id}: the figure is ${gap / 2}px off the column's centre`)
+    if (m.titleCentre === null) problems.push(`${label}: #${id}: no title`)
+    else if (Math.abs(m.titleCentre - centre(m.figure)) > 2) problems.push(`${label}: #${id}: the title is ${off(m.titleCentre, centre(m.figure))}px off the figure's centre`)
+  }
+  const wide = boxes.wide
+  if (wide && wide.charts.length === 1) {
+    if (!wide.key || wide.key.width <= wide.charts[0].width) problems.push(`${label}: #static-figure-wide: the key is not wider than the chart, so the case tests nothing`)
+    const chartOff = off(centre(wide.charts[0]), centre(wide.figure))
+    if (Math.abs(chartOff) > 2) problems.push(`${label}: #static-figure-wide: the chart is ${chartOff}px off the figure's centre`)
+  } else if (wide) {
+    problems.push(`${label}: #static-figure-wide: ${wide.charts.length} chart(s), expected 1`)
+  }
+  const row = boxes.row
+  if (!row) return problems
+  if (row.charts.length !== 2) return [...problems, `${label}: #static-figure: ${row.charts.length} chart(s), expected 2`]
+  const expected = label === 'phone' ? 'stacked' : 'side by side'
+  const arrangement = figureRowArrangement(row.charts)
+  if (arrangement !== expected) problems.push(`${label}: #static-figure: the charts are ${arrangement} on the page, expected ${expected}`)
+  if (label === 'phone') return problems
+  // Fullscreen keeps them side by side, both inside the screen: the
+  // letterbox chain alone would turn the row into a column.
+  await page.locator('#static-figure svg.vm-fs-figure').first().hover()
+  await page.locator('#static-figure .vm-svg-modebar-button[data-vm-button="fullscreen"]').click({ timeout: 2000 }).catch(() => {})
+  await page.waitForTimeout(500)
+  const opened = await page.evaluate(() => {
+    const row = document.querySelector('#static-figure .vm-static-figure-row')
+    return document.fullscreenElement !== null && row !== null && document.fullscreenElement.contains(row)
+  })
+  if (!opened) {
+    problems.push(`${label}: #static-figure: fullscreen did not enlarge the figure`)
+  } else {
+    const fs = await page.evaluate(staticFigureBoxes)
+    const fsArrangement = figureRowArrangement(fs.row.charts)
+    if (fsArrangement !== 'side by side') problems.push(`${label}: #static-figure: the charts are ${fsArrangement} in fullscreen, expected side by side`)
+    fs.row.charts.forEach((f, i) => {
+      if (f.width < 1 || f.height < 1 || f.left < -1 || f.top < -1 || f.right > fs.width + 1 || f.bottom > fs.height + 1) {
+        problems.push(`${label}: #static-figure: chart ${i + 1} is not on screen in fullscreen (${Math.round(f.width)}x${Math.round(f.height)} at ${Math.round(f.left)},${Math.round(f.top)} in ${fs.width}x${fs.height})`)
+      }
+    })
+  }
+  await page.evaluate(() => document.fullscreenElement && document.exitFullscreen())
+  await page.waitForTimeout(300)
+  return problems
+}
+
 async function checkModebarPage(context, base, relPath) {
   const errors = []
   const page = await context.newPage()
@@ -1723,14 +1807,16 @@ async function checkModebarPage(context, base, relPath) {
   await page.waitForTimeout(300)
   for (const problem of await modebarProblems(page)) errors.push(`desktop: ${problem}`)
   for (const problem of await figureRowProblems(page, 'desktop')) errors.push(problem)
+  for (const problem of await staticFigureProblems(page, 'desktop')) errors.push(problem)
   await page.close()
-  // A phone (390x844): the figure row stacks.
+  // A phone (390x844): the figure row and the static figure's row stack.
   const phone = await context.newPage()
   await phone.setViewportSize({ width: 390, height: 844 })
   phone.on('pageerror', err => errors.push(`phone: pageerror: ${err.message}`))
   for (const problem of await load(phone, base + relPath)) errors.push(`phone: ${problem}`)
   await phone.waitForTimeout(300)
   for (const problem of await figureRowProblems(phone, 'phone')) errors.push(problem)
+  for (const problem of await staticFigureProblems(phone, 'phone')) errors.push(problem)
   await phone.close()
   return errors
 }
