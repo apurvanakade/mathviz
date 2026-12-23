@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c7e6f2f6b37820d1f1b5999da2c0710b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8bcdb683e0791c3aa95368b3318bef75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-c7e6f2f6b37820d1f1b5999da2c0710b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-4121197f66b3b80831a76ea5a80043cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-1943f8fdba10f6a938adbef029c7424c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-4121197f66b3b80831a76ea5a80043cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <meta name="referrer" content="same-origin">
 <script src="../../site_libs/quarto-contrib/mathviz-1.24.0/mathviz.min.js" defer=""></script>
 <link href="../../site_libs/quarto-contrib/mathviz-1.24.0/mathviz.min.css" rel="stylesheet">
@@ -588,42 +588,46 @@ kit/                   what a consumer site copies in: the update hook</code></p
 <td><code>VM.ui.staticKey</code> (its swatch SVGs are excluded from the SVG modebar’s figure and from centering)</td>
 </tr>
 <tr class="odd">
+<td><code>vm-static-figure</code>, <code>vm-static-figure-title</code>, <code>vm-static-figure-row</code></td>
+<td><code>VM.ui.staticFigure</code>: the wrapper (as wide as its chart, centered), the title above the chart, and the row holding the charts when it is given several</td>
+</tr>
+<tr class="even">
 <td><code>vm-overlay-grip</code>, <code>vm-overlay-dragging</code>, <code>data-vm-draggable</code></td>
 <td>the draggable-legend module</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>vm-play</code>, <code>vm-play-button</code>, <code>vm-play-more</code>, <code>vm-play-panel</code>, <code>vm-play-group</code>, <code>vm-play-pills</code>, <code>vm-play-pill</code>, <code>vm-play-pill-on</code>, <code>vm-playing</code>, <code>vm-has-play</code>, <code>data-vm-play-ready</code></td>
 <td>slider playback</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>vm-svg-host</code>, <code>vm-svg-modebar</code>, <code>vm-svg-modebar-button</code>, <code>data-vm-button</code>, <code>vm-fs-figure</code></td>
 <td>the SVG modebar: the element it belongs to (what fullscreen enlarges), the bar, each button (<code>data-vm-button</code> is its name, e.g.&nbsp;<code>fullscreen</code>), each figure SVG</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>vm-plot-aspect</code>, <code>--vm-plot-max-height</code></td>
 <td><code>VM.plotting.persistentPlot({aspectRatio})</code>: clears the chart box’s height and minimum so the div’s inline <code>aspect-ratio</code> sets its height, capped at <code>--vm-plot-max-height</code> (72vh unless <code>maxHeight</code> sets it); the fullscreen and embed rules out-rank it and clear the cap</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>vm-fs-plot-group</code></td>
 <td>the Plotly fullscreen button: the common wrapper of a block’s charts, letterboxed as one figure when the block holds two or more</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>vm-drag-host</code>, <code>vm-drag-layer</code>, <code>vm-drag-pad</code>, <code>vm-drag-point</code>, <code>vm-drag-active</code>, <code>vm-drag-panning</code></td>
 <td><code>VM.plotting.draggablePoints</code>: the chart div, the layer over it, the <code>jump</code>/<code>add</code> pad, each point, the point being dragged, the pad during a <code>pan</code></td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>ojs-table-toolbar</code>, <code>ojs-table-container</code></td>
 <td><code>VM.ui.renderTable</code></td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>vm-stat-row</code>, <code>vm-stat</code>, <code>vm-stat-label</code>, <code>vm-stat-value</code>, <code>--vm-stat-count</code></td>
 <td><code>VM.ui.statRow</code> (the count caps the row at 14rem per tile)</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>vm-embed</code>, <code>vm-app-active</code>, <code>vm-dark</code> (in a frame whose host asks for dark), <code>vm-sidebar-rail</code>, <code>vm-sidebar-open</code>, <code>vm-sidebar-pinned</code>, <code>vm-rail-cluster</code>, <code>--vm-header-height</code>, <code>--vm-secondary-nav-height</code>, <code>--vm-rail-body-width</code>, <code>--vm-rail-margin-width</code>, <code>--vm-rail-gutter</code>, <code>--vm-rail-start-track</code>, <code>vm-sidebar-search</code>, <code>vm-sidebar-search-empty</code>, <code>vm-sidebar-search-hidden</code>, <code>vm-share-*</code>, <code>vm-smooth-scroll</code>, <code>--vm-scroll-offset</code>, <code>vm-category-cloud</code>, <code>category--all</code>, <code>data-vm-cloud-ready</code>, <code>vm-link-preview</code>, <code>vm-link-preview-image</code>, <code>vm-link-preview-body</code>, <code>vm-link-preview-title</code>, <code>vm-link-preview-text</code>, <code>vm-link-preview-clipped</code></td>
 <td>the <a href="#site-extras">site extras</a>, opt-in but for smooth scroll (on by default)</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>--sx</code>, <code>--vm-plot-aspect-ratio</code>, <code>--vm-fs-plot-width</code>, <code>--vm-svg-aspect</code>, <code>--vm-swatch</code></td>
 <td>runtime layout state: a slider’s fill fraction, fullscreen letterboxing, a swatch’s tint</td>
 </tr>

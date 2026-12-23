@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-c7e6f2f6b37820d1f1b5999da2c0710b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-8bcdb683e0791c3aa95368b3318bef75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-c7e6f2f6b37820d1f1b5999da2c0710b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-4121197f66b3b80831a76ea5a80043cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-1943f8fdba10f6a938adbef029c7424c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-4121197f66b3b80831a76ea5a80043cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <meta name="referrer" content="same-origin">
 <script defer="" src="https://cdn.jsdelivr.net/npm/mathjs@15.2.0/lib/browser/math.js"></script>
 <script defer="" src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
@@ -591,21 +591,23 @@ Authors: Apurva Nakade
 <h2 class="anchored" data-anchor-id="plotly-or-observable-plot">Plotly or Observable Plot</h2>
 <ul>
 <li><strong>An app’s chart is Plotly</strong>, like the one on this page: the chart the reader drives from the panel and sliders, and zooms and pans. It gets the modebar, fullscreen, the <a href="../docs/reference/ui.html#legendOverlay">floating legend</a> and the <a href="../docs/markup.html#ojs-chart-controls">slider bar</a>.</li>
-<li><strong>A simple figure is Observable Plot</strong>: a convergence plot, an error-decay plot, a comparison – anything the reader reads rather than explores. Theme it with <a href="../docs/reference/plotting.html#plotOptions"><code>plotOptions</code></a> and name its series with a <a href="../docs/reference/ui.html#staticKey">static key</a> under it. It needs no chart block: every Plot chart gets the <a href="../docs/markup.html#svg-modebar">SVG modebar</a>, with a fullscreen button, on its own.</li>
+<li><strong>A simple figure is Observable Plot</strong>: a convergence plot, an error-decay plot, a comparison – anything the reader reads rather than explores. Theme it with <a href="../docs/reference/plotting.html#plotOptions"><code>plotOptions</code></a> and wrap it in a <a href="../docs/reference/ui.html#staticFigure">static figure</a>, which puts a title above it and a <a href="../docs/reference/ui.html#staticKey">static key</a> naming its series under it. A <a href="../docs/reference/plotting.html#logAxis">log axis</a> ticks only the powers of ten. It needs no chart block: every Plot chart gets the <a href="../docs/markup.html#svg-modebar">SVG modebar</a>, with a fullscreen button, on its own.</li>
 </ul>
 <div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb13"><pre class="sourceCode js code-with-copy"><code class="sourceCode javascript"><span id="cb13-1"><a href="#cb13-1" aria-hidden="true" tabindex="-1"></a>{</span>
 <span id="cb13-2"><a href="#cb13-2" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> chart <span class="op">=</span> Plot<span class="op">.</span><span class="fu">plot</span>(VM<span class="op">.</span><span class="at">plotting</span><span class="op">.</span><span class="fu">plotOptions</span>({</span>
 <span id="cb13-3"><a href="#cb13-3" aria-hidden="true" tabindex="-1"></a>    <span class="dt">width</span><span class="op">:</span> <span class="dv">360</span><span class="op">,</span> <span class="dt">height</span><span class="op">:</span> <span class="dv">300</span><span class="op">,</span></span>
-<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x</span><span class="op">:</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"log"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"step size h"</span>}<span class="op">,</span> <span class="dt">y</span><span class="op">:</span> {<span class="dt">type</span><span class="op">:</span> <span class="st">"log"</span><span class="op">,</span> <span class="dt">label</span><span class="op">:</span> <span class="st">"error"</span>}<span class="op">,</span></span>
-<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marks</span><span class="op">:</span> [<span class="op">...</span>]</span>
-<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>  }))</span>
-<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  <span class="kw">const</span> figure <span class="op">=</span> <span class="bu">document</span><span class="op">.</span><span class="fu">createElement</span>(<span class="st">"div"</span>)</span>
-<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  figure<span class="op">.</span><span class="fu">append</span>(chart<span class="op">,</span> VM<span class="op">.</span><span class="at">ui</span><span class="op">.</span><span class="fu">staticKey</span>([</span>
-<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">label</span><span class="op">:</span> <span class="st">"Euler"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> chartColors<span class="op">.</span><span class="at">fn</span>}<span class="op">,</span></span>
-<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    {<span class="dt">label</span><span class="op">:</span> <span class="st">"RK4"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> chartColors<span class="op">.</span><span class="at">alt</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"6,4"</span>}</span>
-<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>  ]))</span>
-<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> figure</span>
-<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb13-4"><a href="#cb13-4" aria-hidden="true" tabindex="-1"></a>    <span class="dt">x</span><span class="op">:</span> VM<span class="op">.</span><span class="at">plotting</span><span class="op">.</span><span class="fu">logAxis</span>(<span class="fl">1e-4</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"step size h"</span>})<span class="op">,</span></span>
+<span id="cb13-5"><a href="#cb13-5" aria-hidden="true" tabindex="-1"></a>    <span class="dt">y</span><span class="op">:</span> VM<span class="op">.</span><span class="at">plotting</span><span class="op">.</span><span class="fu">logAxis</span>(<span class="fl">1e-12</span><span class="op">,</span> <span class="dv">1</span><span class="op">,</span> {<span class="dt">label</span><span class="op">:</span> <span class="st">"error"</span><span class="op">,</span> <span class="dt">every</span><span class="op">:</span> <span class="dv">2</span>})<span class="op">,</span></span>
+<span id="cb13-6"><a href="#cb13-6" aria-hidden="true" tabindex="-1"></a>    <span class="dt">marks</span><span class="op">:</span> [<span class="op">...</span>]</span>
+<span id="cb13-7"><a href="#cb13-7" aria-hidden="true" tabindex="-1"></a>  }))</span>
+<span id="cb13-8"><a href="#cb13-8" aria-hidden="true" tabindex="-1"></a>  <span class="cf">return</span> VM<span class="op">.</span><span class="at">ui</span><span class="op">.</span><span class="fu">staticFigure</span>(chart<span class="op">,</span> {</span>
+<span id="cb13-9"><a href="#cb13-9" aria-hidden="true" tabindex="-1"></a>    <span class="dt">title</span><span class="op">:</span> <span class="st">"Error against step size"</span><span class="op">,</span></span>
+<span id="cb13-10"><a href="#cb13-10" aria-hidden="true" tabindex="-1"></a>    <span class="dt">key</span><span class="op">:</span> [</span>
+<span id="cb13-11"><a href="#cb13-11" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">label</span><span class="op">:</span> <span class="st">"Euler"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> chartColors<span class="op">.</span><span class="at">fn</span>}<span class="op">,</span></span>
+<span id="cb13-12"><a href="#cb13-12" aria-hidden="true" tabindex="-1"></a>      {<span class="dt">label</span><span class="op">:</span> <span class="st">"RK4"</span><span class="op">,</span> <span class="dt">stroke</span><span class="op">:</span> chartColors<span class="op">.</span><span class="at">alt</span><span class="op">,</span> <span class="dt">strokeDasharray</span><span class="op">:</span> <span class="st">"6,4"</span>}</span>
+<span id="cb13-13"><a href="#cb13-13" aria-hidden="true" tabindex="-1"></a>    ]</span>
+<span id="cb13-14"><a href="#cb13-14" aria-hidden="true" tabindex="-1"></a>  })</span>
+<span id="cb13-15"><a href="#cb13-15" aria-hidden="true" tabindex="-1"></a>}</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </section>
 <section id="where-to-go-from-here" class="level2">
 <h2 class="anchored" data-anchor-id="where-to-go-from-here">Where to go from here</h2>
@@ -652,7 +654,7 @@ Authors: Apurva Nakade
 </tr>
 <tr class="odd">
 <td><a href="https://github.com/apurvanakade/mathviz/blob/main/starter/readouts.qmd">readouts.qmd</a></td>
-<td>a <a href="../docs/reference/ui.html#staticKey">static key</a> and a <a href="../docs/reference/ui.html#statRow">stat row</a> under a chart; a hand-built SVG with the modebar</td>
+<td>a <a href="../docs/reference/ui.html#staticKey">static key</a> and a <a href="../docs/reference/ui.html#statRow">stat row</a> under a chart; a <a href="../docs/reference/ui.html#staticFigure">static figure</a> with a title, a key and <a href="../docs/reference/plotting.html#logAxis">log axes</a>; a hand-built SVG with the modebar</td>
 </tr>
 <tr class="even">
 <td><a href="https://github.com/apurvanakade/mathviz/blob/main/starter/prose.qmd">prose.qmd</a></td>
