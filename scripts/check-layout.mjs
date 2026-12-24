@@ -201,17 +201,22 @@ function sliderTrackProblems() {
   }
   return bad
 }
-// Chart blocks written as the cells of a layout-ncol row (multi.qmd has
-// one). On a desktop they share the row; on a phone Quarto stacks them, and
-// each once measured 0px wide there: a chart block has no content width, and
-// the stacked column sizes its cells to their content. `expectRow` fails a
-// page that should have such a row and doesn't, so the check can't pass by
-// finding nothing.
-function layoutRowChartProblems({ phone, expectRow }) {
+// Chart blocks in a layout-ncol row (multi.qmd has two such rows): each is
+// the cell itself, or sits inside it, as in a captioned subfigure. On a
+// desktop they share the row; on a phone Quarto stacks them, and each once
+// measured 0px wide there: a chart block has no content width, and the
+// stacked column sizes its cells to their content. `expectedRows` is how many
+// such rows the page should have at least, so the check can't pass by finding
+// nothing.
+function layoutRowChartProblems({ phone, expectedRows }) {
   const bad = []
   let rows = 0
   for (const row of document.querySelectorAll('.quarto-layout-row')) {
-    const blocks = row.querySelectorAll(':scope > .ojs-chart-block')
+    const blocks = []
+    for (const cell of row.querySelectorAll(':scope > .quarto-layout-cell')) {
+      const block = cell.matches('.ojs-chart-block') ? cell : cell.querySelector('.ojs-chart-block')
+      if (block) blocks.push(block)
+    }
     if (blocks.length < 2) continue
     rows++
     const rowWidth = row.getBoundingClientRect().width
@@ -240,7 +245,7 @@ function layoutRowChartProblems({ phone, expectRow }) {
       }
     }
   }
-  if (expectRow && rows === 0) bad.push('no layout-ncol row of chart blocks on the page')
+  if (rows < expectedRows) bad.push(`${rows} layout-ncol rows of chart blocks on the page (expected ${expectedRows})`)
   return bad
 }
 function slidersBelowChart() {
@@ -1095,7 +1100,7 @@ async function checkPage(context, base, relPath) {
   for (const problem of await page.evaluate(railDockedProblems)) errors.push(`sidebar rail: ${problem}`)
   for (const problem of await railUndockProblems(page)) errors.push(`sidebar rail: ${problem}`)
   for (const problem of await page.evaluate(sliderTrackProblems)) errors.push(`desktop: ${problem}`)
-  for (const problem of await page.evaluate(layoutRowChartProblems, { phone: false, expectRow: relPath === 'multi.html' })) errors.push(`desktop: ${problem}`)
+  for (const problem of await page.evaluate(layoutRowChartProblems, { phone: false, expectedRows: relPath === 'multi.html' ? 2 : 0 })) errors.push(`desktop: ${problem}`)
   for (const problem of await page.evaluate(slidersBelowChart)) errors.push(`desktop: ${problem}`)
   for (const problem of await page.evaluate(statRowsAboveChart)) errors.push(`desktop: ${problem}`)
   for (const problem of await popoverProblems(page)) errors.push(`desktop: ${problem}`)
@@ -1116,7 +1121,7 @@ async function checkPage(context, base, relPath) {
   watch(phone, 'phone ')
   for (const problem of await load(phone, base + relPath)) errors.push(`phone: ${problem}`)
   for (const problem of await phone.evaluate(sliderTrackProblems)) errors.push(`phone: ${problem}`)
-  for (const problem of await phone.evaluate(layoutRowChartProblems, { phone: true, expectRow: relPath === 'multi.html' })) errors.push(`phone: ${problem}`)
+  for (const problem of await phone.evaluate(layoutRowChartProblems, { phone: true, expectedRows: relPath === 'multi.html' ? 2 : 0 })) errors.push(`phone: ${problem}`)
   const scrollWidth = await phone.evaluate(() => document.documentElement.scrollWidth)
   if (scrollWidth > 390) errors.push(`phone: the page scrolls sideways (${scrollWidth}px wide in a 390px window)`)
   for (const problem of await phone.evaluate(railAtRestProblems, null)) errors.push(`phone sidebar rail: ${problem}`)
