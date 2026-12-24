@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.26.0] - 2026-12-24
+
 ### Added
 
 - `VM.plotting.convergencePlot(Plot, {series, references, x, y, title})`: the error-against-n plot on log axes as one call, returning a `VM.ui.staticFigure` with the title above and a key below. A series is a `"curve"` (line and dots), a `"band"` (the same over a shaded `lo`-`hi` band), a `"scatter"` (dots, with a fitted line) or a `"dashed"` formula line; `references` are labelled slopes to compare with. A series' `fit` is the `fit` that `VM.numerical.orderFromErrorsVsN`, `orderFromSuccessiveErrors` or `linearRegression` returns, drawn solid over the range it was fitted on and dashed where it is extended to the other points; `logPoints` takes the order functions' `points` as they are. The x axis can be linear (an iteration count), the axes fit the points when no `domain` is given, and an axis too short to label every power of ten ticks every second or third. Points a log axis can't show are left out, dots are drawn whole at the frame, and a band is held at the y axis's floor.
@@ -725,7 +727,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.25.1...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.26.0...HEAD
+[1.26.0]: https://github.com/apurvanakade/mathviz/compare/v1.25.1...v1.26.0
 [1.25.1]: https://github.com/apurvanakade/mathviz/compare/v1.25.0...v1.25.1
 [1.25.0]: https://github.com/apurvanakade/mathviz/compare/v1.24.0...v1.25.0
 [1.24.0]: https://github.com/apurvanakade/mathviz/compare/v1.23.1...v1.24.0
