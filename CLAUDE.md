@@ -212,6 +212,11 @@ Each guards against a failure that throws nothing. `docs/theming.qmd` and `docs/
 - **It measures the figure, not the cell.** A fixed-width Plot SVG is narrower than its column, so the bar pins to the union of the host's figure SVGs: ≥ 64 px wide, excluding the controls bar, the legend, a static key's swatches, button icons and Plotly's layers. `chart-block.css` has a selector mirroring the same test for centering.
 - **The `:fullscreen` wrappers are flex columns**, so a caption above a figure stays above it.
 
+### Observable Plot figures
+
+- **`convergencePlot` takes `Plot` as its first argument, and no `src/js` file reads a global `Plot`.** Quarto's OJS runtime hands `Plot` to cells; it is not on `window`.
+- **A `fit` given to `convergencePlot` is in the axis's coordinates** (log10 on a log axis, the value itself on a linear x axis), the shape `orderFromErrorsVsN`, `orderFromSuccessiveErrors` and `linearRegression` return. It spans `min(xlo, xhi)` to `max(xlo, xhi)`: successive errors shrink, so their `xlo` is the larger end.
+
 ### Page inputs and playback
 
 - **`applyExampleParams` takes selector strings, waits 100 ms after every field, and must be called from one plain DOM listener.**

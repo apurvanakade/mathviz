@@ -72,3 +72,19 @@ test('orderFromErrorsVsN skips rows whose n is not positive', () => {
   assert.equal(result.points.length, 3)
   for (const p of result.points) assert.ok(Number.isFinite(p.x))
 })
+
+test('orderFromErrorsVsN with opts.from fits every n from there on', () => {
+  // Order 1 from n = 10 on, something else before. The default tail starts
+  // at n = 20; from: 10 starts at 10, and from: 0 takes every point.
+  const rows = rowsOf(40, n => (n < 10 ? 1 / n ** 3 : 1e-3 / n))
+  const from10 = orderFromErrorsVsN(rows, 0, 'error', { from: 10 })
+  assert.ok(Math.abs(from10.order - 1) < 1e-10, `order ${from10.order}`)
+  assert.equal(from10.fit.xlo, Math.log10(10))
+  assert.equal(from10.fit.xhi, Math.log10(40))
+  assert.equal(orderFromErrorsVsN(rows, 0, 'error').fit.xlo, Math.log10(20))
+  const all = orderFromErrorsVsN(rows, 0, 'error', { from: 0 })
+  assert.equal(all.fit.xlo, 0)
+  assert.ok(all.order > 1.1, `order ${all.order}`)
+  // The points returned don't depend on it.
+  assert.equal(from10.points.length, 40)
+})

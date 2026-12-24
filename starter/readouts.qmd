@@ -1,6 +1,6 @@
 ---
 title: "Keys, readouts and modebars"
-description: "A static key and a stat row under a chart, a legend in the top-right corner, the SVG modebar on a hand-built SVG, two figures side by side, and a static figure with a title and log axes."
+description: "A static key and a stat row under a chart, a legend in the top-right corner, the SVG modebar on a hand-built SVG, two figures side by side, a static figure with a title and log axes, and a convergence plot."
 categories: ["observable plot", "plotly", "legend", "modebar"]
 ---
 
@@ -15,12 +15,14 @@ Shows: VM.ui.staticKey and VM.ui.statRow inside a chart block (both come
 along into fullscreen); VM.ui.legendOverlay with corner: "top-right",
 below the Plotly modebar; a hand-built <svg> given the SVG modebar by
 ojs-svg-block; two figures side by side (vm-figure-row); VM.ui.staticFigure
-with a title, a key and VM.plotting.logAxis axes; a Plot chart
-without one (data-vm-modebar="off").
+with a title, a key and VM.plotting.logAxis axes;
+VM.plotting.convergencePlot with a fitted line and a reference slope; a
+Plot chart without a modebar (data-vm-modebar="off").
 
   staticKey:     https://apurvanakade.github.io/mathviz/docs/reference/ui.html#staticKey
   staticFigure:  https://apurvanakade.github.io/mathviz/docs/reference/ui.html#staticFigure
   logAxis:       https://apurvanakade.github.io/mathviz/docs/reference/plotting.html#logAxis
+  convergencePlot: https://apurvanakade.github.io/mathviz/docs/reference/plotting.html#convergencePlot
   statRow:       https://apurvanakade.github.io/mathviz/docs/reference/ui.html#statRow
   legendOverlay: https://apurvanakade.github.io/mathviz/docs/reference/ui.html#legendOverlay
   SVG modebar:   https://apurvanakade.github.io/mathviz/docs/markup.html#svg-modebar
@@ -226,6 +228,24 @@ Given an array, it puts the charts side by side under one title and one key; the
   return VM.ui.staticFigure([chart("estimate", "estimate"), chart("half-width of the band", r => (r.hi - r.lo) / 2)], {
     title: "The estimate and its band",
     key: [{label: "seed 7", stroke: chartColors.fn}]
+  })
+}
+```
+
+## A convergence plot
+
+`VM.plotting.convergencePlot` is that figure in one call: the error against n on log axes, the least-squares line through it (solid where it was fitted, dashed where it is extended), a reference slope, and the key.
+
+```{ojs}
+{
+  const {fit, order} = VM.numerical.orderFromErrorsVsN(piErrors, Math.PI, "error", {from: 10})
+  return VM.plotting.convergencePlot(Plot, {
+    title: "Error of the estimate",
+    series: [{label: `|estimate − π|: order ≈ ${order.toFixed(2)}`, color: chartColors.fn, kind: "scatter", points: piErrors, fit}],
+    references: [{label: "n⁻¹ᐟ²", order: 0.5, at: 1.6}],
+    x: {domain: [1, 2000], label: "samples n"},
+    y: {domain: [1e-4, 10], label: "error"},
+    width: 480, height: 280
   })
 }
 ```

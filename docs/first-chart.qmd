@@ -157,6 +157,8 @@ The wrapper around the chart cells. It's what the fullscreen button enlarges, an
 }
 ```
 
+  An error-against-n plot needs none of that written out: [`convergencePlot`](reference/plotting.qmd#convergencePlot) draws the series, their fitted lines and the reference slopes, and returns the static figure.
+
 ## Where to go from here
 
 Each of the starter's other pages adds one thing to this pattern:
@@ -171,7 +173,7 @@ Each of the starter's other pages adds one thing to this pattern:
 | [observable-plot.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/observable-plot.qmd) | Observable Plot in a chart block, with the SVG modebar every Plot chart gets |
 | [draggable-points.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/draggable-points.qmd) | points the reader drags on a chart, as an input ([`draggablePoints`](reference/plotting.qmd#draggablePoints)) |
 | [panels.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/panels.qmd) | every [panel layout](markup.qmd#panels) and every kind of input |
-| [readouts.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/readouts.qmd) | a [static key](reference/ui.qmd#staticKey) and a [stat row](reference/ui.qmd#statRow) under a chart; a [static figure](reference/ui.qmd#staticFigure) with a title, a key and [log axes](reference/plotting.qmd#logAxis); a hand-built SVG with the modebar |
+| [readouts.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/readouts.qmd) | a [static key](reference/ui.qmd#staticKey) and a [stat row](reference/ui.qmd#statRow) under a chart; a [static figure](reference/ui.qmd#staticFigure) with a title, a key and [log axes](reference/plotting.qmd#logAxis); a [convergence plot](reference/plotting.qmd#convergencePlot); a hand-built SVG with the modebar |
 | [prose.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/prose.qmd) | [color words](markup.qmd#vm-swatch) and the [theme](site.qmd#theme)'s prose; one app embedded; [link previews](site.qmd#link-preview) |
 | [flowcharts.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/flowcharts.qmd) | a [flowchart](markup.qmd#vm-flow) in plain markup, with inputs, outputs, a loop and phases |
 | [quiet-apps.qmd](https://github.com/apurvanakade/mathviz/blob/main/starter/quiet-apps.qmd) | the unboxed look for prose-first sites ([`quiet-apps`](site.qmd#quiet-apps)) |

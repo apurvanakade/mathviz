@@ -37,7 +37,7 @@ The pages, simplest first:
 | `observable-plot.qmd` | Observable Plot with the theme applied, and the SVG modebar (fullscreen) every Plot chart gets |
 | `draggable-points.qmd` | points the reader drags on a chart, as an input; one kept inside a triangle |
 | `panels.qmd` | every panel layout class (`ojs-row`, `ojs-grid`, `ojs-fill`, `ojs-auto`, `ojs-end`) and every kind of input; a bar of sliders, one without a play button |
-| `readouts.qmd` | a static key and a stat row under a chart; a legend in the top-right corner; a hand-built SVG with the modebar; a static figure with a title, a key and log axes; a chart without a modebar |
+| `readouts.qmd` | a static key and a stat row under a chart; a legend in the top-right corner; a hand-built SVG with the modebar; a static figure with a title, a key and log axes; a convergence plot; a chart without a modebar |
 | `prose.qmd` | color words that match their traces; callouts, a theorem, a table, a figure and a reference list in the theme; one app to embed; links with hover previews |
 | `flowcharts.qmd` | a flowchart in plain markup (`vm-flow`): a column of steps, inputs and outputs beside them, a loop back and named phases |
 | `quiet-apps.qmd` | the unboxed look for prose-first sites (`quiet-apps`), on this page alone |
