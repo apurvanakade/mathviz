@@ -51,6 +51,7 @@ Notes for working on mathviz itself: the shared chart/control/numerics library b
   - What it checks:
     - sliders: tracks at least 100px and 35% of their control at desktop and phone width; every playback popover paints at its own coordinates; no slider below its chart;
     - no sideways scroll at 390px;
+    - chart blocks in a `layout-ncol` row (`multi.qmd`), as the cells themselves and inside captioned subfigures: side by side on a desktop, stacked at full width on a phone;
     - rail: Quarto's phone breadcrumb bar hidden under the rail with one crumb, kept with two (`crumbs.qmd`, the one page in a sidebar section); the sidebar and rail start under whichever bar shows;
     - listings: grid cards capped at `--vm-card-width`, titles flush left, one column on a phone; the category cloud above the grid, "All" first, filtering; a card's tag scrolls back to just below the navbar, with and without reduced motion (and above a page's only listing when that one has a custom template);
     - embed: `?embed=1`/`?embed=<id>` shows only that `.vm-app`, filling the width of a frame that doesn't scroll; a framed app takes the color scheme its host asks for (`theme=dark`, then a posted message) without storing it;
