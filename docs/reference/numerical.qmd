@@ -88,20 +88,21 @@ Least-squares polynomial fit of a given degree, solved from the normal equations
 }
 ```
 
-### VM.numerical.orderFromErrorsVsN(rows, reference, errorKey) {#orderFromErrorsVsN}
+### VM.numerical.orderFromErrorsVsN(rows, reference, errorKey, opts?) {#orderFromErrorsVsN}
 
-The observed order of convergence of a method run at n = 1, 2, …, max, from how its error falls as n grows: the points of its log-log error-vs-n plot and the [`linearRegression`](#linearRegression) line through their tail. The order is the line's slope, negated. Two rules keep the number honest: errors at rounding level (at or below `1e-12 · max(1, |reference|)`) are dropped, since they would flatten the line, and only n ≥ (largest n) / 2 is fitted, since the first few n haven't settled.
+The observed order of convergence of a method run at n = 1, 2, …, max, from how its error falls as n grows: the points of its log-log error-vs-n plot and the [`linearRegression`](#linearRegression) line through their tail. The order is the line's slope, negated. Two rules keep the number honest: errors at rounding level (at or below `1e-12 · max(1, |reference|)`) are dropped, since they would flatten the line, and only n ≥ (largest n) / 2 (or n ≥ `opts.from`) is fitted, since the first few n haven't settled.
 
 | Parameter | Type | Description |
 |---|---|---|
 | `rows` | `object[]` | One row per n, each with a numeric `n` and the error under `errorKey`. A row whose error isn't finite is skipped. |
 | `reference` | `number` | The exact value the errors are measured against. It only sets the rounding floor. |
 | `errorKey` | `string` | The row field holding the error. Its absolute value is used, so a signed error works too. |
+| `opts.from` | `number` | Fit the points with n ≥ `from`, in place of the second half of the run. For a noisy (Monte Carlo) error sampled at log-spaced n, whose second half holds only a few points; `0` fits every point. |
 
 **Returns** `{points, fit, order, exact, exactFromN}`:
 
 - `points` -- `{x: log10 n, y: log10 error}` for every error above the floor, in row order
-- `fit` -- `{slope, intercept, xlo, xhi}`, the line through the tail's points in log10 n, with `xlo`/`xhi` the first and last tail point's x; or `null` (exact, or fewer than two tail points)
+- `fit` -- `{slope, intercept, xlo, xhi}`, the line through the tail's points (n ≥ (largest n) / 2, or n ≥ `opts.from`) in log10 n, with `xlo`/`xhi` the first and last tail point's x; or `null` (exact, or fewer than two tail points)
 - `order` -- `-fit.slope`, or `NaN` without a fit
 - `exact` -- every finite error is at or below the floor (so the method is exact on this problem); `false` when no error is finite
 - `exactFromN` -- the n from which every later finite error is at or below the floor, or `null` if the last one isn't

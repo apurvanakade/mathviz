@@ -10,6 +10,13 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- `VM.plotting.convergencePlot(Plot, {series, references, x, y, title})`: the error-against-n plot on log axes as one call, returning a `VM.ui.staticFigure` with the title above and a key below. A series is a `"curve"` (line and dots), a `"band"` (the same over a shaded `lo`-`hi` band), a `"scatter"` (dots, with a fitted line) or a `"dashed"` formula line; `references` are labelled slopes to compare with. A series' `fit` is the `fit` that `VM.numerical.orderFromErrorsVsN`, `orderFromSuccessiveErrors` or `linearRegression` returns, drawn solid over the range it was fitted on and dashed where it is extended to the other points; `logPoints` takes the order functions' `points` as they are. The x axis can be linear (an iteration count), the axes fit the points when no `domain` is given, and an axis too short to label every power of ten ticks every second or third. Points a log axis can't show are left out, dots are drawn whole at the frame, and a band is held at the y axis's floor.
+- `VM.numerical.orderFromErrorsVsN(rows, reference, errorKey, {from})`: `from` fits the points with n ≥ `from` in place of the second half of the run, for a noisy (Monte Carlo) error sampled at log-spaced n, whose second half holds only a few points.
+
+  Both replace code that Monte Carlo Methods' chapters and Visual Math Lab's apps each carried a copy of. The reference documents them and the starter's `readouts.qmd` shows the plot.
+
 ## [1.25.1] - 2026-12-24
 
 ### Fixed

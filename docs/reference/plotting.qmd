@@ -340,6 +340,137 @@ A power of ten written with a superscript exponent, for a log scale's `tickForma
 [VM.plotting.powerOfTen(0.001), VM.plotting.powerOfTen(1), VM.plotting.powerOfTen(1e12), VM.plotting.powerOfTen(3000)]
 ```
 
+### VM.plotting.convergencePlot(Plot, options?) {#convergencePlot}
+
+A convergence plot: each series' error against n as an Observable Plot chart on log axes ([`logAxis`](#logAxis)), with fitted lines and reference slopes, wrapped by [`staticFigure`](ui.qmd#staticFigure) with its title above and a [`staticKey`](ui.qmd#staticKey) naming the series below. It is the figure a page would otherwise build from `Plot.line`, `Plot.dot` and `Plot.areaY` by hand.
+
+`Plot` is the first argument because Quarto's OJS runtime gives it to a cell, not to `window`.
+
+| Parameter | Type | Default | Description |
+|---|---|---|---|
+| `Plot` | `object` | | Observable Plot, the `Plot` an OJS cell has. |
+| `options.series` | `object[]` | `[]` | The curves, drawn in order. Each is described below. |
+| `options.references` | `object[]` | `[]` | Slopes to compare with, each `{order, at, label}`: a dotted line in the muted color from height `at` at the left end of the x domain, falling as `x ** -order`. Its `label`, if any, sits past its right end, or where the line leaves the y domain if that comes first. Drawn under the series. Needs a log x axis. |
+| `options.x` | `object` | `{}` | The x axis. `type` is `"log"` (default) or `"linear"`; `domain` is `[lo, hi]`. Every other key is passed on: to `logAxis` (`label`, `every`, `pad`, `tickFormat`, ...) or, on a linear axis, to Plot's scale. `labelAnchor` defaults to `"center"`. Without a `label` the axis has none. |
+| `options.y` | `object` | `{}` | The y axis, always a log axis: `domain`, and `logAxis` options (`label`, `every`, ...). |
+| `options.title` | `string` | none | Shown above the chart. |
+| `options.marks` | `array` | `[]` | More Plot marks, drawn over the series, in data coordinates. |
+| other `options` keys | | | `Plot.plot` options, laid over the defaults `height: 300`, `marginLeft: 50`, `marginRight: 44` (room for the reference labels) and `marginBottom: 40`. Pass `width` (in a Quarto page, the cell's reactive `width`), or the chart is Plot's 640px. |
+
+Each series:
+
+| Key | Type | Default | Description |
+|---|---|---|---|
+| `color` | `string` | | Its color, used as given: pass one from [`colors`](#colors) (`chartColors.fn`), so the figure re-themes with the cell. |
+| `label` | `string` | none | Its name in the key. A series without one has no key entry; with no labelled series there is no key. |
+| `kind` | `string` | `"curve"` | `"curve"`: a line with a dot at each point. `"band"`: the same over a shaded band between each point's `lo` and `hi` (the spread of a random method's runs). `"scatter"`: dots only, for an error that swings from one n to the next; give it a `fit`. `"dashed"`: a dashed line without dots, for a formula to compare with. |
+| `points` | `object[]` | | One row per point, in the order to join them: x is `row[xKey]`, the error `Math.abs(row[yKey])`, and a band reads `row.lo` and `row.hi`. |
+| `xKey`, `yKey` | `string` | `"n"`, `"error"` | The row fields on the x axis and holding the error. |
+| `logPoints` | `{x, y}[]` | | The points in the fit's coordinates instead: `y` is log10 of the error and `x` is log10 of the x value (the x value itself on a linear x axis). This is the `points` that [`orderFromErrorsVsN`](numerical.qmd#orderFromErrorsVsN) and [`orderFromSuccessiveErrors`](numerical.qmd#orderFromSuccessiveErrors) return, with errors at rounding level already removed. Used in place of `points`; it carries no band. |
+| `fit` | `{slope, intercept, xlo, xhi}` | none | A least-squares line in those coordinates, `log10 error = slope · x + intercept`: the `fit` either order function returns, or a [`linearRegression`](numerical.qmd#linearRegression) over such points. Solid from `xlo` to `xhi`, the range it was fitted on, and dashed where it is extended to the series' other points. Without finite `xlo`/`xhi` it is solid across all of them. `null`: no line. |
+| `fitColor` | `string` | `color` | The fitted line's color. |
+
+What is not drawn, so that a log axis never meets a value it can't show:
+
+- A point whose x or error isn't finite, whose error is zero, or whose x isn't positive on a log x axis.
+- A point outside `x.domain`, when that is given. Kept, it would draw a line running off to the frame.
+- The dot of a point whose error lies outside the y domain. Its line still runs to the frame. Dots aren't clipped, so one on a bound of the domain is drawn whole.
+- A band's edges below the y axis's floor: both `lo` and `hi` are held there. A discrete estimator's lower quantile is often exactly zero. A row whose `lo` or `hi` isn't finite has no band.
+
+A `pad` on either axis widens its domain as drawn; the reference lines, their labels and the band's floor follow the widened domain.
+
+Without a `domain`, a log axis covers its points with a little room to spare, or the decades around them when that range holds fewer than two powers of ten (the y axis: the errors and the bands' upper edges). Without `every` or `ticks`, an axis too short to label each power of ten ticks every second or third one.
+
+**Returns** `staticFigure`'s `div.vm-static-figure`: the title if there is one, the chart, and the key. Throws a `TypeError` when `Plot` isn't Observable Plot, on an unknown `kind` or `x.type`, on a `y.type` other than `"log"`, and on `references` with a linear x axis. With no points to show, the chart is an empty frame.
+
+A random method as a band, a deterministic one as a scatter with its fitted line, and two reference slopes. The fit is [`orderFromErrorsVsN`](numerical.qmd#orderFromErrorsVsN)'s, over n ≥ 100:
+
+```{ojs}
+convergenceExample = {
+  // The integral of sin x over [0, π], which is 2: the sample mean of n
+  // random points, over 40 seeded runs, and the midpoint rule on n points.
+  const rng = VM.sampling.seededRandom(7)
+  const random = []
+  const midpoint = []
+  for (const n of [10, 20, 50, 100, 200, 500, 1000, 2000, 5000, 10000]) {
+    const errors = []
+    let squares = 0
+    for (let run = 0; run < 40; run++) {
+      let sum = 0
+      for (let i = 0; i < n; i++) sum += Math.sin(Math.PI * rng())
+      const error = Math.abs(Math.PI * sum / n - 2)
+      errors.push(error)
+      squares += error * error
+    }
+    errors.sort((a, b) => a - b)
+    random.push({n, error: Math.sqrt(squares / 40), lo: errors[4], hi: errors[35]})
+    let sum = 0
+    for (let i = 0; i < n; i++) sum += Math.sin(Math.PI * (i + 0.5) / n)
+    midpoint.push({n, error: Math.abs(Math.PI * sum / n - 2)})
+  }
+  return {random, midpoint}
+}
+```
+
+```{ojs}
+{
+  const {random, midpoint} = convergenceExample
+  const {fit, order} = VM.numerical.orderFromErrorsVsN(midpoint, 2, "error", {from: 100})
+  return VM.plotting.convergencePlot(Plot, {
+    title: "Error of two estimates of an integral",
+    series: [
+      {label: "Sample mean: RMS error and the middle 80% of runs", color: chartColors.fn, kind: "band", points: random},
+      {label: `Midpoint rule: order ≈ ${order.toFixed(2)}`, color: chartColors.warn, kind: "scatter", points: midpoint, fit}
+    ],
+    references: [{label: "n⁻¹ᐟ²", order: 0.5, at: 3}, {label: "n⁻²", order: 2, at: 0.1}],
+    x: {domain: [10, 1e4], label: "points n"},
+    y: {domain: [1e-9, 10], label: "|estimate − 2|"},
+    width: Math.min(width, 640)
+  })
+}
+```
+
+A linear x axis, for an error that falls geometrically with the iteration count. The fit is then a [`linearRegression`](numerical.qmd#linearRegression) of log10 error on n, and the axes fit the points:
+
+```{ojs}
+{
+  // Bisection on [1, 2]: the bracket halves each step.
+  const points = []
+  for (let n = 0; n <= 30; n++) points.push({n, error: 0.5 ** n})
+  const logged = []
+  for (const p of points) logged.push({x: p.n, y: Math.log10(p.error)})
+  const fit = VM.numerical.linearRegression(logged)
+  return VM.plotting.convergencePlot(Plot, {
+    series: [{label: `slope ≈ ${fit.slope.toFixed(2)} per step`, color: chartColors.alt, kind: "scatter", points, fit}],
+    x: {type: "linear", label: "step n"},
+    y: {label: "bracket width"},
+    width: 360, height: 260
+  })
+}
+```
+
+Successive errors, e_{k+1} against e_k, straight from [`orderFromSuccessiveErrors`](numerical.qmd#orderFromSuccessiveErrors) through `logPoints`:
+
+```{ojs}
+{
+  // Newton's method on x^2 - 2 from x = 3: order 2.
+  const rows = []
+  let x = 3
+  for (let k = 0; k < 7; k++) {
+    const xNext = x - (x * x - 2) / (2 * x)
+    rows.push({error: Math.abs(xNext - Math.SQRT2), xNext})
+    x = xNext
+  }
+  const {points, fit, order} = VM.numerical.orderFromSuccessiveErrors(rows, "error", "xNext")
+  return VM.plotting.convergencePlot(Plot, {
+    series: [{label: `order ≈ ${order.toFixed(2)}`, color: chartColors.alt, kind: "scatter", logPoints: points, fit}],
+    x: {label: "|eₖ|"},
+    y: {label: "|eₖ₊₁|"},
+    width: 360, height: 260
+  })
+}
+```
+
 ### VM.plotting.themePatch(opts?) {#themePatch}
 
 The theme-dependent style attributes as a **flat**, dotted-path object for `Plotly.relayout` -- `{"xaxis.gridcolor": …, "hoverlabel.bgcolor": …, colorway: […]}`. `relayout` replaces whatever attribute each key names wholesale, so a nested `{xaxis: {...}}` would wipe the page's own `xaxis.title`/`range`; dotted keys patch only the one sub-property. The patch runs this over every live `.js-plotly-plot` on each theme flip. A page shouldn't need to call it.

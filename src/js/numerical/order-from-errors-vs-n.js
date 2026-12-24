@@ -11,6 +11,12 @@
   // And the first few n are pre-asymptotic: a fit over every n reported
   // explicit Euler at order 5 on a stiff ODE. Fitting only the second half
   // of the run, n ≥ max/2, keeps the line on the part that has settled.
+  //
+  // That tail is too short for a random method. A Monte Carlo error is
+  // noisy from one n to the next, and a run sampled at log-spaced n has
+  // only three or four points past max/2: the slope through them is mostly
+  // noise. `opts.from` fits every n from a fixed one on instead, which is
+  // what each Monte Carlo page did in its own copy of this function.
   /**
    * The observed order of convergence of a method run at n = 1, 2, …, max:
    * the points of its log-log error-vs-n plot and the least-squares line
@@ -23,13 +29,19 @@
    *   against. It only sets the rounding floor, `1e-12 * max(1, |reference|)`.
    * @param {string} errorKey - The row field holding the error. Its
    *   absolute value is used, so a signed error (approx - exact) works too.
+   * @param {Object} [opts]
+   * @param {number} [opts.from] - Fit the points with n ≥ `from`, in place
+   *   of the second half of the run: for a noisy (Monte Carlo) error, whose
+   *   second half holds too few points for a stable slope. `0` fits every
+   *   point.
    * @returns {{points: {x: number, y: number}[],
    *   fit: {slope: number, intercept: number, xlo: number, xhi: number}|null,
    *   order: number, exact: boolean, exactFromN: number|null}}
    *   - `points`: `{x: log10 n, y: log10 error}` for every error above the
    *     floor, in row order.
-   *   - `fit`: `linearRegression` over the points with n ≥ (largest n) / 2,
-   *     or `null` (exact, or fewer than two such points). Its x is log10 n,
+   *   - `fit`: `linearRegression` over the points with n ≥ (largest n) / 2
+   *     (n ≥ `opts.from` when that is given), or `null` (exact, or fewer
+   *     than two such points). Its x is log10 n,
    *     and `xlo`/`xhi` are the first and last tail point's x, so the
    *     segment they describe spans the fitted tail.
    *   - `order`: `-fit.slope`, or `NaN` without a fit.
@@ -38,13 +50,13 @@
    *   - `exactFromN`: the n from which every later finite error is at or
    *     below the floor, or `null` if the last one isn't.
    */
-  const orderFromErrorsVsN = (rows, reference, errorKey) => {
+  const orderFromErrorsVsN = (rows, reference, errorKey, opts = {}) => {
     const roundoffFloor = 1e-12 * Math.max(1, Math.abs(reference))
     let maxN = 0
     for (const row of rows) {
       if (row.n > maxN) maxN = row.n
     }
-    const tailStart = Math.log10(maxN / 2)
+    const tailStart = Math.log10(opts.from ?? maxN / 2)
 
     const points = []
     const tail = []

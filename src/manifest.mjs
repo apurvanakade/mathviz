@@ -26,6 +26,7 @@ export const js = [
   'plotting/plot-with-legend.js',
   'plotting/draggable-points.js',
   'plotting/log-axis.js',
+  'plotting/convergence-plot.js',
   'numerical/linear-regression.js',
   'numerical/l1-regression.js',
   'numerical/order-from-errors-vs-n.js',
