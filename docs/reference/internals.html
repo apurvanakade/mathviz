@@ -83,9 +83,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-c7e6f2f6b37820d1f1b5999da2c0710b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../../site_libs/bootstrap/bootstrap-dark-8bcdb683e0791c3aa95368b3318bef75.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../../site_libs/bootstrap/bootstrap-c7e6f2f6b37820d1f1b5999da2c0710b.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-4121197f66b3b80831a76ea5a80043cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-1943f8fdba10f6a938adbef029c7424c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../../site_libs/bootstrap/bootstrap-4121197f66b3b80831a76ea5a80043cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <meta name="referrer" content="same-origin">
 <script src="../../site_libs/quarto-contrib/mathviz-1.25.0/mathviz.min.js" defer=""></script>
 <link href="../../site_libs/quarto-contrib/mathviz-1.25.0/mathviz.min.css" rel="stylesheet">
@@ -659,14 +659,18 @@ kit/                   what a consumer site copies in: the update hook</code></p
 <td>lets a chart in a <code>layout-ncol</code> column shrink with it, and keeps each cell inside the screen when Quarto stacks the columns on a phone</td>
 </tr>
 <tr class="odd">
+<td><code>.ojs-chart-block.quarto-layout-cell, .quarto-layout-cell:has(.ojs-chart-block) { width: 100% }</code></td>
+<td>a chart block has no content width of its own (it is an inline-size container), so in Quarto’s stacked column on a phone a <code>layout-ncol</code> cell that is one would be 0px wide, and a cell that holds one (a captioned subfigure) only as wide as its caption; in the side-by-side row the cell’s <code>flex-basis</code> still sets the width</td>
+</tr>
+<tr class="even">
 <td><code>form[class^="oi-"]</code></td>
 <td>Observable Inputs’ generated forms carry a hashed class. The panel rules override their fixed <code>360px</code> width and <code>120px</code> label column, and theme their buttons. Observable injects its own <code>.oi-&lt;hash&gt;</code> rules into <code>&lt;head&gt;</code> at runtime, <em>after</em> any stylesheet, so a mathviz rule that ties on specificity loses silently – the shipped rules out-specify them or use <code>!important</code>. Bear this in mind if you add rules of your own.</td>
 </tr>
-<tr class="even">
+<tr class="odd">
 <td><code>svg[class^="plot-"] { background: none }</code></td>
 <td>Observable Plot styles its SVG <code>background: white</code>, which stays white on the dark theme. Quarto clears it inline, but only on an SVG that is a cell’s direct output, so a Plot wrapped in a <code>&lt;div&gt;</code> (a chart with a key under it) kept the white box. The attribute selector outranks Plot’s single generated <code>.plot-&lt;hash&gt;</code> class. A Plot given its own <code>className</code> isn’t matched.</td>
 </tr>
-<tr class="odd">
+<tr class="even">
 <td><code>.js-plotly-plot .modebar*</code></td>
 <td>Plotly’s modebar DOM; the pill, blur and hover-fade live here</td>
 </tr>
