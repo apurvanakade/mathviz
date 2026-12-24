@@ -374,7 +374,10 @@ What is not drawn, so that a log axis never meets a value it can't show:
 
 - A point whose x or error isn't finite, whose error is zero, or whose x isn't positive on a log x axis.
 - A point outside `x.domain`, when that is given. Kept, it would draw a line running off to the frame.
+- The dot of a point whose error lies outside the y domain. Its line still runs to the frame. Dots aren't clipped, so one on a bound of the domain is drawn whole.
 - A band's edges below the y axis's floor: both `lo` and `hi` are held there. A discrete estimator's lower quantile is often exactly zero. A row whose `lo` or `hi` isn't finite has no band.
+
+A `pad` on either axis widens its domain as drawn; the reference lines, their labels and the band's floor follow the widened domain.
 
 Without a `domain`, a log axis covers its points with a little room to spare, or the decades around them when that range holds fewer than two powers of ten (the y axis: the errors and the bands' upper edges). Without `every` or `ticks`, an axis too short to label each power of ten ticks every second or third one.
 

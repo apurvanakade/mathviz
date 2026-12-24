@@ -90,7 +90,7 @@ Least-squares polynomial fit of a given degree, solved from the normal equations
 
 ### VM.numerical.orderFromErrorsVsN(rows, reference, errorKey, opts?) {#orderFromErrorsVsN}
 
-The observed order of convergence of a method run at n = 1, 2, …, max, from how its error falls as n grows: the points of its log-log error-vs-n plot and the [`linearRegression`](#linearRegression) line through their tail. The order is the line's slope, negated. Two rules keep the number honest: errors at rounding level (at or below `1e-12 · max(1, |reference|)`) are dropped, since they would flatten the line, and only n ≥ (largest n) / 2 is fitted, since the first few n haven't settled.
+The observed order of convergence of a method run at n = 1, 2, …, max, from how its error falls as n grows: the points of its log-log error-vs-n plot and the [`linearRegression`](#linearRegression) line through their tail. The order is the line's slope, negated. Two rules keep the number honest: errors at rounding level (at or below `1e-12 · max(1, |reference|)`) are dropped, since they would flatten the line, and only n ≥ (largest n) / 2 (or n ≥ `opts.from`) is fitted, since the first few n haven't settled.
 
 | Parameter | Type | Description |
 |---|---|---|

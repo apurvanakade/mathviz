@@ -61,8 +61,26 @@ test('a curve is a line with dots, on log axes ticked at the powers of ten', () 
   assert.deepEqual(line.data, [{x: 10, y: 0.01, lo: undefined, hi: undefined}, {x: 100, y: 1e-4, lo: undefined, hi: undefined},
     {x: 1000, y: 1e-6, lo: undefined, hi: undefined}, {x: 1e4, y: 1e-8, lo: undefined, hi: undefined}])
   assert.deepEqual(line.options, {x: 'x', y: 'y', stroke: 'red', strokeWidth: 2, clip: true})
-  assert.deepEqual(dots.options, {x: 'x', y: 'y', fill: 'red', r: 2.5, clip: true})
-  assert.equal(dots.data, line.data)
+  // Dots aren't clipped: the ones at n = 10 and 10⁴, on the domain's
+  // bounds, are drawn whole.
+  assert.deepEqual(dots.options, {x: 'x', y: 'y', fill: 'red', r: 2.5})
+  assert.deepEqual(dots.data, line.data)
+})
+
+test('a point outside the y domain keeps its line but gets no dot', () => {
+  const figure = convergencePlot(Plot, {
+    series: [{color: 'red', points: powerLaw(2)}],
+    x: {domain: [10, 1e4]}, y: {domain: [1e-6, 1e-2]}
+  })
+  // 1e-2 and 1e-6 sit on the bounds and are kept; 1e-8 is below the floor.
+  assert.equal(marksOf(figure, 'line')[0].data.length, 4)
+  assert.deepEqual(marksOf(figure, 'dot')[0].data.map(r => r.x), [10, 100, 1000])
+  // A pad widens the domain the dots are kept in.
+  const padded = convergencePlot(Plot, {
+    series: [{color: 'red', points: powerLaw(2)}],
+    x: {domain: [10, 1e4]}, y: {domain: [1e-6, 1e-2], pad: 100}
+  })
+  assert.deepEqual(marksOf(padded, 'dot')[0].data.map(r => r.x), [10, 100, 1000, 1e4])
 })
 
 test('points a log axis cannot show, or outside the given x domain, are left out', () => {
@@ -245,6 +263,25 @@ test('a reference that leaves through the floor or ceiling is labelled where it 
   close(rising.data[0].x, 100)
   assert.equal(rising.data[0].y, 10)
   assert.deepEqual([rising.options.lineAnchor, rising.options.dy], ['top', 4])
+})
+
+test('references, their labels and the band floor follow a padded domain', () => {
+  const figure = convergencePlot(Plot, {
+    series: [{color: 'red', kind: 'band', points: [{n: 10, error: 0.1, lo: 0, hi: 0.2}, {n: 100, error: 0.03, lo: 0.01, hi: 0.05}]}],
+    references: [{label: 'N⁻²', order: 2, at: 1}],
+    x: {domain: [10, 1e4], pad: 2}, y: {domain: [1e-2, 10], pad: 10}
+  })
+  const [guide] = marksOf(figure, 'line')
+  // It starts at the left end of the drawn x domain, 10 / 2.
+  assert.deepEqual(guide.data[0], {x: 5, y: 1})
+  assert.equal(guide.data[1].x, 2e4)
+  // It leaves through the drawn floor, 1e-3: 1 * (x / 5)^-2 = 1e-3 at x = 5 √1000.
+  const [label] = marksOf(figure, 'text')
+  close(label.data[0].x, 5 * Math.sqrt(1000))
+  close(label.data[0].y, 1e-3)
+  // The band is held at that floor too.
+  const [area] = marksOf(figure, 'areaY')
+  close(area.data[0].lo, 1e-3)
 })
 
 test('without domains the axes fit the points, and always show two powers of ten', () => {

@@ -3416,6 +3416,10 @@
   //     fit itself says (xlo, xhi), and dashed where it is extended to the
   //     series' other points. No page writes that threshold a second time.
   //   - The reference slopes are drawn first, under the data.
+  //   - Dots aren't clipped, so one on a bound of the domain is drawn
+  //     whole; a dot outside the y domain is left out instead.
+  //   - Reference lines, their labels and the band floor go by the axes'
+  //     drawn domains, which a `pad` widens.
   //
   // Observable Plot is passed in: Quarto's OJS runtime gives `Plot` to a
   // cell, not to `window`, so the library can't reach it on its own.
@@ -3586,8 +3590,11 @@
    *   `Math.abs(row[yKey])`; a band also reads `row.lo` and `row.hi`. Left
    *   out: a row whose x or error isn't finite, whose error is zero, whose
    *   x isn't positive (on a log x axis) or lies outside `x.domain` when
-   *   that is given. A band skips a row whose `lo` or `hi` isn't finite,
-   *   and holds both at the y axis's floor.
+   *   that is given. A dot is drawn whole, not clipped at the frame, so
+   *   one on a bound of the domain shows in full; a point whose error lies
+   *   outside the y domain gets no dot (its line is clipped at the frame).
+   *   A band skips a row whose `lo` or `hi` isn't finite, and holds both
+   *   at the y axis's floor.
    * @param {string} [options.series[].xKey="n"] - The row field on the x axis.
    * @param {string} [options.series[].yKey="error"] - The row field holding
    *   the error.
@@ -3614,7 +3621,8 @@
    *   color (`VM.plotting.colors().muted`) from height `at` at the left
    *   end of the x domain, falling as `x ** -order`, with `label` (if any)
    *   past its right end, or where it leaves the y domain if that comes
-   *   first. Needs a log x axis.
+   *   first. The domains here are the axes' as drawn, widened by any
+   *   `pad`; so is the y floor a band is held at. Needs a log x axis.
    * @param {Object} [options.x] - The x axis: `type` and `domain` are read
    *   here, and every other key is passed on, to `logAxis` (`label`,
    *   `every`, `pad`, `tickFormat`, ...) or, on a linear axis, to Plot's
@@ -3683,10 +3691,24 @@
     if (xLog && !xDomain) xDomain = autoLogDomain(xValues)
     const yDomain = yGiven ?? autoLogDomain(yValues)
 
+    const layout = {height: 300, marginLeft: 50, marginRight: 44, marginBottom: 40, ...plot}
+    const marginTop = layout.marginTop ?? 20
+    const xLength = (layout.width ?? 640) - layout.marginLeft - layout.marginRight
+    const yLength = layout.height - marginTop - layout.marginBottom
+
+    // `label: null`: left to itself, Plot labels an axis with the name of
+    // the field the marks read, which here is this file's "x" and "y".
+    let xAxis = {label: null, labelAnchor: "center", ...xScale}
+    if (xLog) xAxis = logScale(xDomain, xAxis, xLength, X_TICK_ROOM)
+    else if (xDomain) xAxis.domain = xDomain
+    const yAxis = logScale(yDomain, {label: null, ...yScale}, yLength, Y_TICK_ROOM)
+    // The domains as drawn: a `pad` has widened them.
+    const [yFloor, yCeiling] = yAxis.domain
+
     const marks = []
     if (references.length > 0) {
       const muted = colors().muted
-      for (const ref of references) marks.push(...referenceMarks(Plot, ref, xDomain, yDomain, muted))
+      for (const ref of references) marks.push(...referenceMarks(Plot, ref, xAxis.domain, yAxis.domain, muted))
     }
 
     const key = []
@@ -3696,7 +3718,8 @@
       const kind = s.kind ?? "curve"
       const color = s.color
       const line = {x: "x", y: "y", stroke: color, strokeWidth: LINE_WIDTH, clip: true}
-      const dot = {x: "x", y: "y", fill: color, r: DOT_RADIUS, clip: true}
+      // Not clipped: a dot on a bound of the domain would be cut in half.
+      const dot = {x: "x", y: "y", fill: color, r: DOT_RADIUS}
       const swatch = []
 
       if (kind === "dashed") {
@@ -3704,7 +3727,7 @@
         swatch.push({mark: "line", stroke: color, strokeWidth: 1.5, strokeDasharray: DASH})
       } else {
         if (kind === "band") {
-          const floor = yDomain[0]
+          const floor = yFloor
           const band = []
           for (const row of rows) {
             if (!Number.isFinite(row.lo) || !Number.isFinite(row.hi)) continue
@@ -3718,7 +3741,12 @@
           marks.push(Plot.line(rows, line))
           swatch.push({mark: "line", stroke: color, strokeWidth: LINE_WIDTH})
         }
-        marks.push(Plot.dot(rows, dot))
+        const shown = []
+        for (const row of rows) {
+          const u = Math.log10(row.y)
+          if (u >= Math.log10(yFloor) - SLACK && u <= Math.log10(yCeiling) + SLACK) shown.push(row)
+        }
+        marks.push(Plot.dot(shown, dot))
       }
 
       const fitColor = s.fitColor ?? color
@@ -3732,18 +3760,6 @@
       if (s.label) key.push({label: s.label, marks: swatch})
     }
     marks.push(...extraMarks)
-
-    const layout = {height: 300, marginLeft: 50, marginRight: 44, marginBottom: 40, ...plot}
-    const marginTop = layout.marginTop ?? 20
-    const xLength = (layout.width ?? 640) - layout.marginLeft - layout.marginRight
-    const yLength = layout.height - marginTop - layout.marginBottom
-
-    // `label: null`: left to itself, Plot labels an axis with the name of
-    // the field the marks read, which here is this file's "x" and "y".
-    let xAxis = {label: null, labelAnchor: "center", ...xScale}
-    if (xLog) xAxis = logScale(xDomain, xAxis, xLength, X_TICK_ROOM)
-    else if (xDomain) xAxis.domain = xDomain
-    const yAxis = logScale(yDomain, {label: null, ...yScale}, yLength, Y_TICK_ROOM)
 
     const chart = Plot.plot(plotOptions({...layout, x: xAxis, y: yAxis, marks}))
     return globalThis.VM.ui.staticFigure(chart, {title, key})
