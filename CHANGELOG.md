@@ -10,6 +10,10 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Fixed
+
+- Chart blocks side by side in a `layout-ncol` block no longer vanish on a phone. Below 768px Quarto stacks the cells in a column where each takes its content's width, and an `.ojs-chart-block` has none, so each chart was 0px wide. A chart block that is a layout cell now has `width: 100%`.
+
 ## [1.25.0] - 2026-12-23
 
 ### Added

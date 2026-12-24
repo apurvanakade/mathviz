@@ -84,4 +84,44 @@ viewof dotCount = Inputs.range([1, 50], {step: 1, value: 20, label: "Dots"})
 
 </div>
 
+## Two charts in a row
+
+<!-- Two chart blocks as the cells of a layout-ncol row: side by side on a
+     desktop, stacked at full width on a phone. Outside any .vm-app, so the
+     embed checks above are unchanged. -->
+
+::: {layout-ncol=2}
+
+<div class="ojs-chart-block">
+
+```{ojs}
+{
+  const div = document.createElement("div")
+  div.className = "plotly-box-large"
+  Plotly.newPlot(div, [{x: [0, 1, 2], y: [0, 1, 4], showlegend: false, line: {color: chartColors.fn}}],
+    VM.plotting.layout({}), VM.plotting.config())
+  VM.plotting.autoResize(div)
+  return div
+}
+```
+
+</div>
+
+<div class="ojs-chart-block">
+
+```{ojs}
+{
+  const div = document.createElement("div")
+  div.className = "plotly-box-large"
+  Plotly.newPlot(div, [{x: [0, 1, 2], y: [4, 1, 0], showlegend: false, line: {color: chartColors.alt}}],
+    VM.plotting.layout({}), VM.plotting.config())
+  VM.plotting.autoResize(div)
+  return div
+}
+```
+
+</div>
+
+:::
+
 Prose after the last figure.

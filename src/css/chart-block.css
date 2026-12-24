@@ -17,6 +17,16 @@
   max-width: 100%;
 }
 
+/* A chart block that is itself a layout-ncol cell. On a narrow screen Quarto
+ * stacks the cells in a column with align-items: flex-start, so each takes
+ * its content's width -- and a chart block's is zero (it is an inline-size
+ * container, see .ojs-chart-block below), which left it 0px wide and its
+ * chart invisible. In the side-by-side row the cell's inline flex-basis sets
+ * its width, so this changes nothing there. */
+.ojs-chart-block.quarto-layout-cell {
+  width: 100%;
+}
+
 /* Observable Plot styles its own SVG `background: white`, which stays white
  * on the dark theme while the axis text follows the page to a light color.
  * Quarto clears that inline, but only on an SVG that is a cell's direct
