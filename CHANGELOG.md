@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.25.1] - 2026-12-24
+
 ### Fixed
 
 - Chart blocks side by side in a `layout-ncol` block no longer vanish on a phone. Below 768px Quarto stacks the cells in a column where each takes its content's width, and an `.ojs-chart-block` has none, so each chart was 0px wide, or only as wide as its caption in a row of captioned subfigures. A layout cell that is a chart block, or holds one, now has `width: 100%`.
@@ -716,7 +718,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.25.0...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.25.1...HEAD
+[1.25.1]: https://github.com/apurvanakade/mathviz/compare/v1.25.0...v1.25.1
 [1.25.0]: https://github.com/apurvanakade/mathviz/compare/v1.24.0...v1.25.0
 [1.24.0]: https://github.com/apurvanakade/mathviz/compare/v1.23.1...v1.24.0
 [1.23.1]: https://github.com/apurvanakade/mathviz/compare/v1.23.0...v1.23.1
