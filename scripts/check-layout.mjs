@@ -34,7 +34,8 @@
 //     auto margins of a prose-width rule once centred every short one);
 //   - the category cloud not moved above the grid, or without "All" first,
 //     not cleared by Back to "All", or left above the window after a
-//     card's tag filters the grid;
+//     card's tag filters the grid; a word in it not at its count step's
+//     size (0.85em to 1.3em), or the selected entry in the others' color;
 //   - on a page whose only listing has a custom template, the cloud not
 //     moved above that listing, or not filtering its rows;
 //   - on a site with no project mathviz:, a page's mathviz-page: options

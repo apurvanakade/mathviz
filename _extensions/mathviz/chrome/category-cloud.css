@@ -26,9 +26,9 @@
   margin: 0 0 2rem;
 }
 
+/* Quarto's own 5px of right padding stays, and adds to the column gap. */
 .vm-category-cloud .category {
   margin: 0;
-  padding: 0;
   font-size: 0.95rem;
   line-height: 1.6rem;
   color: var(--vm-text-soft);
@@ -37,7 +37,7 @@
 
 .vm-category-cloud .category > span { line-height: inherit; }
 
-/* "All" has no count: it takes the smallest words' size. */
+/* "All" has no count, so no step of its own: it is set near the small end. */
 .vm-category-cloud .category--all { font-size: 0.85rem; }
 
 .vm-category-cloud .category .category-cloud-1 { font-size: 0.85em; }

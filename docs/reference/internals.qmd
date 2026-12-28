@@ -19,7 +19,7 @@ dist/                  the generated bundle, committed (jsDelivr serves it by ta
 src/manifest.mjs       THE load order, for the build and the tests
 src/js/<category>/     one VM.<category>.<name> per file; tests colocated as <name>.test.js
 src/css/               tokens.css first, then one file per concern
-src/chrome/            the site chrome, opt-in but for smooth-scroll: one .js + .css per piece (quiet-apps.css and quiet-toc.css no .js; link-preview is one of the pairs), plus site.js (shared helpers); not in the bundle
+src/chrome/            the site chrome, opt-in but for smooth-scroll: one .js + .css per piece (quiet-apps.css and quiet-toc.css have no .js; link-preview is one of the pairs), plus site.js (shared helpers); not in the bundle
 src/fonts/             fonts.css and the self-hosted Inter / JetBrains Mono woff2 files
 src/theme/theme.scss   template the build fills into dist/theme/mathviz-{light,dark}.scss
 scripts/               build.mjs (concatenate + syntax-check), load-vm.mjs (test loader), release.mjs
