@@ -957,6 +957,36 @@ function proseRhythmProblems() {
     problems.push(`set-apart blocks are ${blockGap}px from the prose, no more than paragraphs' ${paragraphGap}px`)
   }
 
+  // The end-of-proof mark: one visible mark per proof, at its right edge;
+  // none on a remark or a solution.
+  const marked = el => {
+    const style = getComputedStyle(el, '::after')
+    return style.content.includes('\u25A1') && style.visibility === 'visible'
+  }
+  for (const proof of main.querySelectorAll('.proof')) {
+    const holders = [proof, ...proof.querySelectorAll('*')].filter(marked)
+    const want = proof.matches('.remark, .solution') ? 0 : 1
+    const name = `"${proof.textContent.trim().slice(0, 30)}"`
+    if (holders.length !== want) problems.push(`${name} has ${holders.length} end-of-proof marks, not ${want}`)
+    if (want === 0 || holders.length !== 1) continue
+    const style = getComputedStyle(holders[0], '::after')
+    const atRight = style.float === 'right' || (style.display === 'block' && style.textAlign === 'right')
+    if (!atRight) problems.push(`the end-of-proof mark of ${name} is not at the right`)
+    if (style.float === 'right' && getComputedStyle(proof, '::after').clear !== 'both') {
+      problems.push(`the end-of-proof mark of ${name} can hang out of the proof`)
+    }
+
+    // Making room for the mark leaves display math that is the proof's whole
+    // last paragraph where it was: one collapsed margin under the text above.
+    const last = proof.lastElementChild
+    const math = last.querySelector('mjx-container[display="true"]')
+    if (!math || !last.previousElementSibling || !last.firstChild.contains(math)) continue
+    const margin = (el, side) => parseFloat(getComputedStyle(el)[side])
+    const above = Math.max(margin(last.previousElementSibling, 'marginBottom'), margin(math, 'marginTop'))
+    const got = math.getBoundingClientRect().top - last.previousElementSibling.getBoundingClientRect().bottom
+    if (Math.abs(got - above) > 2) problems.push(`the display math ending ${name} is ${got.toFixed(1)}px under the text, not ${above.toFixed(1)}px`)
+  }
+
   // Items of a prose list apart.
   const second = main.querySelector('section > ul > li + li')
   if (second && gap(second.previousElementSibling, second) < 3) problems.push('the items of a prose list touch')
