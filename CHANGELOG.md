@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.27.0] - 2026-12-28
+
 ### Added
 
 - The Quarto theme ends every `::: {.proof}` block with a □ at the right of its last line, as LaTeX does in a PDF. A proof that ends in a list or another block has it on a line of its own. Remarks and solutions, which Quarto also gives the `proof` class, have none. A proof that already ends in a hand-typed `$\square$` now shows two: delete the typed one. The starter's `prose.qmd` shows it.
@@ -737,7 +739,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.26.1...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.27.0...HEAD
+[1.27.0]: https://github.com/apurvanakade/mathviz/compare/v1.26.1...v1.27.0
 [1.26.1]: https://github.com/apurvanakade/mathviz/compare/v1.26.0...v1.26.1
 [1.26.0]: https://github.com/apurvanakade/mathviz/compare/v1.25.1...v1.26.0
 [1.25.1]: https://github.com/apurvanakade/mathviz/compare/v1.25.0...v1.25.1
