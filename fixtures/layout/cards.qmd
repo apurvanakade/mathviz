@@ -26,14 +26,6 @@ Authors: Apurva Nakade
      mathviz-page:, and the page must still get every option _quarto.yml
      sets (a page-level mathviz: would replace them all). -->
 
-<!-- The cloud's look is the site's: this is the snippet docs/site.qmd
-     gives, so the fixture styles it through the documented hooks. -->
-<style>
-.vm-category-cloud .quarto-listing-category { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; margin-bottom: 1.25rem; }
-.vm-category-cloud .category { cursor: pointer; color: var(--vm-text-soft); }
-.vm-category-cloud .category.active { color: var(--vm-accent); font-weight: 500; }
-</style>
-
 Some prose above the listing.
 
 ::: {#cards-listing .column-page}

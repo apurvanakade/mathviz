@@ -10,6 +10,10 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Changed
+
+- `category-cloud: true` now styles the cloud it moves: a wrapping row of plain grey words, the hovered and selected ones in the accent color, sized by page count in a narrow range (0.85–1.3em, where Quarto goes up to about 2.5em). It was left unstyled for each site to style, and Visual Math Lab, apurvanakade.github.io and the starter each carried their own copy. A site's own rules for the cloud still apply over it when their selectors are stronger, or as strong and loaded later; rules compiled into the site's theme load earlier. The reference describes the new `category-cloud.css`.
+
 ## [1.26.0] - 2026-12-24
 
 ### Added

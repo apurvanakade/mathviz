@@ -1,0 +1,60 @@
+/*
+ * Copyright (c) 2026 Apurva Nakade. All rights reserved.
+ * Released under Apache 2.0 license as described in the file LICENSE.
+ * Authors: Apurva Nakade
+ */
+
+/* The look of the category cloud `category-cloud: true` moves above a
+ * listing: a wrapping row of plain grey words, the hovered and the selected
+ * one in the accent ("All" while nothing is filtered).
+ *
+ * Quarto sizes a cloud's words by how many pages carry them, in ten steps
+ * up to about 2.5em. That range is narrowed to 0.85-1.3em, enough to show
+ * which categories are common without a big word shouting; and every entry
+ * has the same line box, so a large word doesn't make its row taller.
+ *
+ * Every rule hangs off .vm-category-cloud, the wrapper category-cloud.js
+ * adds. Selectors are kept as weak as Quarto's own rules allow, so a site's
+ * CSS overrides them easily; only the ten sizes need three classes, to tie
+ * with Quarto's and win by coming later. */
+
+.vm-category-cloud .quarto-listing-category {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.5rem 1.1rem;
+  margin: 0 0 2rem;
+}
+
+/* Quarto's own 5px of right padding stays, and adds to the column gap. */
+.vm-category-cloud .category {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6rem;
+  color: var(--vm-text-soft);
+  cursor: pointer;
+}
+
+.vm-category-cloud .category > span { line-height: inherit; }
+
+/* "All" has no count, so no step of its own: it is set near the small end. */
+.vm-category-cloud .category--all { font-size: 0.85rem; }
+
+.vm-category-cloud .category .category-cloud-1 { font-size: 0.85em; }
+.vm-category-cloud .category .category-cloud-2 { font-size: 0.90em; }
+.vm-category-cloud .category .category-cloud-3 { font-size: 0.95em; }
+.vm-category-cloud .category .category-cloud-4 { font-size: 1.00em; }
+.vm-category-cloud .category .category-cloud-5 { font-size: 1.05em; }
+.vm-category-cloud .category .category-cloud-6 { font-size: 1.10em; }
+.vm-category-cloud .category .category-cloud-7 { font-size: 1.15em; }
+.vm-category-cloud .category .category-cloud-8 { font-size: 1.20em; }
+.vm-category-cloud .category .category-cloud-9 { font-size: 1.25em; }
+.vm-category-cloud .category .category-cloud-10 { font-size: 1.30em; }
+
+.vm-category-cloud .category:hover { color: var(--vm-accent); }
+
+.vm-category-cloud .category.active {
+  color: var(--vm-accent);
+  font-weight: 500;
+  background: none;
+}

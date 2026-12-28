@@ -34,7 +34,8 @@
 //     auto margins of a prose-width rule once centred every short one);
 //   - the category cloud not moved above the grid, or without "All" first,
 //     not cleared by Back to "All", or left above the window after a
-//     card's tag filters the grid;
+//     card's tag filters the grid; a word in it not at its count step's
+//     size (0.85em to 1.3em), or the selected entry in the others' color;
 //   - on a page whose only listing has a custom template, the cloud not
 //     moved above that listing, or not filtering its rows;
 //   - on a site with no project mathviz:, a page's mathviz-page: options
@@ -355,6 +356,16 @@ function cardProblems(phone) {
       problems.push(`the cloud's first entry is ${JSON.stringify(first?.textContent.trim() ?? null)}, expected "All"`)
     }
     if (document.getElementById('quarto-margin-sidebar')) problems.push('the emptied margin sidebar is still on the page')
+    // category-cloud.css: each word at its step's size, 0.85em to 1.3em of
+    // its entry (Quarto's own rules, which tie on specificity, go to 2.5em),
+    // and the selected entry in a color of its own.
+    for (const word of cloud.querySelectorAll('.quarto-category-count')) {
+      const step = Number(/category-cloud-(\d+)/.exec(word.className)?.[1])
+      const ratio = parseFloat(getComputedStyle(word).fontSize) / parseFloat(getComputedStyle(word.parentElement).fontSize)
+      if (Math.abs(ratio - (0.8 + 0.05 * step)) > 0.01) problems.push(`"${word.textContent.trim()}" (step ${step}) is ${ratio.toFixed(2)}em in the cloud, expected ${(0.8 + 0.05 * step).toFixed(2)}em`)
+    }
+    const other = cloud.querySelector('.category:not(.active)')
+    if (first && other && getComputedStyle(first).color === getComputedStyle(other).color) problems.push('the selected "All" has the same color as the other entries')
   }
   return problems
 }

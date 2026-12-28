@@ -79,6 +79,7 @@ const starter = [config, ...starterFiles.slice(1)
 // Names the library writes, and what in the starter makes it write them.
 // Keep each entry's pattern to the narrowest thing that does.
 const shownBy = [
+  { what: "a listing's category cloud (category-cloud: true)", pattern: /^ {2}category-cloud: true$/m, names: ['vm-category-cloud'] },
   {
     what: 'a slider in a panel (slider playback)',
     pattern: /Inputs\.range\(/,
