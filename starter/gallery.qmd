@@ -30,12 +30,4 @@ that picture instead of the placeholder.
   category cloud: https://apurvanakade.github.io/mathviz/docs/site.html#category-cloud
 -->
 
-<!-- The cloud is unstyled until the site styles it: this is the snippet
-     the category-cloud docs give. -->
-<style>
-.vm-category-cloud .quarto-listing-category { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; margin-bottom: 1.25rem; }
-.vm-category-cloud .category { cursor: pointer; color: var(--vm-text-soft); }
-.vm-category-cloud .category.active { color: var(--vm-accent); font-weight: 500; }
-</style>
-
 Every page in the starter. Pick a category to narrow the list.

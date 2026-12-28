@@ -355,6 +355,16 @@ function cardProblems(phone) {
       problems.push(`the cloud's first entry is ${JSON.stringify(first?.textContent.trim() ?? null)}, expected "All"`)
     }
     if (document.getElementById('quarto-margin-sidebar')) problems.push('the emptied margin sidebar is still on the page')
+    // category-cloud.css: each word at its step's size, 0.85em to 1.3em of
+    // its entry (Quarto's own rules, which tie on specificity, go to 2.5em),
+    // and the selected entry in a color of its own.
+    for (const word of cloud.querySelectorAll('.quarto-category-count')) {
+      const step = Number(/category-cloud-(\d+)/.exec(word.className)?.[1])
+      const ratio = parseFloat(getComputedStyle(word).fontSize) / parseFloat(getComputedStyle(word.parentElement).fontSize)
+      if (Math.abs(ratio - (0.8 + 0.05 * step)) > 0.01) problems.push(`"${word.textContent.trim()}" (step ${step}) is ${ratio.toFixed(2)}em in the cloud, expected ${(0.8 + 0.05 * step).toFixed(2)}em`)
+    }
+    const other = cloud.querySelector('.category:not(.active)')
+    if (first && other && getComputedStyle(first).color === getComputedStyle(other).color) problems.push('the selected "All" has the same color as the other entries')
   }
   return problems
 }

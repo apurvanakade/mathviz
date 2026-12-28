@@ -36,8 +36,7 @@
 --                                  # the site shows a card with that
 --                                  # page's cover, title and opening text
 --     category-cloud: true         # a listing's category cloud above its
---                                  # cards, with an "All" entry (script
---                                  # only: the site styles the cloud)
+--                                  # cards, with an "All" entry
 --     embed: true                  # ?embed=1 shows a page's .vm-app alone,
 --                                  # for another site's <iframe>
 --     share:                       # "Share" button on every .vm-app; turns
@@ -220,15 +219,13 @@ function Pandoc(doc)
   -- no build-time templating. Their stylesheets land after Bootstrap's and
   -- Quarto's CSS and before a site's own css: files, the place these rules
   -- held when they lived in Visual Math Lab's styles.css.
-  -- `scriptOnly` is for a piece the site styles itself (category-cloud),
-  -- which ships no stylesheet.
-  local function chrome(name, meta_tags, scriptOnly)
+  local function chrome(name, meta_tags)
     local chromeDep = {
       name = "mathviz-" .. name,
       version = VERSION,
-      scripts = { "chrome/" .. name .. ".js" }
+      scripts = { "chrome/" .. name .. ".js" },
+      stylesheets = { "chrome/" .. name .. ".css" }
     }
-    if not scriptOnly then chromeDep.stylesheets = { "chrome/" .. name .. ".css" } end
     -- The meta tags go first: sidebar-rail.js reads its storage key while
     -- <head> is still parsing, before anything below it exists.
     for meta_name, content in pairs(meta_tags or {}) do
@@ -297,7 +294,7 @@ function Pandoc(doc)
     })
   end
   if enabled(opts, "category-cloud") then
-    chrome("category-cloud", nil, true)
+    chrome("category-cloud")
   end
   -- The Share dialog's snippet is an ?embed= URL, so share implies embed.
   if enabled(opts, "embed") or enabled(opts, "share") then

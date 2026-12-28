@@ -11,8 +11,8 @@
 // and gives it no visible way back once a category is picked (its
 // "Categories" heading clears the filter, but reads as a heading).
 //
-// Script only, no stylesheet: each site styles its cloud itself, against
-// Quarto's own .category / .active classes and two hooks added here --
+// category-cloud.css styles it, and a site can restyle it, against Quarto's
+// own .category / .active classes and two hooks added here --
 // <div class="vm-category-cloud"> around the moved cloud, and
 // .category--all on the "All" entry. All carries .active while no category
 // is picked, the way the picked one does.

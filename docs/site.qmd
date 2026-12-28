@@ -209,7 +209,7 @@ mathviz-page:
 
 For a listing with `categories: cloud`. Quarto puts the cloud in the right margin, which is narrow beside a grid and hidden on a phone. This moves it above the listing's cards and adds an "All" entry first, which clears the filter. Clicking a category works as before, every entry can also be reached with Tab and picked with Enter or Space, and the page's `#category=` links still open it filtered. Back and Forward step through the categories picked, "All" included. When a pick leaves the cloud above the window (a tag clicked on a card far down shortens the page), the page scrolls back to it, stopping just below a fixed navbar; don't give `.vm-category-cloud` a `scroll-margin-top` for the navbar. The page then has no margin column, so the listing gets the width. Without JavaScript the cloud stays in the margin.
 
-The cloud is unstyled: it looks the way Quarto draws it until your own CSS restyles it. Style it with these classes:
+The cloud is a row of plain grey words, the selected one in the accent color. A category that more pages carry is a little larger. To change the look, use these classes in your own CSS:
 
 | Selector | Is |
 |---|---|
@@ -218,10 +218,10 @@ The cloud is unstyled: it looks the way Quarto draws it until your own CSS resty
 | `.vm-category-cloud .category--all` | the "All" entry |
 | `.vm-category-cloud .category.active` | the selected entry; "All" while nothing is filtered |
 
+For example, to make every word the same size:
+
 ```css
-.vm-category-cloud .quarto-listing-category { display: flex; flex-wrap: wrap; gap: 0.3rem 0.6rem; margin-bottom: 1.25rem; }
-.vm-category-cloud .category { cursor: pointer; color: var(--vm-text-soft); }
-.vm-category-cloud .category.active { color: var(--vm-accent); font-weight: 500; }
+body .vm-category-cloud .category .quarto-category-count { font-size: inherit; }
 ```
 
 With more than one listing on the page, the cloud goes above the first grid, default or table listing, and filters all of them, as Quarto's does. A custom-template listing gets the cloud only when the page has no listing of those three types; its template must emit `metadataAttrs(item)` on each item for the filter to find the item's categories.
