@@ -539,13 +539,18 @@ body.quarto-dark main img:is([src$=".svg"], [src$=".png"], [src$=".gif"]):not(.t
 /* The end-of-proof mark: LaTeX draws one in a PDF, Quarto's HTML has none.
  * Quarto gives remarks and solutions the .proof class too; they get no mark.
  * A proof that ends in a paragraph has the mark at the right of its last
- * line. It is a float, so a full line pushes it to a line of its own;
- * flow-root makes the paragraph hold it there, and leaves the paragraph's
- * own margins collapsing. A proof that ends in anything else (a list, a
- * figure) has the mark on a line of its own. The second `content` gives it
- * an empty alternative text, so a screen reader skips it; a browser that
- * can't parse that keeps the first. */
-.proof:not(.remark, .solution) > p:last-child { display: flow-root; }
+ * line. It is a float, so a full line pushes it to a line of its own, and
+ * the proof's ::after clears it. (Containing it in the paragraph with
+ * flow-root would stop the margins of display math that opens the paragraph
+ * from collapsing, and push that math down.) The clearing box also keeps the
+ * paragraph's bottom margin inside the proof, so the proof carries that
+ * margin instead; "Block spacing" above overrides it for a proof directly in
+ * the article. A proof that ends in anything else (a list, a figure) has the
+ * mark in its ::after, on a line of its own. The second `content` gives the
+ * mark an empty alternative text, so a screen reader skips it; a browser
+ * that can't parse that keeps the first. */
+.proof:not(.remark, .solution) { margin-bottom: 1rem; }
+.proof:not(.remark, .solution) > p:last-child { margin-bottom: 0; }
 .proof:not(.remark, .solution) > p:last-child::after,
 .proof:not(.remark, .solution):not(:has(> p:last-child))::after {
   content: "\25A1";
@@ -555,6 +560,11 @@ body.quarto-dark main img:is([src$=".svg"], [src$=".png"], [src$=".gif"]):not(.t
 .proof:not(.remark, .solution) > p:last-child::after {
   float: right;
   margin-left: 1rem;
+}
+.proof:not(.remark, .solution):has(> p:last-child)::after {
+  content: "";
+  display: block;
+  clear: both;
 }
 .proof:not(.remark, .solution):not(:has(> p:last-child))::after {
   display: block;

@@ -38,8 +38,20 @@ A proof that ends in a list:
 - its variance is $1$.
 :::
 
+::: {.proof}
+A proof that ends in display math, in a paragraph of its own.
+
+$$
+\operatorname{Var}(\hat\mu_N) = \frac{\sigma^2}{N}.
+$$
+:::
+
 ::: {.remark}
 A remark has the proof class in Quarto's HTML, but no end-of-proof mark.
+:::
+
+::: {.solution}
+Nor has a solution.
 :::
 
 A paragraph between blocks, with $p_i = P(X = x_i)$ and $\sum_i p_i = 1$ inline.
