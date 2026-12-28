@@ -10,6 +10,10 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Added
+
+- The Quarto theme ends every `::: {.proof}` block with a □ at the right of its last line, as LaTeX does in a PDF. A proof that ends in a list or another block has it on a line of its own. Remarks and solutions, which Quarto also gives the `proof` class, have none. The starter's `prose.qmd` shows it.
+
 ## [1.26.1] - 2026-12-28
 
 ### Changed

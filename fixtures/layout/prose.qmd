@@ -31,6 +31,17 @@ With $\sigma^2 = \operatorname{Var}(X_1) < \infty$, $\sqrt{N}\,(\hat\mu_N - \mu)
 Expand the characteristic function $\varphi(t) = \mathbb{E}[e^{itX}]$ to second order about $t = 0$.
 :::
 
+::: {.proof}
+A proof that ends in a list:
+
+- the mean of $Z_N$ is $0$;
+- its variance is $1$.
+:::
+
+::: {.remark}
+A remark has the proof class in Quarto's HTML, but no end-of-proof mark.
+:::
+
 A paragraph between blocks, with $p_i = P(X = x_i)$ and $\sum_i p_i = 1$ inline.
 
 ::: {.callout-important}

@@ -957,6 +957,23 @@ function proseRhythmProblems() {
     problems.push(`set-apart blocks are ${blockGap}px from the prose, no more than paragraphs' ${paragraphGap}px`)
   }
 
+  // The end-of-proof mark: one per proof, inside it at its right edge; none
+  // on a remark.
+  const marked = el => getComputedStyle(el, '::after').content.includes('\u25A1')
+  for (const proof of main.querySelectorAll('.proof')) {
+    const holders = [proof, ...proof.querySelectorAll('*')].filter(marked)
+    const want = proof.matches('.remark, .solution') ? 0 : 1
+    const name = `"${proof.textContent.trim().slice(0, 30)}"`
+    if (holders.length !== want) problems.push(`${name} has ${holders.length} end-of-proof marks, not ${want}`)
+    if (want === 0 || holders.length !== 1) continue
+    const style = getComputedStyle(holders[0], '::after')
+    const atRight = style.float === 'right' || (style.display === 'block' && style.textAlign === 'right')
+    if (!atRight) problems.push(`the end-of-proof mark of ${name} is not at the right`)
+    if (holders[0] !== proof && getComputedStyle(holders[0]).display !== 'flow-root') {
+      problems.push(`the end-of-proof mark of ${name} can hang out of its paragraph`)
+    }
+  }
+
   // Items of a prose list apart.
   const second = main.querySelector('section > ul > li + li')
   if (second && gap(second.previousElementSibling, second) < 3) problems.push('the items of a prose list touch')
