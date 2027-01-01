@@ -131,6 +131,24 @@
       "</div>"
     body.appendChild(rail)
 
+    // Below 992px the rail can lie over the start of the page's title. The
+    // CSS indents the title block by --vm-rail-title-inset: the width of the
+    // rail's buttons plus a gap, less where the title's box starts. The
+    // indent is padding, so it doesn't move that box, and measuring again
+    // gives the same answer. The column moves with the window's width.
+    var title = document.querySelector("#title-block-header .quarto-title")
+    var cluster = rail.querySelector(".vm-rail-cluster")
+    var TITLE_GAP = 8
+    function updateTitleInset() {
+      var left = title.getBoundingClientRect().left + window.scrollX
+      var inset = Math.max(0, Math.ceil(cluster.offsetWidth + TITLE_GAP - left))
+      root.style.setProperty("--vm-rail-title-inset", inset + "px")
+    }
+    if (title) {
+      updateTitleInset()
+      window.addEventListener("resize", updateTitleInset)
+    }
+
     var toggleBtn = rail.querySelector("[data-vm-toggle]")
     var pinBtn = rail.querySelector("[data-vm-pin]")
 

@@ -10,6 +10,11 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Fixed
+
+- `sidebar-rail: true` on a site with breadcrumbs off (`bread-crumbs: false`): a page below 992px showed no title. Quarto moves the title into its phone bar there, in a link the rail hides. The bar is now hidden and the title block shows the title.
+- `sidebar-rail: true`: on a narrow screen the rail no longer covers the start of the page's title. The title block is indented by as much as it takes to clear the rail.
+
 ## [1.27.0] - 2026-12-28
 
 ### Added
