@@ -45,6 +45,7 @@ Notes for working on mathviz itself: the shared chart/control/numerics library b
   - It renders two fixture sites, after copying `_extensions/mathviz/` into each (gitignored):
     - `fixtures/layout/`: its own Quarto project with every layout-affecting chrome option on;
     - `fixtures/page-options/`: no project `mathviz:`; its one page turns the cloud on with `mathviz-page:` alone.
+    - `fixtures/no-crumbs/`: the rail with `website: bread-crumbs: false`, which Quarto reads only from the project.
   - `--no-render` reuses the last render.
   - Needs Playwright installed globally once (`npm install -g playwright@1.64.0 && playwright install chromium`). It is not a dependency; `scripts/playwright.mjs` loads the global copy.
   - A new piece of chrome, or a layout rule a consumer depends on, gets a fixture page or a check here. To confirm a check still bites, break the rule in the rendered `_site/` CSS and run with `--no-render`.
@@ -52,7 +53,7 @@ Notes for working on mathviz itself: the shared chart/control/numerics library b
     - sliders: tracks at least 100px and 35% of their control at desktop and phone width; every playback popover paints at its own coordinates; no slider below its chart;
     - no sideways scroll at 390px;
     - chart blocks in a `layout-ncol` row (`multi.qmd`), as the cells themselves and inside captioned subfigures: side by side on a desktop, stacked at full width on a phone;
-    - rail: Quarto's phone breadcrumb bar hidden under the rail with one crumb, kept with two (`crumbs.qmd`, the one page in a sidebar section); the sidebar and rail start under whichever bar shows; on a phone the title shows once, clear of the rail, breadcrumbs on or off (`no-crumbs.qmd`);
+    - rail: Quarto's phone breadcrumb bar hidden under the rail with one crumb, kept with two (`crumbs.qmd`, the one page in a sidebar section); the sidebar and rail start under whichever bar shows; on a phone the title shows once, clear of the rail, breadcrumbs on or off (`fixtures/no-crumbs/`);
     - listings: grid cards capped at `--vm-card-width`, titles flush left, one column on a phone; the category cloud above the grid, "All" first, filtering, each word at its count step's size and the selected entry in a color of its own; a card's tag scrolls back to just below the navbar, with and without reduced motion (and above a page's only listing when that one has a custom template);
     - embed: `?embed=1`/`?embed=<id>` shows only that `.vm-app`, filling the width of a frame that doesn't scroll; a framed app takes the color scheme its host asks for (`theme=dark`, then a posted message) without storing it;
     - the Share dialog's links and snippet;
@@ -75,7 +76,7 @@ src/chrome/            opt-in site chrome (sidebar-rail, sidebar-search, categor
 src/fonts/             opt-in self-hosted Inter/JetBrains Mono (fonts: true); fonts.test.js guards the url()s
 src/theme/theme.scss   the optional Quarto theme's template
 scripts/               load-vm.mjs, build.mjs, release.mjs, check-layout.mjs, playwright.mjs, {docs,css,starter}-coverage.test.js
-fixtures/              the two sites npm run test:layout renders: layout/, page-options/
+fixtures/              the three sites npm run test:layout renders: layout/, page-options/, no-crumbs/
 starter/               clone-and-go Quarto site and the example of every feature: README, _quarto.yml (every site option on), index.qmd + one page per pattern + panels/readouts/prose/gallery, _extensions/mathviz/ (build mirror)
 _quarto.yml            the docs site project (output-dir _site, render allowlist)
 docs/                  the site: guide pages at the top level, reference/<category>.qmd + reference/internals.qmd

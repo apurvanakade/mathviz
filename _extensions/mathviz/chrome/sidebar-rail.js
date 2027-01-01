@@ -136,7 +136,9 @@
     // rail's buttons plus a gap, less where the title's box starts. The
     // indent is padding, so it doesn't move that box, and measuring again
     // gives the same answer. The column moves with the window's width.
-    var title = document.querySelector("#title-block-header .quarto-title")
+    // title-block-style: none has no .quarto-title, only the h1.
+    var title = document.querySelector("#title-block-header .quarto-title") ||
+      document.querySelector("#title-block-header h1.title")
     var cluster = rail.querySelector(".vm-rail-cluster")
     var TITLE_GAP = 8
     function updateTitleInset() {

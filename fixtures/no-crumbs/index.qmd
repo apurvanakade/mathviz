@@ -1,7 +1,5 @@
 ---
 title: "A page without breadcrumbs"
-toc: true
-bread-crumbs: false
 ---
 
 <!--
@@ -10,10 +8,9 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Apurva Nakade
 -->
 
-<!-- Breadcrumbs off for this page, as a site turns them off with
-     website: bread-crumbs: false. Below 992px Quarto then hides the title
-     block's h1 and puts a copy of it in its phone bar; the rail hides that
-     bar and the title block shows its title. -->
+<!-- Below 992px Quarto hides this page's title-block h1 and puts a copy in
+     its phone bar; the rail hides that bar and the title block shows its
+     title. -->
 
 ## First section
 

@@ -15,3 +15,4 @@ _site/
 # (their _site/ and .quarto/ are covered above).
 /fixtures/layout/_extensions/
 /fixtures/page-options/_extensions/
+/fixtures/no-crumbs/_extensions/

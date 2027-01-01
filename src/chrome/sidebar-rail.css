@@ -161,10 +161,12 @@ html.vm-sidebar-rail:not(.vm-embed) .quarto-secondary-nav:has(.breadcrumb-item:o
 
 /* On a site with breadcrumbs off (bread-crumbs: false) Quarto moves the page's title
  * below 992px: it hides the title block's h1 (d-none d-lg-block) and puts a
- * copy in the bar, inside the link hidden above. So the bar goes here too,
- * and the title block shows its own title. !important is Bootstrap's: it
+ * copy in the bar, inside the link hidden above. So the copy goes, with the
+ * bar unless that also holds Quarto's search button (a site with its search
+ * in the sidebar), and the title block shows its own title. !important is Bootstrap's: it
  * has one on .d-none. */
-html.vm-sidebar-rail:not(.vm-embed) .quarto-secondary-nav:has(.quarto-secondary-nav-title) {
+html.vm-sidebar-rail:not(.vm-embed) .quarto-secondary-nav .quarto-secondary-nav-title,
+html.vm-sidebar-rail:not(.vm-embed) .quarto-secondary-nav:has(.quarto-secondary-nav-title):not(:has(.quarto-search-button)) {
   display: none;
 }
 

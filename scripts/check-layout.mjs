@@ -98,11 +98,13 @@ import { fileURLToPath } from 'node:url'
 import { chromium } from './playwright.mjs'
 
 const repoRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-// Two fixture sites: layout/ sets project mathviz: options, as Visual Math
+// The first two fixture sites: layout/ sets project mathviz: options, as Visual Math
 // Lab does; page-options/ sets none, so its page's mathviz-page: options
 // are the only ones.
 const siteDir = path.join(repoRoot, 'fixtures', 'layout')
 const pageOptionsDir = path.join(repoRoot, 'fixtures', 'page-options')
+// The rail with `website: bread-crumbs: false`, a project-level setting.
+const noCrumbsDir = path.join(repoRoot, 'fixtures', 'no-crumbs')
 // Ceilings, not delays: a settled page costs one poll. Generous because the
 // first load on a cold CI runner fetches Plotly, math.js and MathJax from
 // their CDNs; every later load is served from the shared context's cache.
@@ -116,8 +118,11 @@ const dragPages = ['drag.html']
 const legendPages = ['legend.html']
 // Prose pages for the sidebar rail: one with a TOC under it, one inside a
 // sidebar section (two breadcrumbs, where every other page has one), one
-// with breadcrumbs off, one that turns the rail off with mathviz-page:.
-const railPages = ['rail-toc.html', 'crumbs.html', 'no-crumbs.html', 'no-rail.html']
+// that turns it off with mathviz-page:.
+const railPages = ['rail-toc.html', 'crumbs.html', 'no-rail.html']
+// The rail on the site with breadcrumbs off: a default title block, and
+// title-block-style: none.
+const noCrumbsPages = ['index.html', 'plain-title.html']
 // A long prose page with a TOC and quiet-toc, under the rail.
 const quietTocPages = ['quiet-toc.html']
 // Lecture-notes prose: inline math, theorems, an exercise, a callout.
@@ -539,7 +544,7 @@ function breadcrumbBarProblems(expectShown) {
 }
 
 // On a phone the page shows its title once, in the title block, clear of the
-// rail. With bread-crumbs: false (no-crumbs.html) Quarto hides the title
+// rail. With bread-crumbs: false (fixtures/no-crumbs/) Quarto hides the title
 // block's h1 below 992px and puts a copy in the bar the rail empties.
 function phoneTitleProblems() {
   const shown = Array.from(document.querySelectorAll('h1.title, h1.quarto-secondary-nav-title')).filter(el => el.getClientRects().length > 0)
@@ -552,10 +557,11 @@ function phoneTitleProblems() {
   return []
 }
 
-// The bar on no-crumbs.html holds only the title's copy, so it is hidden.
+// On fixtures/no-crumbs/ the bar holds only the title's copy, in the link
+// the rail hides, so it is hidden.
 function titleBarProblems() {
   const bar = document.querySelector('.quarto-secondary-nav')
-  if (!bar || !bar.querySelector('.quarto-secondary-nav-title')) return ['the fixture page has no title in Quarto\'s phone bar']
+  if (!bar || !bar.querySelector('[data-bs-toggle="collapse"] .quarto-secondary-nav-title')) return ['the fixture page has no title in the link of Quarto\'s phone bar']
   return getComputedStyle(bar).display === 'none' ? [] : ['the phone bar holding only the title is shown']
 }
 
@@ -1324,10 +1330,9 @@ function noSmoothScrollProblems() {
 
 // The rail's prose pages: rail-toc.html (rail on, with a TOC, one
 // breadcrumb), crumbs.html (the same, in a sidebar section: two
-// breadcrumbs), no-crumbs.html (the same, with breadcrumbs off) and
-// no-rail.html (rail off), each at desktop width and on a
-// phone.
-async function checkRailPage(context, base, relPath) {
+// breadcrumbs) and no-rail.html (rail off), each at desktop width and on a
+// phone; and, through checkNoCrumbsPage, the pages of fixtures/no-crumbs/.
+async function checkRailPage(context, base, relPath, { crumbs = true } = {}) {
   const errors = []
   const watch = (page, prefix) => {
     page.on('pageerror', err => errors.push(`${prefix}pageerror: ${err.message}`))
@@ -1360,7 +1365,7 @@ async function checkRailPage(context, base, relPath) {
   for (const problem of await load(phone, base + relPath)) errors.push(`phone: ${problem}`)
   if (!off) {
     for (const problem of await phone.evaluate(railAtRestProblems, null)) errors.push(`phone: ${problem}`)
-    if (relPath === 'no-crumbs.html') {
+    if (!crumbs) {
       for (const problem of await phone.evaluate(titleBarProblems)) errors.push(`phone: ${problem}`)
     } else {
       for (const problem of await phone.evaluate(breadcrumbBarProblems, relPath === 'crumbs.html')) errors.push(`phone: ${problem}`)
@@ -1372,6 +1377,8 @@ async function checkRailPage(context, base, relPath) {
   await phone.close()
   return errors
 }
+
+const checkNoCrumbsPage = (context, base, relPath) => checkRailPage(context, base, relPath, { crumbs: false })
 
 // quiet-toc.html (rail on, a TOC, quiet-toc): in a window with room for the
 // TOC beside a centred column, in one without, and on a phone.
@@ -2295,10 +2302,13 @@ async function main() {
   if (!process.argv.includes('--no-render')) {
     render(siteDir)
     render(pageOptionsDir)
+    render(noCrumbsDir)
   }
   const server = await serve(path.join(siteDir, '_site'))
   const pageOptionsServer = await serve(path.join(pageOptionsDir, '_site'))
+  const noCrumbsServer = await serve(path.join(noCrumbsDir, '_site'))
   const base = `http://127.0.0.1:${server.address().port}/`
+  const noCrumbsBase = `http://127.0.0.1:${noCrumbsServer.address().port}/`
   const pageOptionsBase = `http://127.0.0.1:${pageOptionsServer.address().port}/`
   const browser = await chromium.launch()
   // One context for every load, so its HTTP cache keeps the CDN scripts
@@ -2314,7 +2324,8 @@ async function main() {
   try {
     const runs = [
       ...[...pages, ...listingPages, ...dragPages, ...railPages, ...quietTocPages, ...prosePages, ...modebarPages, ...legendPages, ...previewPages].map((relPath) => [base, relPath, 'fixtures/layout/']),
-      ...pageOptionsPages.map((relPath) => [pageOptionsBase, relPath, 'fixtures/page-options/'])
+      ...pageOptionsPages.map((relPath) => [pageOptionsBase, relPath, 'fixtures/page-options/']),
+      ...noCrumbsPages.map((relPath) => [noCrumbsBase, relPath, 'fixtures/no-crumbs/'])
     ]
     for (const [siteBase, relPath, label] of runs) {
       let check = checkPage
@@ -2327,6 +2338,7 @@ async function main() {
       if (legendPages.includes(relPath)) check = checkLegendPage
       if (previewPages.includes(relPath)) check = checkPreviewPage
       if (siteBase === pageOptionsBase) check = checkPostsPage
+      if (siteBase === noCrumbsBase) check = checkNoCrumbsPage
       const errors = await check(context, siteBase, relPath)
       if (errors.length === 0) {
         console.log(`OK    ${label}${relPath}`)
@@ -2340,6 +2352,7 @@ async function main() {
     await browser.close()
     server.close()
     pageOptionsServer.close()
+    noCrumbsServer.close()
   }
   console.log(failed ? '\nLayout test failed.' : '\nAll layout checks passed.')
   process.exit(failed ? 1 : 0)

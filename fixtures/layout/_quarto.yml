@@ -50,7 +50,6 @@ website:
         - cards.qmd
         - rail-toc.qmd
         - quiet-toc.qmd
-        - no-crumbs.qmd
         - no-rail.qmd
         - quiet.qmd
         # One page in a section, for a two-crumb breadcrumb bar.

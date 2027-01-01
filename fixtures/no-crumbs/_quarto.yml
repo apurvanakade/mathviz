@@ -1,0 +1,41 @@
+# Copyright (c) 2026 Apurva Nakade. All rights reserved.
+# Released under Apache 2.0 license as described in the file LICENSE.
+# Authors: Apurva Nakade
+
+# The third fixture site for scripts/check-layout.mjs: the sidebar rail on a
+# site with breadcrumbs off. Quarto reads that from the project: only then
+# does it put the page's title, below 992px, inside the phone bar's link that
+# the rail hides (a page's own `bread-crumbs: false` puts it beside the link).
+# Not published. The script copies _extensions/mathviz in before rendering
+# (that copy is gitignored).
+project:
+  type: website
+  output-dir: _site
+
+filters:
+  - mathviz
+mathviz:
+  sidebar-rail: true
+
+website:
+  title: "mathviz no-breadcrumbs fixture"
+  bread-crumbs: false
+  navbar:
+    left:
+      - index.qmd
+  sidebar:
+    - style: floating
+      contents:
+        - index.qmd
+        - plain-title.qmd
+
+format:
+  html:
+    theme:
+      light: [_extensions/mathviz/theme/mathviz-light.scss]
+      dark: [_extensions/mathviz/theme/mathviz-dark.scss]
+    toc: true
+    grid:
+      body-width: 1000px
+      sidebar-width: 260px
+      margin-width: 200px
