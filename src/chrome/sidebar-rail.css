@@ -159,6 +159,33 @@ html.vm-sidebar-rail:not(.vm-embed) .quarto-secondary-nav:has(.breadcrumb-item:o
   display: none;
 }
 
+/* On a site with breadcrumbs off (bread-crumbs: false) Quarto moves the page's title
+ * below 992px: it hides the title block's h1 (d-none d-lg-block) and puts a
+ * copy in the bar, inside the link hidden above. So the copy goes, with the
+ * bar unless that also holds Quarto's search button (a site with its search
+ * in the sidebar), and the title block shows its own title. !important is Bootstrap's: it
+ * has one on .d-none. */
+html.vm-sidebar-rail:not(.vm-embed) .quarto-secondary-nav .quarto-secondary-nav-title,
+html.vm-sidebar-rail:not(.vm-embed) .quarto-secondary-nav:has(.quarto-secondary-nav-title):not(:has(.quarto-search-button)) {
+  display: none;
+}
+
+html.vm-sidebar-rail:not(.vm-embed) #title-block-header h1.title.d-none {
+  display: block !important;
+}
+
+/* The rail floats at the left edge, level with the title, and on a narrow
+ * screen the text column starts under it, so it covered the title's first
+ * letters. The title block is indented by what it takes to clear the rail
+ * (--vm-rail-title-inset, measured by sidebar-rail.js; 0 where the column
+ * already starts right of it). The text below starts under the rail. */
+@media (max-width: 991.98px) {
+  html.vm-sidebar-rail:not(.vm-embed) #title-block-header > :not(.quarto-title-banner),
+  html.vm-sidebar-rail:not(.vm-embed) #title-block-header .quarto-title-banner .quarto-title {
+    padding-inline-start: var(--vm-rail-title-inset, 0px);
+  }
+}
+
 /* That bar's height varies with breadcrumb length (and wraps on a narrow
  * phone), so sidebar-rail.js measures it into --vm-secondary-nav-height.
  * Below 992px it sits between the navbar and the sidebar/rail, which shift

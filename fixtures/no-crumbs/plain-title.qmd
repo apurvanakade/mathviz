@@ -1,0 +1,21 @@
+---
+title: "A page with a plain title"
+title-block-style: none
+---
+
+<!--
+Copyright (c) 2026 Apurva Nakade. All rights reserved.
+Released under Apache 2.0 license as described in the file LICENSE.
+Authors: Apurva Nakade
+-->
+
+<!-- title-block-style: none, where the title's h1 sits directly in
+     #title-block-header with no .quarto-title around it. -->
+
+## First section
+
+Some text, long enough to be a paragraph and wrap across the column. Some text, long enough to be a paragraph and wrap across the column.
+
+## Second section
+
+More text.
