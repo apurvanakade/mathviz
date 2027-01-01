@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.27.1] - 2027-01-01
+
 ### Fixed
 
 - `sidebar-rail: true` on a site with breadcrumbs off (`bread-crumbs: false`): a page below 992px showed no title. Quarto moves the title into its phone bar there, in a link the rail hides. The bar is now hidden and the title block shows the title.
@@ -744,7 +746,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.27.0...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.27.1...HEAD
+[1.27.1]: https://github.com/apurvanakade/mathviz/compare/v1.27.0...v1.27.1
 [1.27.0]: https://github.com/apurvanakade/mathviz/compare/v1.26.1...v1.27.0
 [1.26.1]: https://github.com/apurvanakade/mathviz/compare/v1.26.0...v1.26.1
 [1.26.0]: https://github.com/apurvanakade/mathviz/compare/v1.25.1...v1.26.0
