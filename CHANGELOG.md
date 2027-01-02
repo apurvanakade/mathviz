@@ -10,6 +10,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+## [1.27.2] - 2027-01-02
+
 ### Fixed
 
 - In a browser without WebGL (graphics acceleration off, a broken GPU driver, some machines with no GPU), a `scattergl` or `scatterpolargl` chart showed "WebGL is not supported by your browser" instead of its points. The Plotly patch now draws those traces as `scatter` and `scatterpolar` there. Other WebGL traces (3-D, `splom`, `parcoords`) still need it.
@@ -750,7 +752,8 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 - The `--vm-*` token contract, the `ojs-*` panel and chart-block classes, the Plotly modebar patch, slider playback, the draggable legend overlay, the SVG fullscreen button.
 - The Lua filter with `plotly`, `mathjs`, `css` and `referrer` options.
 
-[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.27.1...HEAD
+[Unreleased]: https://github.com/apurvanakade/mathviz/compare/v1.27.2...HEAD
+[1.27.2]: https://github.com/apurvanakade/mathviz/compare/v1.27.1...v1.27.2
 [1.27.1]: https://github.com/apurvanakade/mathviz/compare/v1.27.0...v1.27.1
 [1.27.0]: https://github.com/apurvanakade/mathviz/compare/v1.26.1...v1.27.0
 [1.26.1]: https://github.com/apurvanakade/mathviz/compare/v1.26.0...v1.26.1
