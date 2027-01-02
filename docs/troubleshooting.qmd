@@ -52,6 +52,9 @@ A `ResizeObserver` outliving its div: the cell re-ran, built a new div, and the 
 **An unparseable formula draws an empty grid.**
 Branch on the `null` from `makeFunction` and pass [`emptyState`](reference/plotting.qmd#emptyState) as the `annotations`.
 
+**"WebGL is not supported by your browser" in place of a chart.**
+The browser has no WebGL: graphics acceleration is off, the GPU driver is broken or blocklisted, or the machine has no GPU. `scattergl` charts fall back to SVG through the [Plotly patch](reference/plotting.qmd#the-plotly-patch), so on those the message means the patch isn't installed (see the first item). A 3-D chart has no fallback: it needs WebGL.
+
 **The chart is 0 px tall / doesn't appear.**
 The graph div has no height. Give it `plotly-box-large` or a `style.height`, and call `autoResize` -- the div was built detached, so Plotly measured 0×0.
 

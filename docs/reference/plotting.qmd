@@ -617,6 +617,7 @@ On load (and again on `DOMContentLoaded`) the library wraps `Plotly.newPlot` and
 - `layout()` merged **under** the page's layout
 - `hoverLabel()` on every trace that lacks a `hoverlabel`
 - `dragmode: "pan"`, unless the page set its own
+- in a browser without WebGL, `scattergl` and `scatterpolargl` traces drawn as their SVG twins, `scatter` and `scatterpolar`: the same points, redrawn more slowly, instead of Plotly's "WebGL is not supported by your browser" message. The page's own trace objects keep their type. 3-D traces have no SVG twin and still show the message
 - both call forms: `newPlot(gd, data, layout, config)` and `newPlot(gd, {data, layout, config, frames})`, with `gd` an element or its id
 - `config()` merged under the page's config, then this modebar (a 3-D chart gets its own, below):
 
