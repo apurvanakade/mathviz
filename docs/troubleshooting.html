@@ -48,9 +48,9 @@ ul.task-list li input[type="checkbox"] {
 <link href="../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
 <script src="../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../site_libs/bootstrap/bootstrap-4121197f66b3b80831a76ea5a80043cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
-<link href="../site_libs/bootstrap/bootstrap-dark-1943f8fdba10f6a938adbef029c7424c.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
-<link href="../site_libs/bootstrap/bootstrap-4121197f66b3b80831a76ea5a80043cf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-ac5b1258c759120b4e40c8fb839efe3a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-9300af8aacae2a5447eceb6a28fd47bf.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-ac5b1258c759120b4e40c8fb839efe3a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
 <meta name="referrer" content="same-origin">
 <script src="../site_libs/quarto-contrib/mathviz-1.27.1/mathviz.min.js" defer=""></script>
 <link href="../site_libs/quarto-contrib/mathviz-1.27.1/mathviz.min.css" rel="stylesheet">
@@ -420,6 +420,7 @@ Authors: Apurva Nakade
 <p><strong><code>Resize must be passed a displayed plot div element.</code></strong> A <code>ResizeObserver</code> outliving its div: the cell re-ran, built a new div, and the old observer kept firing on the detached one. Use <a href="../docs/reference/plotting.html#autoResize"><code>autoResize</code></a>, which disconnects itself.</p>
 <p><strong>The y-axis title and tick labels are jammed against the container edge.</strong> <code>margin: {l: 0, r: 0, t: 0, b: 0}</code> in the page’s layout, which defeats <code>automargin</code>. Remove it; <code>layout()</code> provides small non-zero margins that <code>automargin</code> grows.</p>
 <p><strong>An unparseable formula draws an empty grid.</strong> Branch on the <code>null</code> from <code>makeFunction</code> and pass <a href="../docs/reference/plotting.html#emptyState"><code>emptyState</code></a> as the <code>annotations</code>.</p>
+<p><strong>“WebGL is not supported by your browser” in place of a chart.</strong> The browser has no WebGL: graphics acceleration is off, the GPU driver is broken or blocklisted, or the machine has no GPU. <code>scattergl</code> and <code>scatterpolargl</code> traces fall back to SVG through the <a href="../docs/reference/plotting.html#the-plotly-patch">Plotly patch</a>, so on those the message means the patch isn’t installed (see the first item). Every other WebGL trace (3-D, <code>splom</code>, <code>parcoords</code>) has no fallback: it needs WebGL.</p>
 <p><strong>The chart is 0 px tall / doesn’t appear.</strong> The graph div has no height. Give it <code>plotly-box-large</code> or a <code>style.height</code>, and call <code>autoResize</code> – the div was built detached, so Plotly measured 0×0.</p>
 <p><strong>Zoom in/out jumps too far; there’s a box-select button I don’t want.</strong> The patch isn’t installed (see the first item). It replaces the modebar with 1.25× zoom steps and no select tools.</p>
 </section>
