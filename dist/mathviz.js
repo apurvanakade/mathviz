@@ -1776,6 +1776,34 @@
     return out
   }
 
+  // Whether this browser can draw with WebGL. It can't with graphics
+  // acceleration turned off, a broken or blocklisted GPU driver, or (in
+  // some browsers) a machine with no GPU. Asked once per page, and only
+  // when a chart has a WebGL trace; the probe's context is released at
+  // once, since browsers allow a page only a few.
+  let webgl = null
+  const webglAvailable = () => {
+    if (webgl === null) {
+      const gl = document.createElement("canvas").getContext("webgl")
+      webgl = gl !== null
+      gl?.getExtension("WEBGL_lose_context")?.loseContext()
+    }
+    return webgl
+  }
+
+  // Without WebGL, Plotly draws a "WebGL is not supported by your browser"
+  // message in place of a scattergl trace. Its SVG twin takes the same
+  // attributes and draws the same points, only slower (about 110 ms against
+  // 35 ms for 5,000 markers), so draw that instead. The page's own trace
+  // objects are left as they are. 3-D traces have no SVG twin.
+  const svgTwins = {scattergl: "scatter", scatterpolargl: "scatterpolar"}
+  const withSvgFallback = (data) => {
+    if (!Array.isArray(data)) return data
+    const needsWebgl = (trace) => Object.hasOwn(svgTwins, trace?.type ?? "")
+    if (!data.some(needsWebgl) || webglAvailable()) return data
+    return data.map((trace) => (needsWebgl(trace) ? {...trace, type: svgTwins[trace.type]} : trace))
+  }
+
   // A chart with a scaleanchor axis keeps the reader's view across resizes
   // and same-uirevision redraws (anchored-view.js). Applied to the page's
   // own layout, before the theme is layered under it, so it sees only the
@@ -1820,7 +1848,7 @@
     const div = graphDiv(gd)
     const plotConfig = globalThis.VM?.plotting?.config ? globalThis.VM.plotting.config(config) : config
     const parts = {
-      data: withTraceDefaults(data),
+      data: withTraceDefaults(withSvgFallback(data)),
       layout: withDefaultDragmode(withTheme(withView(div, layout))),
       config: modebarConfig(Plotly, plotConfig, is3d(layout))
     }
@@ -1853,8 +1881,10 @@
    * shared list. A chart whose layout has a `scene` gets
    * `scene.dragmode: "turntable"` (unless set) and the 3-D modebar instead.
    * A chart with a `scaleanchor` axis keeps the reader's view (see
-   * `trackView`), and listeners registered with `keepListening` are put
-   * back after each call. Runs by itself at load and on `DOMContentLoaded`;
+   * `trackView`). In a browser without WebGL, `scattergl` and
+   * `scatterpolargl` traces are drawn as `scatter` and `scatterpolar`.
+   * Listeners registered with `keepListening` are put back
+   * after each call. Runs by itself at load and on `DOMContentLoaded`;
    * call it only when Plotly arrives later than that.
    *
    * @returns {boolean} `true` once patched (also when already patched);

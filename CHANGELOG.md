@@ -10,6 +10,10 @@ All notable changes to mathviz. The format follows [Keep a Changelog](https://ke
 
 ## [Unreleased]
 
+### Fixed
+
+- In a browser without WebGL (graphics acceleration off, a broken GPU driver, some machines with no GPU), a `scattergl` or `scatterpolargl` chart showed "WebGL is not supported by your browser" instead of its points. The Plotly patch now draws those traces as `scatter` and `scatterpolar` there. Other WebGL traces (3-D, `splom`, `parcoords`) still need it.
+
 ## [1.27.1] - 2027-01-01
 
 ### Fixed

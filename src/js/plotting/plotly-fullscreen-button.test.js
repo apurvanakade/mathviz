@@ -122,6 +122,42 @@ test('re-attaches keepListening listeners after every newPlot', () => {
   assert.equal(fired, 2)
 })
 
+// Gives the page canvases whose getContext answers `context` (null: no
+// WebGL), and returns how often one was asked for.
+function stubWebgl(context) {
+  const asked = { count: 0 }
+  globalThis.document.createElement = () => ({ getContext: () => { asked.count++; return context } })
+  return asked
+}
+
+test('draws WebGL traces as their SVG twins in a browser without WebGL', () => {
+  const { calls } = patchedPlotly()
+  const asked = stubWebgl(null)
+  const points = { type: 'scattergl', mode: 'markers', x: [1], y: [2], marker: { size: 4 } }
+  const data = [points, { type: 'scatterpolargl', r: [1] }, { type: 'bar', y: [1] }, { y: [1] }, { type: 'scatter3d' }]
+  globalThis.Plotly.newPlot({}, data, {}, {})
+  globalThis.Plotly.react({}, { data, layout: {} })
+  const types = (drawn) => drawn.map((trace) => trace.type)
+  const expected = ['scatter', 'scatterpolar', 'bar', undefined, 'scatter3d']
+  assert.deepEqual(types(calls[0][1]), expected)
+  assert.deepEqual(types(calls[1][1].data), expected, 'the figure form too')
+  assert.deepEqual(calls[0][1][0].marker, { size: 4 }, 'every other attribute is kept')
+  assert.ok(calls[0][1][0].hoverlabel, 'and the themed hoverlabel is still added')
+  assert.equal(points.type, 'scattergl', "the page's own trace is not changed")
+  assert.equal(asked.count, 1, 'the browser is asked once per page')
+})
+
+test('keeps WebGL traces where WebGL works, and releases the probe', () => {
+  const { calls } = patchedPlotly()
+  let released = 0
+  const asked = stubWebgl({ getExtension: () => ({ loseContext: () => { released++ } }) })
+  globalThis.Plotly.newPlot({}, [{ type: 'scatter', y: [1] }], {}, {})
+  assert.equal(asked.count, 0, 'a chart with no WebGL trace never asks')
+  globalThis.Plotly.newPlot({}, [{ type: 'scattergl', y: [1] }], {}, {})
+  assert.equal(calls[1][1][0].type, 'scattergl')
+  assert.equal(released, 1)
+})
+
 test('resolves a graph div given by id', () => {
   const { calls } = patchedPlotly()
   const div = { id: 'chart' }
